@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Design tokens taken from the reference site's stylesheet. */
+@theme {
+  --color-brand: #3d87eb;
+  --color-brand-dark: #3576d1;
+  --color-brand-light: #a6cff7;
+  --color-brand-sky: #5eb6ff;
+  --color-navy: #00408e;
+  --color-ink: #333333;
+  --color-body: #4a4d54;
+  --color-muted: #8a8d93;
+  --color-line: #dddddd;
+  --color-page: #eef2f7;
+  --color-star: #f39e2b;
+  --color-success: #4cae4c;
+  --color-danger: #d9534f;
+  --font-sans: var(--font-ubuntu), "Ubuntu", system-ui, sans-serif;
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body.inner {
+  background: var(--color-page);
+}
+
+@layer components {
+  .container-bt {
+    @apply mx-auto w-full max-w-[1170px] px-4;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-outline,
+  .btn-success,
+  .btn-danger,
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-transparent px-4 py-2 text-[14px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-outline {
+    @apply border-brand bg-white text-brand hover:bg-brand hover:text-white;
+  }
+  .btn-success {
+    @apply bg-success text-white hover:brightness-95;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply border-line bg-white text-body hover:bg-page;
+  }
+
+  .card {
+    @apply rounded-[4px] bg-white shadow-card;
+  }
+
+  .form-label {
+    @apply mb-1 block text-[14px] text-ink;
+  }
+  .form-control {
+    @apply block w-full rounded-[3px] border border-[#ccc] bg-white px-3 py-2 text-[14px] text-ink shadow-[inset_0_1px_1px_rgba(0,0,0,0.075)] outline-none transition placeholder:text-[#999] focus:border-brand focus:shadow-[0_0_0_3px_rgba(61,135,235,0.18)];
+  }
+  .has-error .form-control {
+    @apply border-danger focus:shadow-[0_0_0_3px_rgba(217,83,79,0.15)];
+  }
+  .field-error {
+    @apply mt-1 block text-[13px] text-danger;
+  }
+
+  .section-title {
+    @apply text-center text-[30px] font-normal text-ink md:text-[36px];
+  }
+  .section-sub {
+    @apply mx-auto mt-2 max-w-2xl text-center text-[14px] text-muted;
+  }
+  .title-underline {
+    @apply relative inline-block pb-2 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-12 after:-translate-x-1/2 after:bg-brand;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-medium;
+  }
+
+  /* Long-form article typography (advice + area pages). */
+  .prose-bt {
+    @apply text-[15px] leading-7 text-body;
+  }
+  .prose-bt h2 {
+    @apply mt-8 mb-3 scroll-mt-24 text-[24px] font-medium text-ink;
+  }
+  .prose-bt h3 {
+    @apply mt-6 mb-2 scroll-mt-24 text-[19px] font-medium text-ink;
+  }
+  .prose-bt p {
+    @apply mb-4;
+  }
+  .prose-bt ul {
+    @apply mb-4 list-disc pl-6;
+  }
+  .prose-bt ol {
+    @apply mb-4 list-decimal pl-6;
+  }
+  .prose-bt li {
+    @apply mb-1;
+  }
+  .prose-bt a {
+    @apply text-brand underline-offset-2 hover:underline;
+  }
+  .prose-bt strong {
+    @apply font-medium text-ink;
+  }
+  .prose-bt blockquote {
+    @apply my-4 border-l-4 border-brand bg-page px-4 py-2 italic;
+  }
+}

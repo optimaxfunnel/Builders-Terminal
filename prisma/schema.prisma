@@ -1,0 +1,165 @@
+// Builders Terminal data model.
+// Local dev uses SQLite. For production switch `provider` to "postgresql"
+// and point DATABASE_URL at a Postgres instance.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  role         String   @default("CUSTOMER") // CUSTOMER | TRADESMAN | ADMIN
+  firstName    String
+  lastName     String
+  email        String   @unique
+  phone        String?
+  passwordHash String?  // null for guest customers created by posting a job
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tradesman   TradesmanProfile?
+  jobs        Job[]
+  resetTokens PasswordResetToken[]
+}
+
+model TradesmanProfile {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  description           String?
+  businessAddress       String?
+  town                  String?
+  postcode              String?
+  lat                   Float?
+  lng                   Float?
+  maxDistanceMiles      Int       @default(10) // 25 means "25+"
+  businessType          String    // SOLE_TRADER | LIMITED_COMPANY | ORDINARY_PARTNERSHIP | LIMITED_PARTNERSHIP
+  tradingName           String?
+  registeredCompanyName String?
+  companyNumber         String?
+  trialEndsAt           DateTime
+  subscriptionStatus    String    @default("TRIALING") // TRIALING | ACTIVE | PAST_DUE | CANCELED | EXPIRED
+  stripeCustomerId      String?   @unique
+  stripeSubscriptionId  String?   @unique
+  currentPeriodEnd      DateTime?
+  active                Boolean   @default(true) // admin can suspend
+  createdAt             DateTime  @default(now())
+
+  categories TradesmanCategory[]
+  leads      JobLead[]
+}
+
+model Category {
+  id            Int      @id
+  name          String
+  slug          String   @unique
+  sortOrder     Int      @default(0)
+  subCategories SubCategory[]
+  tradesmen     TradesmanCategory[]
+  jobs          Job[]
+}
+
+model SubCategory {
+  id          Int      @id @default(autoincrement())
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  description String
+  sortOrder   Int      @default(0)
+  jobs        Job[]
+}
+
+model TradesmanCategory {
+  tradesmanId String
+  categoryId  Int
+  tradesman   TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
+  category    Category         @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([tradesmanId, categoryId])
+}
+
+model Job {
+  id            String       @id @default(cuid())
+  reference     String       @unique
+  customerId    String
+  customer      User         @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  categoryId    Int
+  category      Category     @relation(fields: [categoryId], references: [id])
+  subCategoryId Int?
+  subCategory   SubCategory? @relation(fields: [subCategoryId], references: [id])
+  title         String
+  description   String
+  postcode      String
+  lat           Float?
+  lng           Float?
+  area          String?      // e.g. "Wandsworth" from postcode lookup
+  contactName   String
+  contactPhone  String
+  status        String       @default("OPEN") // OPEN | IN_PROGRESS | CLOSED
+  source        String?      // page the job was posted from
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  leads JobLead[]
+}
+
+model JobLead {
+  id          String           @id @default(cuid())
+  jobId       String
+  job         Job              @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  tradesmanId String
+  tradesman   TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
+  distance    Float?
+  status      String           @default("SENT") // SENT | INTERESTED | DECLINED | SHORTLISTED
+  message     String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([jobId, tradesmanId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Every outgoing email is logged here. When SMTP is not configured this table
+// is the dev mailbox (visible at /admin/emails).
+model EmailLog {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  html      String
+  status    String   // SENT | LOGGED | FAILED
+  error     String?
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        Int     @id @default(autoincrement())
+  name      String
+  quote     String
+  rating    Int     @default(5)
+  sortOrder Int     @default(0)
+  published Boolean @default(true)
+}

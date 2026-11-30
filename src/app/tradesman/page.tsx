@@ -1,0 +1,86 @@
+import Link from "next/link";
+import { Inbox, PartyPopper } from "lucide-react";
+import { prisma } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
+import { fmtDate } from "@/lib/format";
+import { outward } from "@/lib/jobs";
+import StatusBadge from "@/components/ui/StatusBadge";
+
+const TABS = [
+  { label: "New", value: "SENT" },
+  { label: "Interested", value: "INTERESTED" },
+  { label: "Shortlisted", value: "SHORTLISTED" },
+  { label: "Declined", value: "DECLINED" },
+  { label: "All", value: "ALL" },
+];
+
+export default async function LeadsPage({ searchParams }: { searchParams: Promise<{ tab?: string; welcome?: string }> }) {
+  const user = await requireUser(["TRADESMAN"]);
+  const { tab = "SENT", welcome } = await searchParams;
+  const current = TABS.some((t) => t.value === tab) ? tab : "SENT";
+  const tid = user.tradesman!.id;
+
+  const [leads, counts] = await Promise.all([
+    prisma.jobLead.findMany({
+      where: { tradesmanId: tid, ...(current === "ALL" ? {} : { status: current }), ...(current === "SENT" ? { job: { status: "OPEN" } } : {}) },
+      orderBy: { createdAt: "desc" },
+      include: { job: { include: { category: true, subCategory: true } } },
+    }),
+    prisma.jobLead.groupBy({ by: ["status"], where: { tradesmanId: tid }, _count: true }),
+  ]);
+  const countOf = (s: string) => (s === "ALL" ? counts.reduce((a, c) => a + c._count, 0) : counts.find((c) => c.status === s)?._count ?? 0);
+
+  return (
+    <div className="space-y-6">
+      {welcome && (
+        <div className="card flex items-start gap-3 p-5">
+          <PartyPopper className="h-6 w-6 shrink-0 text-brand" />
+          <div>
+            <p className="font-medium text-ink">Welcome to Builders Terminal!</p>
+            <p className="text-[14px]">Your 14-day free trial has started. We&apos;ll email you whenever a job matching your trades is posted in your area.</p>
+          </div>
+        </div>
+      )}
+      <div className="card p-5 md:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-[20px] font-normal text-ink">My Leads</h2>
+          <div className="flex flex-wrap gap-1 text-[13px]">
+            {TABS.map((t) => (
+              <Link key={t.value} href={`/tradesman?tab=${t.value}`} className={`rounded-[3px] px-3 py-1 ${current === t.value ? "bg-brand text-white" : "bg-page hover:text-brand"}`}>
+                {t.label} ({countOf(t.value)})
+              </Link>
+            ))}
+          </div>
+        </div>
+        {leads.length === 0 ? (
+          <div className="py-12 text-center">
+            <Inbox className="mx-auto h-12 w-12 text-brand-light" />
+            <p className="mt-3 text-ink">No leads here yet.</p>
+            <p className="text-[14px] text-muted">New jobs matching your trades and travel distance will appear here and in your inbox.</p>
+            <Link href="/tradesman/profile" className="btn-outline mt-4">Review my trades &amp; area</Link>
+          </div>
+        ) : (
+          <ul className="divide-y divide-line">
+            {leads.map((l) => (
+              <li key={l.id}>
+                <Link href={`/tradesman/leads/${l.id}`} className="flex flex-col gap-2 py-4 hover:bg-page/60 sm:flex-row sm:items-center sm:justify-between sm:px-2">
+                  <div>
+                    <p className="font-medium text-ink">{l.job.title}</p>
+                    <p className="text-[13px] text-muted">
+                      {l.job.category.name}{l.job.subCategory ? ` / ${l.job.subCategory.name}` : ""} &middot; {outward(l.job.postcode)}
+                      {l.distance != null ? ` (${l.distance.toFixed(1)} mi)` : ""} &middot; {fmtDate(l.createdAt)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {l.job.status !== "OPEN" && <StatusBadge status={l.job.status} />}
+                    <StatusBadge status={l.status} />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
