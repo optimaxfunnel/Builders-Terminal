@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "ghl-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview:ghl"],
+      "port": 4000
     }
   ]
 }

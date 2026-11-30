@@ -1,0 +1,192 @@
+/* Builders Terminal: front-end behaviour for the GoHighLevel export.
+   Settings live in window.BT_GHL (set in the site's head code). */
+(function () {
+  "use strict";
+
+  var CFG = window.BT_GHL || {};
+  var EMBED_BASE = (CFG.embedHost || "https://api.leadconnectorhq.com") + "/widget/";
+  var EMBED_SCRIPT = CFG.embedScript || "https://link.msgsndr.com/js/form_embed.js";
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  function normalisePath(p) {
+    p = (p || "/").split("?")[0].split("#")[0].replace(/\/+$/, "");
+    return p === "" ? "/" : p;
+  }
+
+  /* Highlight the current page in the header and the advice sub-menu. */
+  function activeNav(root) {
+    var here = normalisePath(location.pathname);
+    root.querySelectorAll("[data-bt-match]").forEach(function (a) {
+      var patterns = a.getAttribute("data-bt-match").split("|");
+      var hit = patterns.some(function (pat) {
+        if (pat === "/") return here === "/" || here === "/home";
+        if (pat.slice(-1) === "*") return here.indexOf(pat.slice(0, -1)) === 0;
+        if (pat.charAt(0) === "*") return here.slice(-(pat.length - 1)) === pat.slice(1);
+        return here === pat;
+      });
+      if (hit) {
+        a.classList.add("is-active");
+        a.setAttribute("aria-current", "page");
+      }
+    });
+  }
+
+  /* Login / sign-up links point at the GHL client portal or membership pages. */
+  function authLinks(root) {
+    root.querySelectorAll("[data-bt-link]").forEach(function (a) {
+      var url = CFG[a.getAttribute("data-bt-link")];
+      if (url) a.setAttribute("href", url);
+      else a.style.display = "none";
+    });
+    root.querySelectorAll("[data-bt-auth-sep]").forEach(function (s) {
+      if (!CFG.loginUrl || !CFG.signupUrl) s.style.display = "none";
+    });
+  }
+
+  function mobileMenu(root) {
+    var btn = root.querySelector("[data-bt-menu]");
+    var nav = root.querySelector("[data-bt-mobile-nav]");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      btn.querySelector("[data-open]").style.display = open ? "none" : "";
+      btn.querySelector("[data-close]").style.display = open ? "" : "none";
+    });
+  }
+
+  function backToTop(root) {
+    var btn = root.querySelector("[data-bt-top]");
+    if (!btn) return;
+    function onScroll() {
+      btn.classList.toggle("is-visible", window.scrollY >= 500);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* Testimonials carousel: 2 per view on desktop, 1 on mobile, autoplay, arrows, dots, swipe. */
+  function carousel(root) {
+    var el = root.querySelector("[data-bt-carousel]");
+    if (!el) return;
+    var track = el.querySelector(".bt-track");
+    var slides = track.children.length;
+    var dotsWrap = root.querySelector("[data-bt-dots]");
+    var index = 0;
+    var timer = null;
+    var mq = window.matchMedia("(min-width: 768px)");
+
+    function perView() { return mq.matches ? 2 : 1; }
+    function pages() { return Math.max(1, Math.ceil(slides / perView())); }
+
+    function render() {
+      var n = pages();
+      if (index >= n) index = 0;
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      dotsWrap.innerHTML = "";
+      for (var i = 0; i < n; i++) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("aria-label", "Show testimonials " + (i + 1));
+        if (i === index) d.className = "is-active";
+        d.addEventListener("click", (function (j) { return function () { go(j); }; })(i));
+        dotsWrap.appendChild(d);
+      }
+      var arrows = root.querySelector("[data-bt-arrows]");
+      if (arrows) arrows.style.display = n > 1 ? "" : "none";
+      dotsWrap.style.display = n > 1 ? "" : "none";
+    }
+    function go(i) {
+      var n = pages();
+      index = ((i % n) + n) % n;
+      render();
+    }
+    function start() { stop(); timer = setInterval(function () { go(index + 1); }, 6000); }
+    function stop() { if (timer) clearInterval(timer); }
+
+    root.querySelector("[data-bt-prev]").addEventListener("click", function () { go(index - 1); });
+    root.querySelector("[data-bt-next]").addEventListener("click", function () { go(index + 1); });
+    el.addEventListener("mouseenter", stop);
+    el.addEventListener("mouseleave", start);
+    var x0 = null;
+    el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    (mq.addEventListener ? mq.addEventListener("change", render) : mq.addListener(render));
+    render();
+    start();
+  }
+
+  /* GHL forms, surveys and calendars.
+     <div data-bt-embed="postJobSurvey" data-bt-type="survey"> turns into the
+     LeadConnector iframe for the ID in BT_GHL.postJobSurvey. The page's own query
+     string (e.g. ?category=Plumbing) is passed through so GHL can pre-fill fields. */
+  var embedScriptLoaded = false;
+  function loadEmbedScript() {
+    if (embedScriptLoaded || document.querySelector('script[src="' + EMBED_SCRIPT + '"]')) return;
+    embedScriptLoaded = true;
+    var s = document.createElement("script");
+    s.src = EMBED_SCRIPT;
+    s.async = true;
+    document.body.appendChild(s);
+  }
+
+  function embeds(root) {
+    root.querySelectorAll("[data-bt-embed]").forEach(function (box) {
+      var key = box.getAttribute("data-bt-embed");
+      var type = box.getAttribute("data-bt-type") || "form"; // form | survey | booking
+      var id = (CFG[key] || "").trim();
+      if (!id) {
+        box.innerHTML =
+          '<div class="bt-embed-missing">This ' + (type === "booking" ? "calendar" : type) +
+          " isn't connected yet. Add its GHL ID as <code>" + key + "</code> in the site head code.</div>";
+        return;
+      }
+      var params = new URLSearchParams(location.search);
+      var extra = box.getAttribute("data-bt-params");
+      if (extra) new URLSearchParams(extra).forEach(function (v, k) { if (!params.has(k)) params.set(k, v); });
+      var qs = params.toString();
+      var frameId = (type === "booking" ? "bt-cal-" : "inline-") + id;
+      var iframe = document.createElement("iframe");
+      iframe.src = EMBED_BASE + type + "/" + encodeURIComponent(id) + (qs ? "?" + qs : "");
+      iframe.id = frameId;
+      iframe.title = box.getAttribute("data-bt-title") || "Form";
+      iframe.setAttribute("scrolling", type === "booking" ? "no" : "auto");
+      iframe.setAttribute("data-layout", "{'id':'INLINE'}");
+      iframe.setAttribute("data-trigger-type", "alwaysShow");
+      iframe.setAttribute("data-activation-type", "alwaysActivated");
+      iframe.setAttribute("data-deactivation-type", "neverDeactivate");
+      iframe.setAttribute("data-layout-iframe-id", frameId);
+      iframe.setAttribute("data-form-id", id);
+      iframe.setAttribute("data-form-name", iframe.title);
+      iframe.style.minHeight = (box.getAttribute("data-bt-height") || 560) + "px";
+      box.innerHTML = "";
+      box.appendChild(iframe);
+      loadEmbedScript();
+    });
+  }
+
+  ready(function () {
+    document.querySelectorAll("[data-bt-year]").forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
+    document.querySelectorAll(".bt").forEach(function (root) {
+      activeNav(root);
+      authLinks(root);
+      mobileMenu(root);
+      backToTop(root);
+      carousel(root);
+      embeds(root);
+    });
+  });
+})();

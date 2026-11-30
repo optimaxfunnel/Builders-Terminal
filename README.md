@@ -4,6 +4,8 @@ A working rebuild of [buildersterminal.co.uk](https://buildersterminal.co.uk): a
 
 See [ANALYSIS_AND_PLAN.md](ANALYSIS_AND_PLAN.md) for the analysis of the original site and the decisions behind this build.
 
+> **Deploying on GoHighLevel?** Use the front-end-only export in [`ghl-export/`](ghl-export) (`npm run build:ghl`), and see [GHL_SETUP.md](GHL_SETUP.md). In that setup GHL handles forms, surveys, calendars, logins and payments.
+
 ## Stack
 
 - **Next.js 15** (App Router, TypeScript) with **Tailwind CSS v4**. Design tokens taken from the original stylesheet live in `src/app/globals.css`.

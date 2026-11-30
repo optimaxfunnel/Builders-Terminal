@@ -18,6 +18,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // GoHighLevel export: plain HTML templates and generated output, not Next.js code
+      "ghl/**",
+      "ghl-export/**",
     ],
   },
 ];

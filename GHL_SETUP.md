@@ -1,0 +1,81 @@
+# Deploying Builders Terminal on GoHighLevel
+
+On GoHighLevel (GHL), **this repo provides only the front end**: page design, navigation, content, the mobile menu, the testimonials carousel and back-to-top. **GHL handles all the functionality**: forms, surveys, calendars, contacts, automations, logins and payments.
+
+The ready-to-paste files are in [`ghl-export/`](ghl-export). To rebuild them after editing content or styles:
+
+```powershell
+npm run build:ghl
+```
+
+```powershell
+npm run preview:ghl
+```
+
+The preview runs at http://localhost:4000.
+
+| File | Where it goes in GHL |
+| --- | --- |
+| `ghl-export/head-code.html` | **Sites → Websites → your site → Settings → Head tracking code** (once, for the whole site) |
+| `ghl-export/pages/*.html` | One per page, pasted into a **Custom JS/HTML** element |
+| `ghl-export/pages.md` | List of the 36 pages to create: path, file, SEO title and description |
+| `ghl-export/survey-options.md` | Every dropdown and choice for the GHL surveys |
+
+## 1. Build the forms, surveys and calendar in GHL
+
+| What | GHL type | Fields | Used on |
+| --- | --- | --- | --- |
+| **Post a Job** | Survey (multi-step) | Slide 1: Category (dropdown, **query key `category`**). Slide 2: Type of service (one slide per category, using conditional logic). Slide 3: Job description. Slide 4: Headline. Slide 5: Postcode, Email, Name, Mobile. Add a hidden field with **query key `source`**. | `/post-job` and all 15 area pages |
+| **Tradesman sign-up** | Survey | Slide 1: First name, Last name, Phone, Email. Slide 2: About your business, Address, Town, Postcode, Max travel distance, Business type, Trading name, Company name and number. Slide 3: Trades (checkboxes). | `/register-builder` |
+| **Contact** | Form | Name, Email, Phone, Message | `/contact-us` |
+| **Book a call** | Calendar | Your choice | `/contact-us` |
+
+The option lists are in `ghl-export/survey-options.md`.
+
+**Pre-filling:** the pages pass their URL query string to the embedded survey. Area pages send the right `category` (for example `Plumbing`) and a `source` (for example `plumbers-in-balham`). The "Jobs For Tradesmen" links on the home page send `?category=…`. GHL fills these in automatically when the field's **query key** matches.
+
+## 2. Paste the head code and add your IDs
+
+1. Open `ghl-export/head-code.html`, copy it all, and paste it into the website's **Head tracking code**.
+2. At the top of that pasted code, fill in `window.BT_GHL`:
+
+```js
+window.BT_GHL = {
+  postJobSurvey:   "abc123...",  // the ID in .../widget/survey/<ID>
+  tradesmanSurvey: "def456...",
+  contactForm:     "ghi789...",  // the ID in .../widget/form/<ID>
+  bookingCalendar: "jkl012...",  // the ID in .../widget/booking/<ID>
+  loginUrl:        "https://...", // client portal / membership login (header "Login")
+  signupUrl:       "https://..."  // header "Sign up"
+};
+```
+
+You'll find each ID in the GHL **Embed** code for that form, survey or calendar. Any embed you leave empty shows a "not connected yet" box. If `loginUrl` or `signupUrl` is empty, the header hides that link.
+
+## 3. Create the pages
+
+For each row in `ghl-export/pages.md`:
+
+1. Add a page with that **path**. Keep the paths: internal links and the old site's URLs depend on them. The home page uses `pages/home.html`.
+2. Start from a **blank** page. The export has its own header and footer, so remove GHL's default ones.
+3. Add a **full-width section** with no padding, one row and one column. Then add a **Custom JS/HTML** element and paste in the page's file.
+4. In the page's SEO settings, enter the title and description from `pages.md`.
+
+## 4. Replace the old app logic with GHL
+
+| Feature in the Next.js app | GHL equivalent |
+| --- | --- |
+| Job posting and storage | Survey submission → contact + **opportunity** in a "Jobs" pipeline |
+| Matching jobs to tradesmen | **Workflow**: survey submitted → tag the job by category → notify contacts tagged with that trade (and area) by email or SMS |
+| Tradesman accounts, 14-day trial, £20/month | **Payments → Products** (a recurring £20/month price with a 14-day trial), plus a Memberships or Client Portal login |
+| Customer and tradesman dashboards, login | **Client Portal / Memberships** (set `loginUrl` and `signupUrl`) |
+| Contact messages | Form submission → contact, with an internal notification workflow |
+| Emails | Workflow emails and SMS |
+
+## Notes
+
+- All CSS is scoped under `.bt` with `bt-` class names, so it won't affect GHL's own builder styles.
+- The head code includes the Ubuntu font from Google Fonts.
+- If a page's header doesn't stay fixed when you scroll, check that the GHL section doesn't have "overflow: hidden".
+- Have a solicitor review the privacy policy and terms. They've been adjusted to say GHL handles accounts and payments.
+- The full Next.js app (database, auth, dashboards) is still in `src/`, in case you ever want to self-host instead.
