@@ -2,6 +2,9 @@
    Settings live in window.BT_GHL (set in the site's head code). */
 (function () {
   "use strict";
+  // Each page snippet includes this script; run it only once per page.
+  if (window.__btLoaded) return;
+  window.__btLoaded = true;
 
   var CFG = window.BT_GHL || {};
   var EMBED_BASE = (CFG.embedHost || "https://api.leadconnectorhq.com") + "/widget/";

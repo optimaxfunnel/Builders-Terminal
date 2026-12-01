@@ -16,8 +16,8 @@ The preview runs at http://localhost:4000.
 
 | File | Where it goes in GHL |
 | --- | --- |
-| `ghl-export/head-code.html` | **Sites → Websites → your site → Settings → Head tracking code** (once, for the whole site) |
-| `ghl-export/pages/*.html` | One per page, pasted into a **Custom JS/HTML** element |
+| `ghl-export/pages/*.html` | One per page, pasted into a **Custom JS/HTML** element. Each file is self-contained: design, fonts and script are included, so one paste is enough for the page to look right. |
+| `ghl-export/head-code.html` | **Sites → Websites → your site → Settings → Tracking code (Head)**, once. It only holds your GHL IDs (forms, surveys, calendar, login links). |
 | `ghl-export/pages.md` | List of the 36 pages to create: path, file, SEO title and description |
 | `ghl-export/survey-options.md` | Every dropdown and choice for the GHL surveys |
 
@@ -36,8 +36,8 @@ The option lists are in `ghl-export/survey-options.md`.
 
 ## 2. Paste the head code and add your IDs
 
-1. Open `ghl-export/head-code.html`, copy it all, and paste it into the website's **Head tracking code**.
-2. At the top of that pasted code, fill in `window.BT_GHL`:
+1. Open `ghl-export/head-code.html`, copy it all, and paste it into the website's **Tracking code (Head)**. It's short: just your settings.
+2. Fill in `window.BT_GHL` in what you pasted:
 
 ```js
 window.BT_GHL = {
@@ -50,6 +50,8 @@ window.BT_GHL = {
 };
 ```
 
+Pages look right without this step. They just show "not connected yet" where the forms go until the IDs are set.
+
 You'll find each ID in the GHL **Embed** code for that form, survey or calendar. Any embed you leave empty shows a "not connected yet" box. If `loginUrl` or `signupUrl` is empty, the header hides that link.
 
 ## 3. Create the pages
@@ -58,7 +60,7 @@ For each row in `ghl-export/pages.md`:
 
 1. Add a page with that **path**. Keep the paths: internal links and the old site's URLs depend on them. The home page uses `pages/home.html`.
 2. Start from a **blank** page. The export has its own header and footer, so remove GHL's default ones.
-3. Add a **full-width section** with no padding, one row and one column. Then add a **Custom JS/HTML** element and paste in the page's file.
+3. Add a **full-width section** with no padding, one row and one column. Then add a **Custom JS/HTML** element and paste in **the whole** page file, from the first `<!--` line to the closing `</script>`. The styles at the top and the script at the bottom are part of it. Save, then check the page with **Preview** or on the live URL. The editor canvas may not run scripts, so the mobile menu and carousel only work in preview or live.
 4. In the page's SEO settings, enter the title and description from `pages.md`.
 
 ## 4. Replace the old app logic with GHL

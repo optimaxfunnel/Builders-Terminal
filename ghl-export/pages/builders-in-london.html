@@ -1,4 +1,286 @@
-<!-- /builders-in-london: paste into a full-width Custom HTML/JS element -->
+<!-- Builders Terminal /builders-in-london: paste ALL of this into one Custom JS/HTML (Code) element -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Builders Terminal: styles for the GoHighLevel export.
+   Every rule is scoped under .bt so it can't clash with the GHL builder's own CSS. */
+
+.bt {
+  --bt-brand: #3d87eb;
+  --bt-brand-dark: #3576d1;
+  --bt-brand-light: #a6cff7;
+  --bt-navy: #00408e;
+  --bt-ink: #333;
+  --bt-body: #4a4d54;
+  --bt-muted: #8a8d93;
+  --bt-line: #ddd;
+  --bt-page: #eef2f7;
+  --bt-star: #f39e2b;
+  --bt-success: #4cae4c;
+  --bt-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
+  font-family: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--bt-body);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+.bt *, .bt *::before, .bt *::after { box-sizing: border-box; }
+.bt h1, .bt h2, .bt h3, .bt h4, .bt p, .bt ul, .bt ol, .bt figure, .bt blockquote { margin: 0; padding: 0; }
+.bt h1, .bt h2, .bt h3, .bt h4 { font-family: inherit; color: var(--bt-ink); font-weight: 400; line-height: 1.25; }
+.bt ul, .bt ol { list-style: none; }
+.bt a { color: inherit; text-decoration: none; }
+.bt img, .bt svg { display: block; max-width: 100%; }
+.bt button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.bt .bt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.bt .bt-container { width: 100%; max-width: 1170px; margin: 0 auto; padding: 0 16px; }
+.bt .bt-narrow { max-width: 900px; }
+.bt .bt-page { background: var(--bt-page); }
+.bt .bt-section { padding: 64px 0; }
+.bt .bt-pad { padding: 48px 0; }
+
+/* Buttons */
+.bt .bt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 3px; border: 1px solid transparent; font-size: 14px; font-weight: 500; line-height: 1.4; transition: background .15s, color .15s; }
+.bt .bt-btn-primary { background: var(--bt-brand); color: #fff; }
+.bt .bt-btn-primary:hover { background: var(--bt-brand-dark); }
+.bt .bt-btn-outline { background: #fff; color: var(--bt-brand); border-color: var(--bt-brand); }
+.bt .bt-btn-outline:hover { background: var(--bt-brand); color: #fff; }
+.bt .bt-btn-success { background: var(--bt-success); color: #fff; }
+.bt .bt-btn-success:hover { filter: brightness(.95); }
+.bt .bt-btn-lg { padding: 10px 24px; }
+
+.bt .bt-card { background: #fff; border-radius: 4px; box-shadow: var(--bt-shadow); }
+.bt .bt-card-pad { padding: 24px; }
+@media (min-width: 768px) { .bt .bt-card-pad { padding: 40px; } }
+
+.bt .bt-title { text-align: center; font-size: 30px; }
+@media (min-width: 768px) { .bt .bt-title { font-size: 36px; } }
+.bt .bt-sub { max-width: 640px; margin: 8px auto 0; text-align: center; font-size: 14px; color: var(--bt-muted); }
+.bt .bt-underline { position: relative; display: inline-block; padding-bottom: 8px; }
+.bt .bt-underline::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 48px; height: 2px; background: var(--bt-brand); transform: translateX(-50%); }
+
+/* Header */
+.bt-header { position: sticky; top: 0; z-index: 40; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.bt .bt-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.bt .bt-logo { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; color: #000; line-height: 1; white-space: nowrap; }
+@media (min-width: 640px) { .bt .bt-logo { font-size: 26px; } }
+.bt .bt-desktop-nav { display: none; flex-direction: column; align-items: flex-end; }
+.bt .bt-call { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; color: var(--bt-brand); font-size: 13px; font-weight: 500; }
+.bt .bt-nav { display: flex; align-items: center; gap: 4px; }
+.bt .bt-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px; border-radius: 3px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--bt-ink); white-space: nowrap; }
+.bt .bt-nav-link:hover { color: var(--bt-brand); }
+.bt .bt-nav-link .bt-dot { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--bt-brand); color: #fff; }
+.bt .bt-nav-link.is-active { background: var(--bt-brand); color: #fff; }
+.bt .bt-nav-link.is-active .bt-dot { background: #fff; color: var(--bt-brand); }
+.bt .bt-auth { display: flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--bt-ink); white-space: nowrap; }
+.bt .bt-auth a { display: inline-flex; align-items: center; gap: 4px; }
+.bt .bt-auth a:hover { color: var(--bt-brand); }
+.bt .bt-menu-btn { display: grid; place-items: center; width: 48px; height: 40px; border-radius: 4px; background: var(--bt-brand); color: #fff; }
+.bt .bt-mobile-call { padding-bottom: 8px; text-align: right; font-weight: 700; color: var(--bt-brand); }
+.bt .bt-mobile-nav { display: none; border-top: 1px solid var(--bt-line); background: #fff; }
+.bt .bt-mobile-nav.is-open { display: block; }
+.bt .bt-mobile-nav a { display: block; padding: 10px 12px; border-radius: 3px; font-size: 14px; font-weight: 500; text-transform: uppercase; color: var(--bt-ink); }
+.bt .bt-mobile-nav a.is-active { background: var(--bt-brand); color: #fff; }
+.bt .bt-mobile-nav ul { padding: 8px 0; }
+@media (min-width: 1024px) {
+  .bt .bt-desktop-nav { display: flex; }
+  .bt .bt-menu-btn, .bt .bt-mobile-call, .bt .bt-mobile-nav, .bt .bt-mobile-nav.is-open { display: none; }
+  .bt .bt-header-row { padding-top: 8px; padding-bottom: 8px; }
+}
+@media (min-width: 1280px) {
+  .bt .bt-nav-link { padding: 8px 12px; font-size: 12px; }
+  .bt .bt-auth { margin-left: 12px; font-size: 12px; }
+}
+
+/* Footer */
+.bt .bt-footer { background: var(--bt-brand); color: #fff; }
+.bt .bt-footer-grid { display: grid; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+@media (min-width: 768px) { .bt .bt-footer-grid { grid-template-columns: 200px 1fr; } }
+.bt .bt-footer h2 { color: #fff; font-size: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 16px; }
+.bt .bt-footer li { font-size: 13px; margin-bottom: 6px; }
+.bt .bt-footer a:hover { text-decoration: underline; }
+.bt .bt-footer-services { display: grid; gap: 0 24px; }
+@media (min-width: 640px) { .bt .bt-footer-services { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .bt .bt-footer-services { grid-template-columns: repeat(3, 1fr); } }
+.bt .bt-footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding: 16px 0; text-align: center; font-size: 12px; }
+.bt .bt-social { display: flex; justify-content: center; gap: 16px; margin-bottom: 8px; }
+.bt .bt-social svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Back to top */
+.bt .bt-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bt-brand); color: #fff; box-shadow: var(--bt-shadow); opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .2s; }
+.bt .bt-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Home hero */
+.bt .bt-hero { position: relative; overflow: hidden; background: var(--bt-page); }
+.bt .bt-hero-wave, .bt .bt-hero-left { position: absolute; top: 0; height: 100%; display: none; }
+.bt .bt-hero-wave { right: 0; width: 58%; }
+.bt .bt-hero-left { left: 0; width: 45%; }
+.bt .bt-hero-grid { position: relative; display: grid; gap: 32px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.bt .bt-hero-title { font-size: 44px; font-weight: 300; line-height: 1.2; display: none; }
+.bt .bt-hero-title-m { margin-bottom: 16px; font-size: 28px; font-weight: 300; line-height: 1.2; }
+.bt .bt-hero-title-m .bt-big { font-size: 34px; }
+.bt .bt-blue { color: var(--bt-brand); }
+.bt .bt-hero-cards { display: grid; gap: 24px; margin-top: 32px; }
+@media (min-width: 640px) { .bt .bt-hero-cards { grid-template-columns: 1fr 1fr; } }
+.bt .bt-hero-card { display: flex; flex-direction: column; padding: 20px; }
+.bt .bt-hero-card h2 { padding-bottom: 12px; border-bottom: 1px solid var(--bt-line); font-size: 16px; }
+.bt .bt-hero-card p { flex: 1; margin: 12px 0 16px; font-size: 14px; }
+.bt .bt-hero-card .bt-btn { align-self: flex-start; }
+.bt .bt-hero-art { max-width: 420px; margin: 0 auto; filter: drop-shadow(0 20px 25px rgba(0,0,0,.15)); }
+@media (min-width: 1024px) {
+  .bt .bt-hero { background: #fff; }
+  .bt .bt-hero-wave, .bt .bt-hero-left { display: block; }
+  .bt .bt-hero-grid { grid-template-columns: 1fr 1fr; min-height: 560px; padding-top: 64px; padding-bottom: 64px; }
+  .bt .bt-hero-copy { order: 1; }
+  .bt .bt-hero-media { order: 2; }
+  .bt .bt-hero-title { display: block; }
+  .bt .bt-hero-title-m { display: none; }
+  .bt .bt-hero-cards { max-width: 460px; }
+}
+@media (max-width: 1023px) { .bt .bt-hero-copy { order: 2; } .bt .bt-hero-media { order: 1; } }
+
+/* About rows */
+.bt .bt-split { display: grid; gap: 40px; align-items: center; margin-top: 48px; }
+@media (min-width: 768px) { .bt .bt-split { grid-template-columns: 1fr 1fr; } .bt .bt-split-rev > :first-child { order: 2; } }
+.bt .bt-split-text { text-align: center; }
+.bt .bt-split-text h3 { font-size: 26px; font-weight: 500; }
+.bt .bt-split-text p { margin: 16px 0 20px; font-size: 14px; }
+.bt .bt-rounded { border-radius: 4px; box-shadow: var(--bt-shadow); overflow: hidden; }
+
+/* Trades band */
+.bt .bt-band { background: var(--bt-brand); color: #fff; padding: 64px 0; }
+.bt .bt-band h2 { color: #fff; text-align: center; font-size: 32px; }
+.bt .bt-band p { text-align: center; font-size: 14px; opacity: .9; margin-top: 8px; }
+.bt .bt-trades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; margin-top: 40px; font-size: 13px; }
+@media (min-width: 640px) { .bt .bt-trades { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .bt .bt-trades { grid-template-columns: repeat(4, 1fr); } }
+.bt .bt-trades a { display: inline-flex; align-items: center; gap: 6px; }
+.bt .bt-trades a:hover { text-decoration: underline; }
+.bt .bt-trades svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+/* Testimonials */
+.bt .bt-testi-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+.bt .bt-testi-head h2 { font-size: 22px; font-weight: 500; text-transform: uppercase; }
+.bt .bt-testi-head h2 span { border-bottom: 2px solid var(--bt-brand); padding-bottom: 2px; }
+.bt .bt-arrows { display: flex; gap: 8px; }
+.bt .bt-arrows button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 3px; background: #ccc; color: #fff; }
+.bt .bt-arrows button:hover { background: var(--bt-brand); }
+.bt .bt-carousel { overflow: hidden; }
+.bt .bt-track { display: flex; transition: transform .5s; }
+.bt .bt-slide { flex: 0 0 100%; padding: 0 2px; }
+@media (min-width: 768px) { .bt .bt-slide { flex-basis: 50%; padding: 0 16px; } }
+.bt .bt-quote { position: relative; background: var(--bt-brand); color: #fff; border-radius: 4px; padding: 20px 24px; font-size: 14px; font-style: italic; line-height: 1.7; }
+.bt .bt-quote::after { content: ""; position: absolute; left: 40px; bottom: -10px; width: 20px; height: 20px; background: var(--bt-brand); transform: rotate(45deg); }
+.bt .bt-person { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-left: 16px; }
+.bt .bt-avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 4px solid #fff; background: var(--bt-brand-light); color: var(--bt-navy); font-size: 18px; font-weight: 500; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.bt .bt-person-name { display: block; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--bt-ink); }
+.bt .bt-stars { display: flex; gap: 1px; color: var(--bt-star); }
+.bt .bt-stars svg { width: 14px; height: 14px; fill: currentColor; }
+.bt .bt-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+.bt .bt-dots button { width: 10px; height: 10px; border-radius: 50%; background: #d6d6d6; }
+.bt .bt-dots button.is-active { background: var(--bt-brand); }
+
+/* Advice */
+.bt .bt-subnav { background: #fff; border-bottom: 1px solid var(--bt-line); }
+.bt .bt-subnav ul { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; font-size: 13px; }
+.bt .bt-subnav a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
+.bt .bt-subnav a:hover { color: var(--bt-brand); }
+.bt .bt-subnav a.is-active { background: var(--bt-brand); color: #fff; }
+.bt .bt-subnav svg { width: 14px; height: 14px; }
+.bt .bt-tile { position: relative; display: grid; place-items: center; color: #fff; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(135deg, #3d87eb, #00408e); background-size: 22px 22px, 22px 22px, 100% 100%; }
+.bt .bt-tile svg { width: 48px; height: 48px; opacity: .9; }
+.bt .bt-tile-lg svg { width: 80px; height: 80px; }
+.bt .bt-grid-3 { display: grid; gap: 24px; }
+@media (min-width: 768px) { .bt .bt-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.bt .bt-advice-card { overflow: hidden; transition: box-shadow .2s; }
+.bt .bt-advice-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.bt .bt-advice-card .bt-tile { height: 160px; }
+.bt .bt-advice-card p { padding: 16px; text-align: center; color: var(--bt-ink); }
+.bt .bt-link-list li { margin-bottom: 8px; }
+.bt .bt-link-list a { display: inline-flex; align-items: center; gap: 8px; color: var(--bt-brand); }
+.bt .bt-link-list a:hover { text-decoration: underline; }
+.bt .bt-link-list svg { width: 16px; height: 16px; }
+.bt .bt-block { margin-top: 32px; }
+.bt .bt-block h2 { font-size: 24px; }
+.bt .bt-block > p, .bt .bt-block .bt-lead { margin: 8px 0 16px; font-size: 14px; }
+.bt .bt-article-banner { height: 220px; }
+@media (min-width: 768px) { .bt .bt-article-banner { height: 300px; } }
+.bt .bt-article-grid { display: grid; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+@media (min-width: 768px) {
+  .bt .bt-article-grid { grid-template-columns: 280px 1fr; }
+  .bt .bt-toc { position: sticky; top: 112px; align-self: start; }
+}
+.bt .bt-toc { padding: 20px; }
+.bt .bt-toc h2 { font-size: 18px; margin-bottom: 12px; }
+.bt .bt-toc li { margin-bottom: 6px; font-size: 14px; }
+.bt .bt-toc a { color: var(--bt-brand); }
+.bt .bt-toc a:hover { text-decoration: underline; }
+.bt .bt-article h1 { font-size: 30px; font-weight: 500; }
+.bt .bt-reading { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--bt-brand); font-size: 13px; }
+.bt .bt-reading svg { width: 14px; height: 14px; }
+.bt .bt-cta-box { margin-top: 32px; padding: 20px; border-radius: 4px; background: rgba(166, 207, 247, .2); }
+.bt .bt-cta-box p { color: var(--bt-ink); margin-bottom: 12px; }
+.bt .bt-related { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--bt-line); }
+.bt .bt-related h2 { font-size: 18px; margin-bottom: 12px; }
+.bt .bt-related a { color: var(--bt-brand); }
+
+/* Long-form text */
+.bt .bt-prose { font-size: 15px; line-height: 1.75; }
+.bt .bt-prose h2 { margin: 32px 0 12px; font-size: 24px; font-weight: 500; scroll-margin-top: 112px; }
+.bt .bt-prose h2:first-child { margin-top: 0; }
+.bt .bt-prose h3 { margin: 24px 0 8px; font-size: 19px; font-weight: 500; scroll-margin-top: 112px; }
+.bt .bt-prose p { margin-bottom: 16px; }
+.bt .bt-prose ul { list-style: disc; padding-left: 24px; margin-bottom: 16px; }
+.bt .bt-prose ol { list-style: decimal; padding-left: 24px; margin-bottom: 16px; }
+.bt .bt-prose li { margin-bottom: 4px; }
+.bt .bt-prose a { color: var(--bt-brand); }
+.bt .bt-prose a:hover { text-decoration: underline; }
+.bt .bt-prose strong { color: var(--bt-ink); font-weight: 500; }
+.bt .bt-prose table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bt .bt-prose th, .bt .bt-prose td { padding: 8px 12px; border-bottom: 1px solid var(--bt-line); text-align: left; }
+.bt .bt-prose th { color: var(--bt-ink); font-weight: 500; }
+.bt .bt-prose div { overflow-x: auto; margin: 16px 0; }
+
+/* GHL embeds */
+.bt .bt-embed { min-height: 120px; }
+.bt .bt-embed iframe { display: block; width: 100%; min-height: 560px; border: 0; border-radius: 4px; }
+.bt .bt-embed-missing { padding: 24px; border: 2px dashed var(--bt-brand-light); border-radius: 4px; background: rgba(166,207,247,.12); color: var(--bt-navy); font-size: 14px; text-align: center; }
+.bt .bt-embed-missing code { background: #fff; padding: 1px 6px; border-radius: 3px; }
+
+/* Membership / how it works */
+.bt .bt-feature { padding: 24px; text-align: center; }
+.bt .bt-feature .bt-icon-circle { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: rgba(166,207,247,.3); color: var(--bt-brand); }
+.bt .bt-feature .bt-icon-circle svg { width: 32px; height: 32px; }
+.bt .bt-feature h3 { margin: 16px 0 8px; font-size: 18px; font-weight: 500; }
+.bt .bt-feature p { font-size: 14px; }
+.bt .bt-checks li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+.bt .bt-checks svg { width: 16px; height: 16px; margin-top: 3px; flex-shrink: 0; color: var(--bt-success); }
+.bt .bt-price { font-size: 40px; font-weight: 500; color: var(--bt-ink); }
+.bt .bt-price small { font-size: 16px; color: var(--bt-muted); }
+.bt .bt-steps { display: grid; gap: 24px; margin-top: 24px; }
+@media (min-width: 768px) { .bt .bt-steps { grid-template-columns: repeat(4, 1fr); } }
+.bt .bt-step-num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bt-brand); color: #fff; }
+.bt .bt-steps h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 500; }
+.bt .bt-steps p { font-size: 14px; }
+.bt .bt-two { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 768px) { .bt .bt-two { grid-template-columns: 1fr 1fr; } }
+.bt .bt-membership { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 768px) { .bt .bt-membership { grid-template-columns: 1fr auto; } }
+
+/* Contact */
+.bt .bt-contact-icon { position: absolute; top: -36px; left: 50%; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #fff; box-shadow: var(--bt-shadow); transform: translateX(-50%); }
+.bt .bt-contact-card { position: relative; margin-top: 32px; padding: 64px 24px 40px; }
+@media (min-width: 768px) { .bt .bt-contact-card { padding: 64px 64px 40px; } }
+
+.bt .bt-mt-8 { margin-top: 32px; }
+.bt .bt-mt-4 { margin-top: 16px; }
+.bt .bt-center { text-align: center; }
+.bt .bt-h1 { font-size: 30px; font-weight: 500; margin-bottom: 24px; }
+
+</style>
 <div class="bt"><header class="bt-header"><div class="bt-container bt-header-row"><a href="/" class="bt-logo" aria-label="Builders Terminal home">BuildersTerminal</a><div class="bt-desktop-nav"><a href="tel:+447779991313" class="bt-call">Call Us <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> +44 7779 991313</a><nav aria-label="Main" class="bt-nav"><a href="/" class="bt-nav-link" data-bt-match="/">Home<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/advice" class="bt-nav-link" data-bt-match="/advice*|*-advice|/how-it-works">Advice<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/post-job" class="bt-nav-link" data-bt-match="/post-job">Post a Job<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/start-builder" class="bt-nav-link" data-bt-match="/start-builder|/register-builder">Tradesmen Membership<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/contact-us" class="bt-nav-link" data-bt-match="/contact-us">Contact Us<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><span class="bt-auth"><a href="#" data-bt-link="loginUrl"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg> Login</a><span data-bt-auth-sep="">|</span><a href="#" data-bt-link="signupUrl"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg> Sign up</a></span></nav></div><button type="button" class="bt-menu-btn" data-bt-menu="" aria-label="Open menu" aria-expanded="false" aria-controls="bt-mobile-nav"><span data-open=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></span><span data-close="" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div><div class="bt-container bt-mobile-call"><a href="tel:+447779991313">Call Us +44 7779 991313</a></div><nav id="bt-mobile-nav" aria-label="Mobile" class="bt-mobile-nav" data-bt-mobile-nav=""><ul class="bt-container"><li><a href="/" data-bt-match="/">Home</a></li><li><a href="/advice" data-bt-match="/advice*|*-advice|/how-it-works">Advice</a></li><li><a href="/post-job" data-bt-match="/post-job">Post a Job</a></li><li><a href="/start-builder" data-bt-match="/start-builder|/register-builder">Tradesmen Membership</a></li><li><a href="/contact-us" data-bt-match="/contact-us">Contact Us</a></li><li><a href="#" data-bt-link="loginUrl">Login</a></li><li><a href="#" data-bt-link="signupUrl">Sign up</a></li></ul></nav></header><main><div class="bt-page bt-pad"><div class="bt-container"><div class="bt-card bt-card-pad"><h1 class="bt-h1">Builders South East London | Local Builder London</h1><div class="bt-embed" data-bt-embed="postJobSurvey" data-bt-type="survey" data-bt-title="Post a Job" data-bt-height="700" data-bt-params="category=New%20Build&amp;source=builders-in-london"><noscript>Please enable JavaScript to use this form.</noscript></div></div><article class="bt-card bt-card-pad bt-prose bt-mt-8"><div><h2 id="builders-in-south-east-london">Builders in South East London</h2><p>From Greenwich and Lewisham to Bromley and Bexley, South East London is packed with Victorian terraces, post-war semis and new-build flats, and every one of them needs a good builder at some point. Builders Terminal connects you with local builders who already work in your postcode, so you spend less time chasing quotes and more time planning the result.</p>
 <h2 id="what-our-local-builders-do">What our local builders do</h2><ul>
 <li>Extensions, loft conversions and garage conversions</li>
@@ -9,4 +291,202 @@
 </ul>
 <h2 id="how-to-choose-the-right-builder">How to choose the right builder</h2><p>Ask to see recent work similar to yours, and check the builder carries public liability insurance. For anything structural, make sure they will work with Building Control and, where needed, a structural engineer. Always get the price, the payment schedule and the start date in writing.</p>
 <h2 id="why-post-your-job-with-us">Why post your job with us</h2><p>Posting a job is free. Tell us what you need, and we pass it to builders who cover your area and do that type of work. Interested tradesmen get in touch, and you choose who to invite for a quote. There is no obligation to hire anyone.</p>
-</div></article></div></div></main><footer class="bt-footer"><div class="bt-container bt-footer-grid"><div><h2>Home Owners</h2><ul><li><a href="/post-job">Post a job</a></li><li><a href="/start-builder">Tradesmen Membership</a></li><li><a href="/contact-us">Support</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/advice">Advice centre</a></li></ul></div><div><h2>Services</h2><ul class="bt-footer-services"><li><a href="/builders-in-london">Builders in London</a></li><li><a href="/building-contractors-south-london">Building Contractors South London</a></li><li><a href="/house-builders-london">House Builders London</a></li><li><a href="/carpenters-in-south-east-london">Carpenters South East London</a></li><li><a href="/electricians-in-south-east-london">Electricians South East London</a></li><li><a href="/electricians-in-wimbledon">Electricians in Wimbledon</a></li><li><a href="/handyman-in-south-east-london">Handyman South East London</a></li><li><a href="/plumbers-in-south-east-london">Plumbers South East London</a></li><li><a href="/plumbers-in-wimbledon">Plumbers in Wimbledon</a></li><li><a href="/plumbers-in-battersea">Plumbers in Battersea</a></li><li><a href="/plumbers-in-balham">Plumbers in Balham</a></li><li><a href="/plumbers-in-tooting">Plumbers in Tooting</a></li><li><a href="/plumbers-in-surbiton">Plumbers in Surbiton</a></li><li><a href="/roofers-in-london">Roofers in London</a></li><li><a href="/damp-proofing-london">Damp Proofing London</a></li></ul></div></div><div class="bt-footer-bottom"><div class="bt-social"><a href="https://www.facebook.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6H14z"></path></svg></a><a href="https://twitter.com/builderterminal" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"></path></svg></a><a href="https://www.instagram.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3.1 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"></path></svg></a><a href="https://www.linkedin.com/company/buildersterminal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"></path></svg></a></div><p>Builders Terminal © <span data-bt-year="">2026</span> – <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p></div></footer><button type="button" class="bt-top" data-bt-top="" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button></div>
+</div></article></div></div></main><footer class="bt-footer"><div class="bt-container bt-footer-grid"><div><h2>Home Owners</h2><ul><li><a href="/post-job">Post a job</a></li><li><a href="/start-builder">Tradesmen Membership</a></li><li><a href="/contact-us">Support</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/advice">Advice centre</a></li></ul></div><div><h2>Services</h2><ul class="bt-footer-services"><li><a href="/builders-in-london">Builders in London</a></li><li><a href="/building-contractors-south-london">Building Contractors South London</a></li><li><a href="/house-builders-london">House Builders London</a></li><li><a href="/carpenters-in-south-east-london">Carpenters South East London</a></li><li><a href="/electricians-in-south-east-london">Electricians South East London</a></li><li><a href="/electricians-in-wimbledon">Electricians in Wimbledon</a></li><li><a href="/handyman-in-south-east-london">Handyman South East London</a></li><li><a href="/plumbers-in-south-east-london">Plumbers South East London</a></li><li><a href="/plumbers-in-wimbledon">Plumbers in Wimbledon</a></li><li><a href="/plumbers-in-battersea">Plumbers in Battersea</a></li><li><a href="/plumbers-in-balham">Plumbers in Balham</a></li><li><a href="/plumbers-in-tooting">Plumbers in Tooting</a></li><li><a href="/plumbers-in-surbiton">Plumbers in Surbiton</a></li><li><a href="/roofers-in-london">Roofers in London</a></li><li><a href="/damp-proofing-london">Damp Proofing London</a></li></ul></div></div><div class="bt-footer-bottom"><div class="bt-social"><a href="https://www.facebook.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6H14z"></path></svg></a><a href="https://twitter.com/builderterminal" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"></path></svg></a><a href="https://www.instagram.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3.1 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"></path></svg></a><a href="https://www.linkedin.com/company/buildersterminal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"></path></svg></a></div><p>Builders Terminal © <span data-bt-year="">2026</span> – <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p></div></footer><button type="button" class="bt-top" data-bt-top="" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button></div>
+<script>
+/* Builders Terminal: front-end behaviour for the GoHighLevel export.
+   Settings live in window.BT_GHL (set in the site's head code). */
+(function () {
+  "use strict";
+  // Each page snippet includes this script; run it only once per page.
+  if (window.__btLoaded) return;
+  window.__btLoaded = true;
+
+  var CFG = window.BT_GHL || {};
+  var EMBED_BASE = (CFG.embedHost || "https://api.leadconnectorhq.com") + "/widget/";
+  var EMBED_SCRIPT = CFG.embedScript || "https://link.msgsndr.com/js/form_embed.js";
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  function normalisePath(p) {
+    p = (p || "/").split("?")[0].split("#")[0].replace(/\/+$/, "");
+    return p === "" ? "/" : p;
+  }
+
+  /* Highlight the current page in the header and the advice sub-menu. */
+  function activeNav(root) {
+    var here = normalisePath(location.pathname);
+    root.querySelectorAll("[data-bt-match]").forEach(function (a) {
+      var patterns = a.getAttribute("data-bt-match").split("|");
+      var hit = patterns.some(function (pat) {
+        if (pat === "/") return here === "/" || here === "/home";
+        if (pat.slice(-1) === "*") return here.indexOf(pat.slice(0, -1)) === 0;
+        if (pat.charAt(0) === "*") return here.slice(-(pat.length - 1)) === pat.slice(1);
+        return here === pat;
+      });
+      if (hit) {
+        a.classList.add("is-active");
+        a.setAttribute("aria-current", "page");
+      }
+    });
+  }
+
+  /* Login / sign-up links point at the GHL client portal or membership pages. */
+  function authLinks(root) {
+    root.querySelectorAll("[data-bt-link]").forEach(function (a) {
+      var url = CFG[a.getAttribute("data-bt-link")];
+      if (url) a.setAttribute("href", url);
+      else a.style.display = "none";
+    });
+    root.querySelectorAll("[data-bt-auth-sep]").forEach(function (s) {
+      if (!CFG.loginUrl || !CFG.signupUrl) s.style.display = "none";
+    });
+  }
+
+  function mobileMenu(root) {
+    var btn = root.querySelector("[data-bt-menu]");
+    var nav = root.querySelector("[data-bt-mobile-nav]");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      btn.querySelector("[data-open]").style.display = open ? "none" : "";
+      btn.querySelector("[data-close]").style.display = open ? "" : "none";
+    });
+  }
+
+  function backToTop(root) {
+    var btn = root.querySelector("[data-bt-top]");
+    if (!btn) return;
+    function onScroll() {
+      btn.classList.toggle("is-visible", window.scrollY >= 500);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* Testimonials carousel: 2 per view on desktop, 1 on mobile, autoplay, arrows, dots, swipe. */
+  function carousel(root) {
+    var el = root.querySelector("[data-bt-carousel]");
+    if (!el) return;
+    var track = el.querySelector(".bt-track");
+    var slides = track.children.length;
+    var dotsWrap = root.querySelector("[data-bt-dots]");
+    var index = 0;
+    var timer = null;
+    var mq = window.matchMedia("(min-width: 768px)");
+
+    function perView() { return mq.matches ? 2 : 1; }
+    function pages() { return Math.max(1, Math.ceil(slides / perView())); }
+
+    function render() {
+      var n = pages();
+      if (index >= n) index = 0;
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      dotsWrap.innerHTML = "";
+      for (var i = 0; i < n; i++) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("aria-label", "Show testimonials " + (i + 1));
+        if (i === index) d.className = "is-active";
+        d.addEventListener("click", (function (j) { return function () { go(j); }; })(i));
+        dotsWrap.appendChild(d);
+      }
+      var arrows = root.querySelector("[data-bt-arrows]");
+      if (arrows) arrows.style.display = n > 1 ? "" : "none";
+      dotsWrap.style.display = n > 1 ? "" : "none";
+    }
+    function go(i) {
+      var n = pages();
+      index = ((i % n) + n) % n;
+      render();
+    }
+    function start() { stop(); timer = setInterval(function () { go(index + 1); }, 6000); }
+    function stop() { if (timer) clearInterval(timer); }
+
+    root.querySelector("[data-bt-prev]").addEventListener("click", function () { go(index - 1); });
+    root.querySelector("[data-bt-next]").addEventListener("click", function () { go(index + 1); });
+    el.addEventListener("mouseenter", stop);
+    el.addEventListener("mouseleave", start);
+    var x0 = null;
+    el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    (mq.addEventListener ? mq.addEventListener("change", render) : mq.addListener(render));
+    render();
+    start();
+  }
+
+  /* GHL forms, surveys and calendars.
+     <div data-bt-embed="postJobSurvey" data-bt-type="survey"> turns into the
+     LeadConnector iframe for the ID in BT_GHL.postJobSurvey. The page's own query
+     string (e.g. ?category=Plumbing) is passed through so GHL can pre-fill fields. */
+  var embedScriptLoaded = false;
+  function loadEmbedScript() {
+    if (embedScriptLoaded || document.querySelector('script[src="' + EMBED_SCRIPT + '"]')) return;
+    embedScriptLoaded = true;
+    var s = document.createElement("script");
+    s.src = EMBED_SCRIPT;
+    s.async = true;
+    document.body.appendChild(s);
+  }
+
+  function embeds(root) {
+    root.querySelectorAll("[data-bt-embed]").forEach(function (box) {
+      var key = box.getAttribute("data-bt-embed");
+      var type = box.getAttribute("data-bt-type") || "form"; // form | survey | booking
+      var id = (CFG[key] || "").trim();
+      if (!id) {
+        box.innerHTML =
+          '<div class="bt-embed-missing">This ' + (type === "booking" ? "calendar" : type) +
+          " isn't connected yet. Add its GHL ID as <code>" + key + "</code> in the site head code.</div>";
+        return;
+      }
+      var params = new URLSearchParams(location.search);
+      var extra = box.getAttribute("data-bt-params");
+      if (extra) new URLSearchParams(extra).forEach(function (v, k) { if (!params.has(k)) params.set(k, v); });
+      var qs = params.toString();
+      var frameId = (type === "booking" ? "bt-cal-" : "inline-") + id;
+      var iframe = document.createElement("iframe");
+      iframe.src = EMBED_BASE + type + "/" + encodeURIComponent(id) + (qs ? "?" + qs : "");
+      iframe.id = frameId;
+      iframe.title = box.getAttribute("data-bt-title") || "Form";
+      iframe.setAttribute("scrolling", type === "booking" ? "no" : "auto");
+      iframe.setAttribute("data-layout", "{'id':'INLINE'}");
+      iframe.setAttribute("data-trigger-type", "alwaysShow");
+      iframe.setAttribute("data-activation-type", "alwaysActivated");
+      iframe.setAttribute("data-deactivation-type", "neverDeactivate");
+      iframe.setAttribute("data-layout-iframe-id", frameId);
+      iframe.setAttribute("data-form-id", id);
+      iframe.setAttribute("data-form-name", iframe.title);
+      iframe.style.minHeight = (box.getAttribute("data-bt-height") || 560) + "px";
+      box.innerHTML = "";
+      box.appendChild(iframe);
+      loadEmbedScript();
+    });
+  }
+
+  ready(function () {
+    document.querySelectorAll("[data-bt-year]").forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
+    document.querySelectorAll(".bt").forEach(function (root) {
+      activeNav(root);
+      authLinks(root);
+      mobileMenu(root);
+      backToTop(root);
+      carousel(root);
+      embeds(root);
+    });
+  });
+})();
+
+</script>

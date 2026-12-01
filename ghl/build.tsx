@@ -69,14 +69,23 @@ window.BT_GHL = {
 };
 </script>`;
 
-const headCode = `<!-- Builders Terminal: paste into GHL > Sites > Website > Settings > Head tracking code -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
+const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">`;
+
+// Head code now only carries the settings, so it's short and the pages still look
+// right even if it's missing (the forms just show "not connected yet").
+const headCode = `<!-- Builders Terminal: paste into GHL > Sites > Website > Settings > Tracking code (Head) -->
 ${config}
+`;
+
+/** Each page snippet carries its own fonts, CSS and script, so one paste is enough. */
+const snippet = (path: string, body: string) => `<!-- Builders Terminal ${path}: paste ALL of this into one Custom JS/HTML (Code) element -->
+${fonts}
 <style>
 ${css}
 </style>
+${body}
 <script>
 ${js}
 </script>
@@ -92,11 +101,13 @@ const rows: string[] = [];
 let n = 0;
 for (const p of pages) {
   const body = renderToStaticMarkup(p.el);
-  writeFileSync(join(out, "pages", `${p.file}.html`), `<!-- ${p.path}: paste into a full-width Custom HTML/JS element -->\n${body}\n`);
+  const page = snippet(p.path, body);
+  writeFileSync(join(out, "pages", `${p.file}.html`), page);
+  // Preview = exactly what GHL gets: head code in <head>, the page snippet in <body>.
   const doc = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.description)}">
 <style>html,body{margin:0;padding:0}html{scroll-behavior:smooth}</style>
-${headCode}</head><body>${body}</body></html>`;
+${headCode}</head><body>${page}</body></html>`;
   writeFileSync(join(out, "preview", `${p.file === "home" ? "index" : p.file}.html`), doc);
   rows.push(`| \`${p.path}\` | \`pages/${p.file}.html\` | ${p.title} | ${p.description} |`);
   n++;

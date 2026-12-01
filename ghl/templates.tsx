@@ -107,7 +107,7 @@ function Footer() {
         <div className="bt-social">
           {SOCIAL.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
             </a>
           ))}
         </div>
