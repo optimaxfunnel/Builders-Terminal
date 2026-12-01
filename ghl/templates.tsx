@@ -2,19 +2,51 @@
 // ghl/build.tsx and only use classes from ghl/assets/bt.css (all prefixed bt-).
 import type { ReactNode } from "react";
 import {
-  ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, ChevronUp, Clock, HardHat, LogIn, MapPin, Menu,
-  MousePointerClick, Phone, PhoneCall, PoundSterling, ShieldCheck, Star, UserPlus, Users, Wrench, X,
+  ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, ChevronUp, CircleChevronRight, Clock, CornerDownRight,
+  HardHat, LogIn, MapPin, Menu, MousePointerClick, Phone, PhoneCall, PoundSterling, ShieldCheck, Star, UserPlus,
+  Users, Wrench, X,
 } from "lucide-react";
 import { ADVICE, ADVICE_BY_SLUG } from "@/content/advice";
 import { AREA_PAGES } from "@/content/areas";
 import type { AdviceArticle, AreaPage } from "@/content/types";
-import { TRADE_LINKS, CATEGORIES } from "@/data/categories";
+import { CATEGORIES } from "@/data/categories";
 import { renderMarkdown } from "@/lib/markdown";
-import { HeroBuilder, LaptopScene, TradesmanScene } from "@/components/illustrations";
 import AdviceIcon from "@/components/advice/AdviceIcon";
 
 const PHONE = "+44 7779 991313";
 const TEL = "tel:+447779991313";
+
+/** Where the original artwork lives. Upload the images to GHL > Media and set
+ *  GHL_ASSET_BASE to that folder's URL before running `npm run build:ghl` to stop depending on the old site. */
+const IMG = (process.env.GHL_ASSET_BASE || "https://buildersterminal.co.uk/public/assets/site/img/").replace(/\/?$/, "/");
+
+/** "Jobs For Tradesmen" list, in the same order as the original site. Links pre-select the category in the Post a Job survey. */
+const HOME_TRADES: [string, number][] = [
+  ["Building Work", 3], ["Bathroom Fitters", 15], ["Bricklayers", 3], ["Carpenters", 9], ["Carpet Fitters", 9],
+  ["Chimney", 11], ["Conservatory Installers", 7], ["Conversion", 7], ["Damp Proofing", 3], ["Demolition Contractors", 5],
+  ["Driveway Pavers", 3], ["Electricians", 6], ["Extension Builders", 7], ["Fascias", 11], ["Kitchen Fitters", 10],
+  ["Soffits", 11], ["Guttering Fencers", 11], ["Flooring Fitters", 9], ["Gas Engineers", 8], ["Groundworkers", 3],
+  ["Handymen", 9], ["Heating Engineers", 4], ["Insulation Installers", 3], ["Kitchen Fitters", 10], ["Landscape Gardeners", 9],
+  ["Locksmiths", 12], ["Loft Conversion", 7], ["New Home Builders", 3], ["Painters & Decorators", 9], ["Plasterers", 3],
+  ["Plumbers", 2], ["Restoration & Refurbish", 3], ["Roofers", 11], ["Security System Installers", 12], ["Stonemasons", 3],
+  ["Tilers", 13], ["Tree Surgeons", 9], ["Window Fitters", 14],
+];
+
+/** Footer "Services" links, with the original labels, in 3 columns of 8. */
+const FOOTER_SERVICES: [string, string][] = [
+  ["Builders in London", "builders-in-london"], ["Building Contractors South London", "building-contractors-south-london"],
+  ["Building Contractors South West London", "building-contractors-south-london"], ["Builders South East London", "builders-in-london"],
+  ["Builders South West London", "builders-in-london"], ["House Builders London", "house-builders-london"],
+  ["Carpenters South East London", "carpenters-in-south-east-london"], ["Carpenters South West London", "carpenters-in-south-east-london"],
+  ["Electricians South East London", "electricians-in-south-east-london"], ["Electricians in Wimbledon", "electricians-in-wimbledon"],
+  ["Electricians in Battersea", "electricians-in-south-east-london"], ["Builders South East London", "builders-in-london"],
+  ["House Builders London", "house-builders-london"], ["Electricians in Putney", "electricians-in-wimbledon"],
+  ["Carpenters in Wimbledon", "carpenters-in-south-east-london"], ["Handyman South East London", "handyman-in-south-east-london"],
+  ["Plumbers South East London", "plumbers-in-south-east-london"], ["Plumbers in Wimbledon", "plumbers-in-wimbledon"],
+  ["Plumbers in Battersea", "plumbers-in-battersea"], ["Plumbers in Balham", "plumbers-in-balham"],
+  ["Plumbers in Tooting", "plumbers-in-tooting"], ["Plumbers in Surbiton", "plumbers-in-surbiton"],
+  ["Roofers in London", "roofers-in-london"], ["Damp Proofing London", "damp-proofing-london"],
+];
 
 const NAV = [
   { href: "/", label: "Home", match: "/" },
@@ -24,33 +56,42 @@ const NAV = [
   { href: "/contact-us", label: "Contact Us", match: "/contact-us" },
 ];
 
+// Same order as the original carousel (3 slides of 2; the third repeats the first).
+const MARTIN = { name: "Martin Dodd", stars: 4, quote: "I found Builders Terminal a very useful aid. It showed me all the traders in my area capable of doing the work required. I then received quotes and decided which one I wanted. Easy!" };
+const PENELOPE = { name: "Penelope Sawell", stars: 4, quote: "Thanks to Builders Terminal as I rent a flat out and know no local, reliable tradesmen. I put my issue in and within a day I had 2 people to choose from to look at the damp in my flat. Probably this is my first port of call." };
 const TESTIMONIALS = [
-  { name: "Martin Dodd", quote: "I found Builders Terminal a very useful aid. It showed me all the traders in my area capable of doing the work required. I then received quotes and decided which one I wanted. Easy!" },
-  { name: "Penelope Sawell", quote: "Thanks to Builders Terminal as I rent a flat out and know no local, reliable tradesmen. I put my issue in and within a day I had 2 people to choose from to look at the damp in my flat. Probably this is my first port of call." },
+  MARTIN,
+  PENELOPE,
+  { name: "Kay Macdonald", stars: 4, quote: "Builders Terminal put me in contact with a range of builders in south east London who were interested in my job, therefore they didn’t mess us around when it came to giving competitive price quotes. Highly recommend!" },
+  { name: "Lynda Shaw", stars: 4, quote: "Used Builders Terminal for quotes and to find tradesman, happy with work done and price I chose to accept. Any queries or problems will receive their prompt and helpful support within 24 hours." },
+  MARTIN,
+  PENELOPE,
 ];
 
 const catName = (id: number) => CATEGORIES.find((c) => c.id === id)?.name ?? "";
 
 /* ---------- shared layout ---------- */
 
-function Header() {
+function Header({ home = false }: { home?: boolean }) {
   return (
-    <header className="bt-header">
+    <header className={`bt-header${home ? " bt-header-home" : ""}`}>
       <div className="bt-container bt-header-row">
-        <a href="/" className="bt-logo" aria-label="Builders Terminal home">BuildersTerminal</a>
+        <a href="/" className="bt-logo" aria-label="Builders Terminal home">
+          <img src={`${IMG}logo_black.png`} alt="Builders Terminal" width="230" height="32" />
+        </a>
         <div className="bt-desktop-nav">
           <a href={TEL} className="bt-call">Call Us <Phone size={14} /> {PHONE}</a>
           <nav aria-label="Main" className="bt-nav">
             {NAV.map((n) => (
               <a key={n.href} href={n.href} className="bt-nav-link" data-bt-match={n.match}>
                 {n.label}
-                <span className="bt-dot"><ChevronRight size={10} strokeWidth={3} /></span>
+                <CircleChevronRight className="bt-chev" size={14} strokeWidth={2.2} />
               </a>
             ))}
             <span className="bt-auth">
-              <a href="#" data-bt-link="loginUrl"><LogIn size={14} /> Login</a>
+              <a href="#" className="bt-login" data-bt-link="loginUrl"><LogIn size={13} /> Login</a>
               <span data-bt-auth-sep="">|</span>
-              <a href="#" data-bt-link="signupUrl"><UserPlus size={14} /> Sign up</a>
+              <a href="#" data-bt-link="signupUrl"><UserPlus size={13} /> Sign up</a>
             </span>
           </nav>
         </div>
@@ -74,13 +115,14 @@ function Header() {
 }
 
 const SOCIAL = [
-  { href: "https://www.facebook.com/buildersterminal/", label: "Facebook", d: "M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6H14z" },
-  { href: "https://twitter.com/builderterminal", label: "X (Twitter)", d: "M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" },
+  { href: "https://www.facebook.com/buildersterminal/", label: "Facebook", d: "M20 2H4a2 2 0 00-2 2v16a2 2 0 002 2h8.6v-7H10v-2.8h2.6V10c0-2.6 1.6-4 3.9-4 1.1 0 2 .1 2.3.1v2.7h-1.6c-1.3 0-1.5.6-1.5 1.5v1.9h3l-.4 2.8h-2.6v7H20a2 2 0 002-2V4a2 2 0 00-2-2z" },
+  { href: "https://twitter.com/builderterminal", label: "Twitter", d: "M23 4.6a9.3 9.3 0 01-2.6.7 4.6 4.6 0 002-2.5 9.2 9.2 0 01-2.9 1.1 4.6 4.6 0 00-7.8 4.2A13 13 0 011.6 3.2a4.6 4.6 0 001.4 6.1 4.6 4.6 0 01-2-.6v.1a4.6 4.6 0 003.7 4.5 4.6 4.6 0 01-2.1.1 4.6 4.6 0 004.3 3.2A9.2 9.2 0 010 18.5 13 13 0 007 20.6c8.5 0 13.1-7 13.1-13.1v-.6A9.3 9.3 0 0023 4.6z" },
   { href: "https://www.instagram.com/buildersterminal/", label: "Instagram", d: "M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3.1 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15.1 2 14.7 2 12 2z" },
-  { href: "https://www.linkedin.com/company/buildersterminal", label: "LinkedIn", d: "M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z" },
+  { href: "https://www.linkedin.com/in/reece-f-1064b01b1/", label: "LinkedIn", d: "M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z" },
 ];
 
 function Footer() {
+  const cols = [FOOTER_SERVICES.slice(0, 8), FOOTER_SERVICES.slice(8, 16), FOOTER_SERVICES.slice(16)];
   return (
     <footer className="bt-footer">
       <div className="bt-container bt-footer-grid">
@@ -91,28 +133,30 @@ function Footer() {
             <li><a href="/start-builder">Tradesmen Membership</a></li>
             <li><a href="/contact-us">Support</a></li>
             <li><a href="/how-it-works">How it works</a></li>
-            <li><a href="/advice">Advice centre</a></li>
+            <li><a href="/advice">Competitions</a></li>
           </ul>
         </div>
-        <div>
-          <h2>Services</h2>
-          <ul className="bt-footer-services">
-            {AREA_PAGES.map((a) => (
-              <li key={a.slug}><a href={`/${a.slug}`}>{a.navLabel}</a></li>
-            ))}
-          </ul>
-        </div>
+        {cols.map((col, i) => (
+          <div key={i}>
+            <h2 className={i === 0 ? "" : "bt-footer-h-spacer"} aria-hidden={i === 0 ? undefined : true}>{i === 0 ? "Services" : " "}</h2>
+            <ul>
+              {col.map(([label, slug], j) => (
+                <li key={j}><a href={`/${slug}`}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
       <div className="bt-footer-bottom">
         <div className="bt-social">
           {SOCIAL.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
             </a>
           ))}
         </div>
         <p>
-          Builders Terminal &copy; <span data-bt-year="">{new Date().getFullYear()}</span> &ndash; <a href="/privacy-policy">Privacy Policy</a> &middot;{" "}
+          Builders Terminal &copy; <span data-bt-year="">{new Date().getFullYear()}</span> - <a href="/privacy-policy">Privacy Policy</a> &middot;{" "}
           <a href="/terms">Terms &amp; Conditions</a>
         </p>
       </div>
@@ -120,13 +164,13 @@ function Footer() {
   );
 }
 
-export function Page({ children }: { children: ReactNode }) {
+export function Page({ children, home = false }: { children: ReactNode; home?: boolean }) {
   return (
-    <div className="bt">
-      <Header />
+    <div className={`bt${home ? " bt-home" : ""}`}>
+      <Header home={home} />
       <main>{children}</main>
       <Footer />
-      <button type="button" className="bt-top" data-bt-top="" aria-label="Back to top"><ChevronUp size={20} /></button>
+      <button type="button" className="bt-top" data-bt-top="" aria-label="Back to top"><ChevronUp size={24} /></button>
     </div>
   );
 }
@@ -146,66 +190,82 @@ const Html = ({ html, className }: { html: string; className?: string }) => (
 
 /* ---------- pages ---------- */
 
+/** The original hero wave (same path, two layers in two blues). */
+const WAVE =
+  "M-0.000,33.000 C-0.000,33.000 80.000,54.000 113.000,83.000 C146.000,112.000 147.000,152.000 183.000,174.000 C219.000,196.000 288.000,172.000 334.000,193.000 C380.000,214.000 379.000,282.000 427.000,317.000 C475.000,352.000 548.000,336.000 588.000,371.000 C628.000,406.000 614.000,483.000 647.000,513.000 C680.000,543.000 786.000,537.000 841.000,587.000 C896.000,637.000 885.000,739.000 932.000,776.000 C979.000,813.000 1026.000,796.000 1069.000,817.000 C1112.000,838.000 1135.000,865.000 1189.000,893.000 C1243.000,921.000 1433.000,970.000 1433.000,970.000 L1446.000,0.000 L-0.000,33.000 Z";
+
+function Stars({ n }: { n: number }) {
+  return (
+    <span className="bt-stars" aria-label={`${n} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className={i < n ? "is-on" : ""} />
+      ))}
+    </span>
+  );
+}
+
 export function HomePage() {
   return (
-    <Page>
+    <Page home>
       <section className="bt-hero">
-        <svg className="bt-hero-wave" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M120 0 C 60 120, 180 200, 90 320 C 10 430, 120 560, 60 600 L600 600 L600 0 Z" fill="#3d87eb" />
-          <path d="M160 0 C 110 110, 210 190, 140 300 C 80 400, 170 520, 120 600 L600 600 L600 0 Z" fill="#2f7be0" opacity=".35" />
-        </svg>
-        <svg className="bt-hero-left" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0 H380 C 300 150, 420 260, 330 380 C 260 470, 330 560, 300 600 H0 Z" fill="#eef2f7" />
-        </svg>
+        <div className="bt-deco" aria-hidden="true">
+          <div className="bt-deco-item bt-deco-1">
+            <svg viewBox="0 0 1446 970" preserveAspectRatio="none"><path d={WAVE} /></svg>
+          </div>
+          <div className="bt-deco-item bt-deco-2">
+            <svg viewBox="0 0 1446 970" preserveAspectRatio="none"><path d={WAVE} /></svg>
+          </div>
+        </div>
         <div className="bt-container bt-hero-grid">
           <div className="bt-hero-copy">
             <h1 className="bt-hero-title">Welcome To<br /><span className="bt-blue">Builders</span> Terminal</h1>
             <div className="bt-hero-cards">
-              <div className="bt-card bt-hero-card">
+              <div className="bt-hero-card">
                 <h2>For Customers</h2>
                 <p>Post a job through us and we will find local tradesmen for you. Absolutely free of charge!</p>
-                <a href="/post-job" className="bt-btn bt-btn-outline">Post Your Job</a>
+                <a href="/post-job" className="bt-hero-btn">Post Your Job</a>
               </div>
-              <div className="bt-card bt-hero-card">
+              <div className="bt-hero-card">
                 <h2>For Tradesmen</h2>
-                <p>Find more work from customers or collaboration offers from other tradesmen. Small monthly fee applies.</p>
-                <a href="/register-builder" className="bt-btn bt-btn-outline">Apply Today</a>
+                <p>Find more work from customers or collaboration offers from other tradesmen. Small monthly fee apply.</p>
+                <a href="/register-builder" className="bt-hero-btn">Apply Today</a>
               </div>
             </div>
           </div>
           <div className="bt-hero-media">
             <p className="bt-hero-title-m">Welcome To<br /><span className="bt-big">Builders</span> Terminal</p>
-            <div className="bt-hero-art"><HeroBuilder /></div>
+            <img className="bt-hero-img" src={`${IMG}hero-image.png`} alt="Smiling builder with a bucket and trowel behind a brick wall" width="1024" height="935" />
           </div>
         </div>
       </section>
 
-      <section className="bt-section">
+      <section className="bt-about">
         <div className="bt-container">
-          <h2 className="bt-title">About Us</h2>
-          <p className="bt-sub">A place where leading customers &amp; experienced tradesmen are already in contact.</p>
+          <h2 className="bt-about-title">About Us</h2>
+          <p className="bt-about-sub">A place where leading customers &amp; experienced tradesmen are already in contact.</p>
           <div className="bt-split">
-            <div className="bt-rounded"><LaptopScene /></div>
+            <img className="bt-about-img" src={`${IMG}about1.png`} alt="Laptop on a desk" width="1280" height="850" loading="lazy" />
             <div className="bt-split-text">
-              <h3 className="bt-underline">Customers Post a Job for Free</h3>
+              <h3>Customers Post a Job for Free</h3>
               <p>
-                Whether you&apos;re looking for builders in London, plumbers in Putney, a new kitchen in Stratford or a carpenter in
-                Clapham, take a moment to tell us a few details about your job. Then your work is done! We do all the running
-                around so that you don&apos;t have to. Contacting local professionals takes a lot of time, so we do it for you.
+                Whether you’re looking for builders in London, plumbers in Putney, new kitchen in Stratford or Carpenter in
+                Clapham. Take a moment to tell us and share a few details about your job – then your work is done! We do all
+                the running around so that you don’t have to! Contacting local professionals is very time consuming, so we do
+                it for you saving you hours of time.
               </p>
-              <a href="/post-job" className="bt-btn bt-btn-outline">Post Your Job</a>
+              <a href="/post-job" className="bt-hero-btn bt-sm">Post Your Job</a>
             </div>
           </div>
           <div className="bt-split bt-split-rev">
-            <div className="bt-rounded"><TradesmanScene /></div>
+            <img className="bt-about-img" src={`${IMG}about2.jpg`} alt="Tradesman laying bricks on a building site" width="2560" height="1536" loading="lazy" />
             <div className="bt-split-text">
-              <h3 className="bt-underline">Local Expert Tradesmen</h3>
+              <h3>Local Expert Tradesmen</h3>
               <p>
-                There are plenty of jobs that may fit your availability, but finding them is easier said than done. So if you
-                have 3 hours spare or a day free to travel 10 miles, your next job is waiting for you. Why not join us today?
-                It&apos;s free for 14 days and then only costs £20/month, pay as you go, to receive unlimited enquiries.
+                There are plenty of jobs that may fit your availability. This is easier said than done. So if you have 3 hours
+                spare or a day free to travel 10 miles, your next job is waiting for you. Why not join us today! It’s free for
+                14 days and then only costs £20/month pay as you go to receive unlimited enquiries.
               </p>
-              <a href="/register-builder" className="bt-btn bt-btn-outline">Apply Today</a>
+              <a href="/register-builder" className="bt-hero-btn bt-sm">Apply Today</a>
             </div>
           </div>
         </div>
@@ -216,19 +276,20 @@ export function HomePage() {
           <h2>Jobs For Tradesmen</h2>
           <p>A place where leading customers &amp; experienced tradesmen are already in contact.</p>
           <ul className="bt-trades">
-            {TRADE_LINKS.map((t) => (
-              <li key={t.label}>
-                <a href={`/post-job?category=${encodeURIComponent(catName(t.categoryId))}`}><Wrench /> {t.label}</a>
+            {HOME_TRADES.map(([label, id], i) => (
+              <li key={i}>
+                <CornerDownRight className="bt-trade-ic" />
+                <a href={`/post-job?category=${encodeURIComponent(catName(id))}`}>{label}</a>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="bt-section">
+      <section className="bt-clients">
         <div className="bt-container">
           <div className="bt-testi-head">
-            <h2><span>Customer</span> Testimonials</h2>
+            <h2>Customer <b>Testimonials</b></h2>
             <div className="bt-arrows" data-bt-arrows="">
               <button type="button" data-bt-prev="" aria-label="Previous testimonials"><ChevronLeft size={16} /></button>
               <button type="button" data-bt-next="" aria-label="Next testimonials"><ChevronRight size={16} /></button>
@@ -236,16 +297,14 @@ export function HomePage() {
           </div>
           <div className="bt-carousel" data-bt-carousel="" aria-roledescription="carousel" aria-label="Customer testimonials">
             <div className="bt-track">
-              {TESTIMONIALS.map((t) => (
-                <figure className="bt-slide" key={t.name}>
-                  <blockquote className="bt-quote">{t.quote}</blockquote>
+              {TESTIMONIALS.map((t, i) => (
+                <figure className="bt-slide" key={i}>
+                  <blockquote className="bt-quote"><p>{t.quote}</p></blockquote>
                   <figcaption className="bt-person">
-                    <span className="bt-avatar">{t.name.split(" ").map((p) => p[0]).join("")}</span>
-                    <span>
-                      <span className="bt-person-name">{t.name}</span>
-                      <span className="bt-stars" aria-label="5 out of 5 stars">
-                        {Array.from({ length: 5 }).map((_, i) => <Star key={i} />)}
-                      </span>
+                    <span className="bt-avatar" aria-hidden="true">{t.name.split(" ").map((p) => p[0]).join("")}</span>
+                    <span className="bt-overview">
+                      <b className="bt-person-name">{t.name}</b>
+                      <Stars n={t.stars} />
                     </span>
                   </figcaption>
                 </figure>

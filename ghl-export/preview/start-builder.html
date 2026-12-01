@@ -79,21 +79,21 @@ window.BT_GHL = {
 .bt .bt-underline { position: relative; display: inline-block; padding-bottom: 8px; }
 .bt .bt-underline::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 48px; height: 2px; background: var(--bt-brand); transform: translateX(-50%); }
 
-/* Header */
+/* Header (inner pages: white bar; home page: transparent over the hero, like the original) */
 .bt-header { position: sticky; top: 0; z-index: 40; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 .bt .bt-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
-.bt .bt-logo { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; color: #000; line-height: 1; white-space: nowrap; }
-@media (min-width: 640px) { .bt .bt-logo { font-size: 26px; } }
+.bt .bt-logo { display: block; flex-shrink: 0; }
+.bt .bt-logo img { width: 190px; height: auto; }
+@media (min-width: 1200px) { .bt .bt-logo img { width: 230px; } }
 .bt .bt-desktop-nav { display: none; flex-direction: column; align-items: flex-end; }
-.bt .bt-call { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; color: var(--bt-brand); font-size: 13px; font-weight: 500; }
-.bt .bt-nav { display: flex; align-items: center; gap: 4px; }
-.bt .bt-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px; border-radius: 3px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--bt-ink); white-space: nowrap; }
+.bt .bt-call { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 2px; color: var(--bt-brand); font-size: 14px; font-weight: 700; }
+.bt .bt-nav { display: flex; align-items: center; gap: 2px; }
+.bt .bt-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px 9px; border-radius: 3px; font-size: 12px; font-weight: 500; text-transform: uppercase; color: var(--bt-ink); white-space: nowrap; }
 .bt .bt-nav-link:hover { color: var(--bt-brand); }
-.bt .bt-nav-link .bt-dot { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--bt-brand); color: #fff; }
+.bt .bt-nav-link .bt-chev { width: 13px; height: 13px; flex-shrink: 0; }
 .bt .bt-nav-link.is-active { background: var(--bt-brand); color: #fff; }
-.bt .bt-nav-link.is-active .bt-dot { background: #fff; color: var(--bt-brand); }
-.bt .bt-auth { display: flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--bt-ink); white-space: nowrap; }
-.bt .bt-auth a { display: inline-flex; align-items: center; gap: 4px; }
+.bt .bt-auth { display: flex; align-items: center; gap: 4px; margin-left: 6px; font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--bt-ink); white-space: nowrap; }
+.bt .bt-auth a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 6px; }
 .bt .bt-auth a:hover { color: var(--bt-brand); }
 .bt .bt-menu-btn { display: grid; place-items: center; width: 48px; height: 40px; border-radius: 4px; background: var(--bt-brand); color: #fff; }
 .bt .bt-mobile-call { padding-bottom: 8px; text-align: right; font-weight: 700; color: var(--bt-brand); }
@@ -105,100 +105,143 @@ window.BT_GHL = {
 @media (min-width: 1024px) {
   .bt .bt-desktop-nav { display: flex; }
   .bt .bt-menu-btn, .bt .bt-mobile-call, .bt .bt-mobile-nav, .bt .bt-mobile-nav.is-open { display: none; }
-  .bt .bt-header-row { padding-top: 8px; padding-bottom: 8px; }
+  .bt .bt-header-row { padding-top: 10px; padding-bottom: 10px; }
+
+  /* Home: header floats over the blue wave with white links */
+  .bt-home .bt-header-home { position: absolute; left: 0; right: 0; background: transparent; box-shadow: none; }
+  .bt-home .bt-header-home .bt-header-row { padding-top: 22px; }
+  .bt-home .bt-header-home .bt-call { color: #fff; }
+  .bt-home .bt-header-home .bt-nav-link { color: #fff; font-size: 13px; }
+  .bt-home .bt-header-home .bt-nav-link:hover { color: var(--bt-navy); }
+  .bt-home .bt-header-home .bt-nav-link.is-active { background: transparent; color: #fff; }
+  .bt-home .bt-header-home .bt-auth { color: #fff; }
+  .bt-home .bt-header-home .bt-auth .bt-login { background: #3576d1; padding: 7px 16px; }
+  .bt-home .bt-header-home .bt-auth a:hover { color: #fff; }
+  .bt-home .bt-header-home .bt-auth .bt-login:hover { background: var(--bt-navy); }
 }
-@media (min-width: 1280px) {
-  .bt .bt-nav-link { padding: 8px 12px; font-size: 12px; }
-  .bt .bt-auth { margin-left: 12px; font-size: 12px; }
+@media (min-width: 1200px) {
+  .bt .bt-nav-link { padding: 8px 10px; font-size: 13px; }
+  .bt-home .bt-header-home .bt-nav-link { font-size: 15px; }
+  .bt .bt-auth { font-size: 12px; }
 }
 
 /* Footer */
 .bt .bt-footer { background: var(--bt-brand); color: #fff; }
-.bt .bt-footer-grid { display: grid; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
-@media (min-width: 768px) { .bt .bt-footer-grid { grid-template-columns: 200px 1fr; } }
-.bt .bt-footer h2 { color: #fff; font-size: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 16px; }
-.bt .bt-footer li { font-size: 13px; margin-bottom: 6px; }
-.bt .bt-footer a:hover { text-decoration: underline; }
-.bt .bt-footer-services { display: grid; gap: 0 24px; }
-@media (min-width: 640px) { .bt .bt-footer-services { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .bt .bt-footer-services { grid-template-columns: repeat(3, 1fr); } }
-.bt .bt-footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding: 16px 0; text-align: center; font-size: 12px; }
-.bt .bt-social { display: flex; justify-content: center; gap: 16px; margin-bottom: 8px; }
-.bt .bt-social svg { width: 16px; height: 16px; fill: currentColor; }
+.bt .bt-footer-grid { display: grid; gap: 0 30px; padding-top: 60px; }
+@media (min-width: 640px) { .bt .bt-footer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .bt .bt-footer-grid { grid-template-columns: repeat(4, 1fr); } }
+.bt .bt-footer h2 { color: #fff; font-size: 20px; font-weight: 300; text-transform: uppercase; margin: 20px 0; line-height: 22px; }
+.bt .bt-footer li { font-size: 14px; line-height: 20px; }
+.bt .bt-footer a { color: var(--bt-brand-light); }
+.bt .bt-footer a:hover { color: var(--bt-brand-light); text-decoration: underline; }
+@media (max-width: 991px) { .bt .bt-footer-h-spacer { display: none; } }
+.bt .bt-footer-bottom { margin-top: 60px; padding: 20px 0; background: #3576d1; text-align: center; font-size: 14px; color: #fff; }
+.bt .bt-footer-bottom p { color: #fff; }
+.bt .bt-social { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.bt .bt-social a { color: var(--bt-brand-light); }
+.bt .bt-social svg { width: 14px; height: 14px; fill: currentColor; }
 
 /* Back to top */
-.bt .bt-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bt-brand); color: #fff; box-shadow: var(--bt-shadow); opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .2s; }
+.bt .bt-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bt-brand-sky, #5eb6ff); color: #000; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .2s; }
 .bt .bt-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 
-/* Home hero */
-.bt .bt-hero { position: relative; overflow: hidden; background: var(--bt-page); }
-.bt .bt-hero-wave, .bt .bt-hero-left { position: absolute; top: 0; height: 100%; display: none; }
-.bt .bt-hero-wave { right: 0; width: 58%; }
-.bt .bt-hero-left { left: 0; width: 45%; }
-.bt .bt-hero-grid { position: relative; display: grid; gap: 32px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
-.bt .bt-hero-title { font-size: 44px; font-weight: 300; line-height: 1.2; display: none; }
-.bt .bt-hero-title-m { margin-bottom: 16px; font-size: 28px; font-weight: 300; line-height: 1.2; }
+/* Home page: grey page background like the original */
+.bt.bt-home { background: #eff2f7; }
+
+/* Home hero with the original two-layer wave */
+.bt .bt-hero { position: relative; overflow: hidden; }
+.bt .bt-deco { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 100%; }
+.bt .bt-deco-item { position: absolute; right: 0; display: block; width: 100%; height: 100%; }
+.bt .bt-deco-item svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.bt .bt-deco-1 { top: -3.6%; height: 103.5%; fill: #5eb6ff; }
+.bt .bt-deco-2 { top: -5.8%; height: 104.7%; fill: #1087eb; }
+.bt .bt-hero-grid { position: relative; display: grid; gap: 24px; align-items: center; padding-top: 32px; padding-bottom: 40px; }
+.bt .bt-hero-title { display: none; margin: 50px 0 20px; font-size: 50px; line-height: 55px; font-weight: 300; color: #333; }
+.bt .bt-hero-title .bt-blue { color: var(--bt-brand); font-weight: 300; }
+.bt .bt-hero-title-m { margin-bottom: 16px; font-size: 28px; font-weight: 300; line-height: 1.2; color: #333; }
 .bt .bt-hero-title-m .bt-big { font-size: 34px; }
-.bt .bt-blue { color: var(--bt-brand); }
-.bt .bt-hero-cards { display: grid; gap: 24px; margin-top: 32px; }
+.bt .bt-hero-cards { display: grid; gap: 30px; margin-top: 10px; }
 @media (min-width: 640px) { .bt .bt-hero-cards { grid-template-columns: 1fr 1fr; } }
-.bt .bt-hero-card { display: flex; flex-direction: column; padding: 20px; }
-.bt .bt-hero-card h2 { padding-bottom: 12px; border-bottom: 1px solid var(--bt-line); font-size: 16px; }
-.bt .bt-hero-card p { flex: 1; margin: 12px 0 16px; font-size: 14px; }
-.bt .bt-hero-card .bt-btn { align-self: flex-start; }
-.bt .bt-hero-art { max-width: 420px; margin: 0 auto; filter: drop-shadow(0 20px 25px rgba(0,0,0,.15)); }
-@media (min-width: 1024px) {
-  .bt .bt-hero { background: #fff; }
-  .bt .bt-hero-wave, .bt .bt-hero-left { display: block; }
-  .bt .bt-hero-grid { grid-template-columns: 1fr 1fr; min-height: 560px; padding-top: 64px; padding-bottom: 64px; }
+.bt .bt-hero-card { display: flex; flex-direction: column; padding: 10px 16px 16px; background: #fff; border: 1px solid #fff; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.3); transition: .3s; }
+.bt .bt-hero-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,.5); transform: translateY(-10px); }
+.bt .bt-hero-card h2 { margin: 10px 0; padding-bottom: 14px; border-bottom: 1px solid #eee; font-size: 18px; font-weight: 400; color: #333; }
+.bt .bt-hero-card p { flex: 1; margin: 10px 0 20px; font-size: 16px; font-weight: 300; line-height: 1.45; color: #333; }
+.bt .bt-hero-btn { align-self: flex-start; display: inline-block; padding: 8px 10px; border: 2px solid var(--bt-brand); border-radius: 5px; background: #fff; color: var(--bt-brand); font-size: 15px; font-weight: 600; text-align: center; transition: background-color .5s, color .5s; }
+.bt .bt-hero-btn:hover { background: var(--bt-brand); color: #fff; }
+.bt .bt-hero-btn.bt-sm { font-size: 14px; padding: 6px 10px; }
+.bt .bt-hero-img { width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+@media (min-width: 992px) {
+  .bt .bt-deco { display: block; width: calc(100% - 120px); }
+  .bt .bt-hero-grid { grid-template-columns: 1fr 1fr; gap: 30px; min-height: 42.1875vw; padding-top: 160px; padding-bottom: 190px; }
   .bt .bt-hero-copy { order: 1; }
   .bt .bt-hero-media { order: 2; }
   .bt .bt-hero-title { display: block; }
   .bt .bt-hero-title-m { display: none; }
   .bt .bt-hero-cards { max-width: 460px; }
 }
-@media (max-width: 1023px) { .bt .bt-hero-copy { order: 2; } .bt .bt-hero-media { order: 1; } }
+@media (max-width: 991px) {
+  .bt .bt-hero-copy { order: 2; }
+  .bt .bt-hero-media { order: 1; }
+}
+@media (min-width: 1600px) { .bt .bt-deco { width: calc(50% + 500px); } }
 
-/* About rows */
-.bt .bt-split { display: grid; gap: 40px; align-items: center; margin-top: 48px; }
+/* About */
+.bt .bt-about { padding: 80px 0; }
+.bt .bt-about-title { margin: 20px 0 30px; text-align: center; font-size: 30px; line-height: 33px; font-weight: 300; color: #000; }
+.bt .bt-about-sub { max-width: 720px; margin: -16px auto 0; text-align: center; font-size: 13px; font-weight: 300; color: #b9b9b9; }
+.bt .bt-split { display: grid; gap: 30px; align-items: center; margin-top: 50px; }
 @media (min-width: 768px) { .bt .bt-split { grid-template-columns: 1fr 1fr; } .bt .bt-split-rev > :first-child { order: 2; } }
+.bt .bt-about-img { width: 100%; height: auto; border-radius: 4px; }
 .bt .bt-split-text { text-align: center; }
-.bt .bt-split-text h3 { font-size: 26px; font-weight: 500; }
-.bt .bt-split-text p { margin: 16px 0 20px; font-size: 14px; }
-.bt .bt-rounded { border-radius: 4px; box-shadow: var(--bt-shadow); overflow: hidden; }
+.bt .bt-split-text h3 { position: relative; display: inline-block; margin-bottom: 30px; padding-bottom: 12px; font-size: 26px; font-weight: 300; color: #000; }
+.bt .bt-split-text h3::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 40px; height: 2px; background: var(--bt-brand); transform: translateX(-50%); }
+.bt .bt-split-text p { margin: 0 0 20px; padding: 0 10px; font-size: 13px; font-weight: 300; line-height: 1.6; color: #b9b9b9; }
 
 /* Trades band */
-.bt .bt-band { background: var(--bt-brand); color: #fff; padding: 64px 0; }
-.bt .bt-band h2 { color: #fff; text-align: center; font-size: 32px; }
-.bt .bt-band p { text-align: center; font-size: 14px; opacity: .9; margin-top: 8px; }
-.bt .bt-trades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; margin-top: 40px; font-size: 13px; }
-@media (min-width: 640px) { .bt .bt-trades { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1024px) { .bt .bt-trades { grid-template-columns: repeat(4, 1fr); } }
-.bt .bt-trades a { display: inline-flex; align-items: center; gap: 6px; }
-.bt .bt-trades a:hover { text-decoration: underline; }
-.bt .bt-trades svg { width: 12px; height: 12px; flex-shrink: 0; }
+.bt .bt-band { background: var(--bt-brand); color: #fff; padding: 80px 0; }
+.bt .bt-band h2 { color: #fff; text-align: center; font-size: 30px; font-weight: 300; }
+.bt .bt-band > div > p { text-align: center; font-size: 13px; font-weight: 300; margin-top: 8px; color: #fff; }
+.bt .bt-trades { margin-top: 30px; columns: 2; column-gap: 30px; }
+@media (min-width: 768px) { .bt .bt-trades { columns: 4; } }
+.bt .bt-trades li { position: relative; padding-left: 15px; font-size: 13px; line-height: 20px; break-inside: avoid; }
+.bt .bt-trades a { color: #fff; }
+.bt .bt-trades a:hover { color: var(--bt-brand-light); }
+.bt .bt-trade-ic { position: absolute; left: 0; top: 4px; width: 11px; height: 11px; transition: left .15s; }
+.bt .bt-trades li:hover .bt-trade-ic { left: 3px; }
 
-/* Testimonials */
-.bt .bt-testi-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
-.bt .bt-testi-head h2 { font-size: 22px; font-weight: 500; text-transform: uppercase; }
-.bt .bt-testi-head h2 span { border-bottom: 2px solid var(--bt-brand); padding-bottom: 2px; }
-.bt .bt-arrows { display: flex; gap: 8px; }
-.bt .bt-arrows button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 3px; background: #ccc; color: #fff; }
-.bt .bt-arrows button:hover { background: var(--bt-brand); }
+/* Testimonials (original look: folded-corner quotes, square dots) */
+.bt .bt-clients { padding: 80px 0; }
+.bt .bt-testi-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 50px; }
+.bt .bt-testi-head h2 { position: relative; font-size: 26px; font-weight: 300; text-transform: uppercase; color: #000; }
+.bt .bt-testi-head h2 b { font-weight: 700; }
+.bt .bt-testi-head h2::after { content: ""; position: absolute; left: 0; bottom: -20px; width: 50%; height: 4px; border-radius: 1px; background: var(--bt-brand); }
+.bt .bt-arrows { display: flex; gap: 6px; margin-top: 64px; margin-right: 15%; }
+.bt .bt-arrows button { display: grid; place-items: center; width: 30px; height: 30px; background: #666; color: #fff; opacity: .5; }
+.bt .bt-arrows button:hover { opacity: .9; }
 .bt .bt-carousel { overflow: hidden; }
-.bt .bt-track { display: flex; transition: transform .5s; }
+.bt .bt-track { display: flex; transition: transform .6s ease; }
 .bt .bt-slide { flex: 0 0 100%; padding: 0 2px; }
-@media (min-width: 768px) { .bt .bt-slide { flex-basis: 50%; padding: 0 16px; } }
-.bt .bt-quote { position: relative; background: var(--bt-brand); color: #fff; border-radius: 4px; padding: 20px 24px; font-size: 14px; font-style: italic; line-height: 1.7; }
-.bt .bt-quote::after { content: ""; position: absolute; left: 40px; bottom: -10px; width: 20px; height: 20px; background: var(--bt-brand); transform: rotate(45deg); }
-.bt .bt-person { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-left: 16px; }
-.bt .bt-avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 4px solid #fff; background: var(--bt-brand-light); color: var(--bt-navy); font-size: 18px; font-weight: 500; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-.bt .bt-person-name { display: block; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--bt-ink); }
-.bt .bt-stars { display: flex; gap: 1px; color: var(--bt-star); }
-.bt .bt-stars svg { width: 14px; height: 14px; fill: currentColor; }
-.bt .bt-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
-.bt .bt-dots button { width: 10px; height: 10px; border-radius: 50%; background: #d6d6d6; }
-.bt .bt-dots button.is-active { background: var(--bt-brand); }
+@media (min-width: 768px) {
+  .bt .bt-slide { flex-basis: 50%; padding: 0 20px 0 20px; }
+  .bt .bt-slide:nth-child(odd) { padding: 0 20px 0 0; }
+}
+.bt .bt-quote { position: relative; margin: 0 0 20px 20px; padding: 15px; background: var(--bt-brand); color: #fff; font-size: 13px; }
+.bt .bt-slide:nth-child(odd) .bt-quote { margin-left: 0; }
+.bt .bt-quote p { margin: 0; text-indent: 40px; line-height: 21px; }
+.bt .bt-quote::before, .bt .bt-quote::after { content: ""; position: absolute; left: 0; bottom: -20px; display: inline-block; }
+.bt .bt-quote::before { width: 20px; height: 20px; background: var(--bt-brand); box-shadow: inset 12px 0 13px rgba(0,0,0,.5); }
+.bt .bt-quote::after { width: 0; height: 0; border: 10px solid; border-color: transparent transparent #eff2f7 #eff2f7; }
+.bt .bt-person { display: flex; align-items: flex-start; gap: 0; margin-left: 20px; padding-left: 20px; }
+.bt .bt-slide:nth-child(odd) .bt-person { margin-left: 0; }
+.bt .bt-avatar { display: grid; place-items: center; width: 75px; height: 75px; flex-shrink: 0; border-radius: 50%; border: 2px solid #fff; background: var(--bt-brand-light); color: var(--bt-navy); font-size: 22px; font-weight: 500; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.bt .bt-overview { padding: 3px 0 0 15px; font-size: 13px; color: #999; }
+.bt .bt-person-name { display: block; padding: 5px 0 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--bt-brand); }
+.bt .bt-stars { display: flex; gap: 3px; color: #ffc000; }
+.bt .bt-stars svg { width: 14px; height: 14px; fill: none; stroke: currentColor; }
+.bt .bt-stars svg.is-on { fill: currentColor; }
+.bt .bt-dots { display: flex; justify-content: center; gap: 0; margin-top: 50px; }
+.bt .bt-dots button { width: 18px; height: 18px; margin: 1px 4px; border-radius: 0; background: #e2e2e2; border: 4px solid #fff; }
+.bt .bt-dots button.is-active { background: var(--bt-brand); border: 5px double #fff; }
 
 /* Advice */
 .bt .bt-subnav { background: #fff; border-bottom: 1px solid var(--bt-line); }
@@ -298,7 +341,7 @@ window.BT_GHL = {
 .bt .bt-h1 { font-size: 30px; font-weight: 500; margin-bottom: 24px; }
 
 </style>
-<div class="bt"><header class="bt-header"><div class="bt-container bt-header-row"><a href="/" class="bt-logo" aria-label="Builders Terminal home">BuildersTerminal</a><div class="bt-desktop-nav"><a href="tel:+447779991313" class="bt-call">Call Us <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> +44 7779 991313</a><nav aria-label="Main" class="bt-nav"><a href="/" class="bt-nav-link" data-bt-match="/">Home<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/advice" class="bt-nav-link" data-bt-match="/advice*|*-advice|/how-it-works">Advice<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/post-job" class="bt-nav-link" data-bt-match="/post-job">Post a Job<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/start-builder" class="bt-nav-link" data-bt-match="/start-builder|/register-builder">Tradesmen Membership<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><a href="/contact-us" class="bt-nav-link" data-bt-match="/contact-us">Contact Us<span class="bt-dot"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a><span class="bt-auth"><a href="#" data-bt-link="loginUrl"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg> Login</a><span data-bt-auth-sep="">|</span><a href="#" data-bt-link="signupUrl"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg> Sign up</a></span></nav></div><button type="button" class="bt-menu-btn" data-bt-menu="" aria-label="Open menu" aria-expanded="false" aria-controls="bt-mobile-nav"><span data-open=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></span><span data-close="" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div><div class="bt-container bt-mobile-call"><a href="tel:+447779991313">Call Us +44 7779 991313</a></div><nav id="bt-mobile-nav" aria-label="Mobile" class="bt-mobile-nav" data-bt-mobile-nav=""><ul class="bt-container"><li><a href="/" data-bt-match="/">Home</a></li><li><a href="/advice" data-bt-match="/advice*|*-advice|/how-it-works">Advice</a></li><li><a href="/post-job" data-bt-match="/post-job">Post a Job</a></li><li><a href="/start-builder" data-bt-match="/start-builder|/register-builder">Tradesmen Membership</a></li><li><a href="/contact-us" data-bt-match="/contact-us">Contact Us</a></li><li><a href="#" data-bt-link="loginUrl">Login</a></li><li><a href="#" data-bt-link="signupUrl">Sign up</a></li></ul></nav></header><main><div class="bt-page"><section class="bt-container bt-two bt-pad"><div><h1 style="font-size:34px;font-weight:300;line-height:1.2">Your next job is just around the corner</h1><p style="margin:16px 0 24px">There&#x27;s plenty of local work, but finding it is easier said than done. On Builders Terminal you choose your trades and how far you&#x27;ll travel, so every lead you receive is in the area where you want to work.</p><a href="/register-builder" class="bt-btn bt-btn-success bt-btn-lg">Apply Today</a></div><div class="bt-card bt-card-pad bt-center" style="color:#3d87eb"><svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" style="margin:0 auto"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><p style="margin-top:24px;color:#4a4d54;font-size:14px">Leads within <strong style="color:#333">5, 10, 15, 20 or 25+ miles</strong> of your base</p></div></section></div><section class="bt-section"><div class="bt-container"><h2 class="bt-title">Pay as you go simplicity</h2><p class="bt-sub">No joining fee and no contract. Try it free for 14 days, then it&#x27;s just <strong>£20/month</strong> for unlimited enquiries. Cancel any time.</p><div class="bt-grid-3 bt-mt-8"><div class="bt-card bt-feature"><span class="bt-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse-pointer-click" aria-hidden="true"><path d="M14 4.1 12 6"></path><path d="m5.1 8-2.9-.8"></path><path d="m6 12-1.9 2"></path><path d="M7.2 2.2 8 5.1"></path><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></svg></span><h3>Pick the jobs you want</h3><p>We only send you leads for the trades you choose and within the distance you&#x27;re willing to travel. You decide which ones to go for.</p></div><div class="bt-card bt-feature"><span class="bt-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><h3>Homeowners shortlist</h3><p>Register interest in a lead with a short message. Homeowners choose who to shortlist based on your profile and what you say.</p></div><div class="bt-card bt-feature"><span class="bt-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-call" aria-hidden="true"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg></span><h3>Call to arrange a quote</h3><p>Once you&#x27;re shortlisted we swap contact details straight away, so you can arrange a visit and quote.</p></div></div></div></section><div class="bt-page bt-pad"><div class="bt-container bt-narrow"><div class="bt-card bt-card-pad bt-membership"><div><h2 style="font-size:24px;margin-bottom:12px">Membership</h2><ul class="bt-checks"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> 14-day free trial</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Unlimited leads in your chosen trades and area</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Alerts the moment a matching job is posted</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Change your trades and travel distance any time</li></ul></div><div class="bt-center"><p class="bt-price">£20<small>/month</small></p><a href="/register-builder" class="bt-btn bt-btn-success bt-btn-lg bt-mt-4">Start free trial</a></div></div></div></div></main><footer class="bt-footer"><div class="bt-container bt-footer-grid"><div><h2>Home Owners</h2><ul><li><a href="/post-job">Post a job</a></li><li><a href="/start-builder">Tradesmen Membership</a></li><li><a href="/contact-us">Support</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/advice">Advice centre</a></li></ul></div><div><h2>Services</h2><ul class="bt-footer-services"><li><a href="/builders-in-london">Builders in London</a></li><li><a href="/building-contractors-south-london">Building Contractors South London</a></li><li><a href="/house-builders-london">House Builders London</a></li><li><a href="/carpenters-in-south-east-london">Carpenters South East London</a></li><li><a href="/electricians-in-south-east-london">Electricians South East London</a></li><li><a href="/electricians-in-wimbledon">Electricians in Wimbledon</a></li><li><a href="/handyman-in-south-east-london">Handyman South East London</a></li><li><a href="/plumbers-in-south-east-london">Plumbers South East London</a></li><li><a href="/plumbers-in-wimbledon">Plumbers in Wimbledon</a></li><li><a href="/plumbers-in-battersea">Plumbers in Battersea</a></li><li><a href="/plumbers-in-balham">Plumbers in Balham</a></li><li><a href="/plumbers-in-tooting">Plumbers in Tooting</a></li><li><a href="/plumbers-in-surbiton">Plumbers in Surbiton</a></li><li><a href="/roofers-in-london">Roofers in London</a></li><li><a href="/damp-proofing-london">Damp Proofing London</a></li></ul></div></div><div class="bt-footer-bottom"><div class="bt-social"><a href="https://www.facebook.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6H14z"></path></svg></a><a href="https://twitter.com/builderterminal" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"></path></svg></a><a href="https://www.instagram.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3.1 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"></path></svg></a><a href="https://www.linkedin.com/company/buildersterminal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"></path></svg></a></div><p>Builders Terminal © <span data-bt-year="">2026</span> – <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p></div></footer><button type="button" class="bt-top" data-bt-top="" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button></div>
+<link rel="preload" as="image" href="https://buildersterminal.co.uk/public/assets/site/img/logo_black.png"/><div class="bt"><header class="bt-header"><div class="bt-container bt-header-row"><a href="/" class="bt-logo" aria-label="Builders Terminal home"><img src="https://buildersterminal.co.uk/public/assets/site/img/logo_black.png" alt="Builders Terminal" width="230" height="32"/></a><div class="bt-desktop-nav"><a href="tel:+447779991313" class="bt-call">Call Us <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> +44 7779 991313</a><nav aria-label="Main" class="bt-nav"><a href="/" class="bt-nav-link" data-bt-match="/">Home<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/advice" class="bt-nav-link" data-bt-match="/advice*|*-advice|/how-it-works">Advice<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/post-job" class="bt-nav-link" data-bt-match="/post-job">Post a Job<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/start-builder" class="bt-nav-link" data-bt-match="/start-builder|/register-builder">Tradesmen Membership<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/contact-us" class="bt-nav-link" data-bt-match="/contact-us">Contact Us<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><span class="bt-auth"><a href="#" class="bt-login" data-bt-link="loginUrl"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg> Login</a><span data-bt-auth-sep="">|</span><a href="#" data-bt-link="signupUrl"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg> Sign up</a></span></nav></div><button type="button" class="bt-menu-btn" data-bt-menu="" aria-label="Open menu" aria-expanded="false" aria-controls="bt-mobile-nav"><span data-open=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></span><span data-close="" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div><div class="bt-container bt-mobile-call"><a href="tel:+447779991313">Call Us +44 7779 991313</a></div><nav id="bt-mobile-nav" aria-label="Mobile" class="bt-mobile-nav" data-bt-mobile-nav=""><ul class="bt-container"><li><a href="/" data-bt-match="/">Home</a></li><li><a href="/advice" data-bt-match="/advice*|*-advice|/how-it-works">Advice</a></li><li><a href="/post-job" data-bt-match="/post-job">Post a Job</a></li><li><a href="/start-builder" data-bt-match="/start-builder|/register-builder">Tradesmen Membership</a></li><li><a href="/contact-us" data-bt-match="/contact-us">Contact Us</a></li><li><a href="#" data-bt-link="loginUrl">Login</a></li><li><a href="#" data-bt-link="signupUrl">Sign up</a></li></ul></nav></header><main><div class="bt-page"><section class="bt-container bt-two bt-pad"><div><h1 style="font-size:34px;font-weight:300;line-height:1.2">Your next job is just around the corner</h1><p style="margin:16px 0 24px">There&#x27;s plenty of local work, but finding it is easier said than done. On Builders Terminal you choose your trades and how far you&#x27;ll travel, so every lead you receive is in the area where you want to work.</p><a href="/register-builder" class="bt-btn bt-btn-success bt-btn-lg">Apply Today</a></div><div class="bt-card bt-card-pad bt-center" style="color:#3d87eb"><svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" style="margin:0 auto"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><p style="margin-top:24px;color:#4a4d54;font-size:14px">Leads within <strong style="color:#333">5, 10, 15, 20 or 25+ miles</strong> of your base</p></div></section></div><section class="bt-section"><div class="bt-container"><h2 class="bt-title">Pay as you go simplicity</h2><p class="bt-sub">No joining fee and no contract. Try it free for 14 days, then it&#x27;s just <strong>£20/month</strong> for unlimited enquiries. Cancel any time.</p><div class="bt-grid-3 bt-mt-8"><div class="bt-card bt-feature"><span class="bt-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse-pointer-click" aria-hidden="true"><path d="M14 4.1 12 6"></path><path d="m5.1 8-2.9-.8"></path><path d="m6 12-1.9 2"></path><path d="M7.2 2.2 8 5.1"></path><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></svg></span><h3>Pick the jobs you want</h3><p>We only send you leads for the trades you choose and within the distance you&#x27;re willing to travel. You decide which ones to go for.</p></div><div class="bt-card bt-feature"><span class="bt-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><h3>Homeowners shortlist</h3><p>Register interest in a lead with a short message. Homeowners choose who to shortlist based on your profile and what you say.</p></div><div class="bt-card bt-feature"><span class="bt-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-call" aria-hidden="true"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg></span><h3>Call to arrange a quote</h3><p>Once you&#x27;re shortlisted we swap contact details straight away, so you can arrange a visit and quote.</p></div></div></div></section><div class="bt-page bt-pad"><div class="bt-container bt-narrow"><div class="bt-card bt-card-pad bt-membership"><div><h2 style="font-size:24px;margin-bottom:12px">Membership</h2><ul class="bt-checks"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> 14-day free trial</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Unlimited leads in your chosen trades and area</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Alerts the moment a matching job is posted</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Change your trades and travel distance any time</li></ul></div><div class="bt-center"><p class="bt-price">£20<small>/month</small></p><a href="/register-builder" class="bt-btn bt-btn-success bt-btn-lg bt-mt-4">Start free trial</a></div></div></div></div></main><footer class="bt-footer"><div class="bt-container bt-footer-grid"><div><h2>Home Owners</h2><ul><li><a href="/post-job">Post a job</a></li><li><a href="/start-builder">Tradesmen Membership</a></li><li><a href="/contact-us">Support</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/advice">Competitions</a></li></ul></div><div><h2 class="">Services</h2><ul><li><a href="/builders-in-london">Builders in London</a></li><li><a href="/building-contractors-south-london">Building Contractors South London</a></li><li><a href="/building-contractors-south-london">Building Contractors South West London</a></li><li><a href="/builders-in-london">Builders South East London</a></li><li><a href="/builders-in-london">Builders South West London</a></li><li><a href="/house-builders-london">House Builders London</a></li><li><a href="/carpenters-in-south-east-london">Carpenters South East London</a></li><li><a href="/carpenters-in-south-east-london">Carpenters South West London</a></li></ul></div><div><h2 class="bt-footer-h-spacer" aria-hidden="true"> </h2><ul><li><a href="/electricians-in-south-east-london">Electricians South East London</a></li><li><a href="/electricians-in-wimbledon">Electricians in Wimbledon</a></li><li><a href="/electricians-in-south-east-london">Electricians in Battersea</a></li><li><a href="/builders-in-london">Builders South East London</a></li><li><a href="/house-builders-london">House Builders London</a></li><li><a href="/electricians-in-wimbledon">Electricians in Putney</a></li><li><a href="/carpenters-in-south-east-london">Carpenters in Wimbledon</a></li><li><a href="/handyman-in-south-east-london">Handyman South East London</a></li></ul></div><div><h2 class="bt-footer-h-spacer" aria-hidden="true"> </h2><ul><li><a href="/plumbers-in-south-east-london">Plumbers South East London</a></li><li><a href="/plumbers-in-wimbledon">Plumbers in Wimbledon</a></li><li><a href="/plumbers-in-battersea">Plumbers in Battersea</a></li><li><a href="/plumbers-in-balham">Plumbers in Balham</a></li><li><a href="/plumbers-in-tooting">Plumbers in Tooting</a></li><li><a href="/plumbers-in-surbiton">Plumbers in Surbiton</a></li><li><a href="/roofers-in-london">Roofers in London</a></li><li><a href="/damp-proofing-london">Damp Proofing London</a></li></ul></div></div><div class="bt-footer-bottom"><div class="bt-social"><a href="https://www.facebook.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 00-2 2v16a2 2 0 002 2h8.6v-7H10v-2.8h2.6V10c0-2.6 1.6-4 3.9-4 1.1 0 2 .1 2.3.1v2.7h-1.6c-1.3 0-1.5.6-1.5 1.5v1.9h3l-.4 2.8h-2.6v7H20a2 2 0 002-2V4a2 2 0 00-2-2z"></path></svg></a><a href="https://twitter.com/builderterminal" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M23 4.6a9.3 9.3 0 01-2.6.7 4.6 4.6 0 002-2.5 9.2 9.2 0 01-2.9 1.1 4.6 4.6 0 00-7.8 4.2A13 13 0 011.6 3.2a4.6 4.6 0 001.4 6.1 4.6 4.6 0 01-2-.6v.1a4.6 4.6 0 003.7 4.5 4.6 4.6 0 01-2.1.1 4.6 4.6 0 004.3 3.2A9.2 9.2 0 010 18.5 13 13 0 007 20.6c8.5 0 13.1-7 13.1-13.1v-.6A9.3 9.3 0 0023 4.6z"></path></svg></a><a href="https://www.instagram.com/buildersterminal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3.1 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"></path></svg></a><a href="https://www.linkedin.com/in/reece-f-1064b01b1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"></path></svg></a></div><p>Builders Terminal © <span data-bt-year="">2026</span> - <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p></div></footer><button type="button" class="bt-top" data-bt-top="" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button></div>
 <script>
 /* Builders Terminal: front-end behaviour for the GoHighLevel export.
    Settings live in window.BT_GHL (set in the site's head code). */

@@ -74,6 +74,21 @@ For each row in `ghl-export/pages.md`:
 | Contact messages | Form submission → contact, with an internal notification workflow |
 | Emails | Workflow emails and SMS |
 
+## Images
+
+The logo, hero mascot and About photos load from the original site (`https://buildersterminal.co.uk/public/assets/site/img/`). If that site goes offline, the images will break. To avoid that, upload these four files to **GHL → Media**:
+
+- `logo_black.png`
+- `hero-image.png`
+- `about1.png`
+- `about2.jpg`
+
+Then rebuild with the folder address:
+
+```powershell
+$env:GHL_ASSET_BASE = "https://your-media-folder-url/"; npm run build:ghl
+```
+
 ## Notes
 
 - All CSS is scoped under `.bt` with `bt-` class names, so it won't affect GHL's own builder styles.
