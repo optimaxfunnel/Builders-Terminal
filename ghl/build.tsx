@@ -19,8 +19,8 @@ import { AREA_PAGES } from "@/content/areas";
 import { PRIVACY, TERMS } from "@/content/legal";
 import { BUSINESS_TYPES, CATEGORIES, TRAVEL_DISTANCES } from "@/data/categories";
 import {
-  AdviceHubPage, AreaLandingPage, ArticlePage, ContactPage, HomePage, HowItWorksPage, LegalPage, PostJobPage,
-  RegisterBuilderPage, StartBuilderPage,
+  AdviceHubPage, AreaLandingPage, ArticlePage, ContactPage, HiringAdvicePage, HomePage, HowItWorksPage, LegalPage,
+  PostJobPage, PricingAdvicePage, RegisterBuilderPage, StartBuilderPage,
 } from "./templates";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -49,7 +49,7 @@ const pages: Entry[] = [
   { path: "/contact-us", file: "contact-us", title: "Contact Us | Builders Terminal", description: "Get in touch with Builders Terminal. Call +44 7779 991313, send a message or book a call.", el: <ContactPage /> },
   { path: "/how-it-works", file: "how-it-works", title: "How it works | Builders Terminal", description: "How Builders Terminal connects homeowners with local tradesmen.", el: <HowItWorksPage /> },
   { path: "/advice", file: "advice", title: "Advice Centre | Builders Terminal", description: "Guides on planning permission, building regulations, hiring tradesmen, pricing, safety and more.", el: <AdviceHubPage /> },
-  ...ADVICE.map((a) => ({ path: `/${a.slug}`, file: a.slug, title: `${a.metaTitle} | Builders Terminal`, description: a.description, el: <ArticlePage a={a} /> })),
+  ...ADVICE.map((a) => ({ path: `/${a.slug}`, file: a.slug, title: `${a.metaTitle} | Builders Terminal`, description: a.description, el: a.slug === "hiring-advice" ? <HiringAdvicePage /> : a.slug === "pricing-advice" ? <PricingAdvicePage /> : <ArticlePage a={a} /> })),
   ...AREA_PAGES.map((p) => ({ path: `/${p.slug}`, file: p.slug, title: `${p.metaTitle} | Builders Terminal`, description: p.description, el: <AreaLandingPage p={p} /> })),
   { path: "/privacy-policy", file: "privacy-policy", title: "Privacy Policy | Builders Terminal", description: "How Builders Terminal collects and uses personal information.", el: <LegalPage title="Privacy Notice" body={ghlPrivacy} /> },
   { path: "/terms", file: "terms", title: "Terms and Conditions | Builders Terminal", description: "Terms for using Builders Terminal.", el: <LegalPage title="Terms and Conditions" body={ghlTerms} /> },

@@ -2,12 +2,12 @@
 // ghl/build.tsx and only use classes from ghl/assets/bt.css (all prefixed bt-).
 import type { ReactNode } from "react";
 import {
-  ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, ChevronUp, CircleChevronRight, Clock, CornerDownRight,
-  HardHat, LogIn, MapPin, Menu, MousePointerClick, Phone, PhoneCall, PoundSterling, ShieldCheck, Star, UserPlus,
-  Users, Wrench, X,
+  AppWindow, Bath, BookOpen, Building2, ChevronLeft, ChevronRight, ChevronUp, CircleChevronRight, CookingPot,
+  CornerDownRight, Droplets, Flame, Grid3x3, Hammer, HardHat, Home, House, LogIn, Menu, MousePointerClick, Phone,
+  PhoneCall, PoundSterling, Rocket, ShieldCheck, Star, Thermometer, UserPlus, Users, Wrench, X, Zap,
+  type LucideIcon,
 } from "lucide-react";
-import { ADVICE, ADVICE_BY_SLUG } from "@/content/advice";
-import { AREA_PAGES } from "@/content/areas";
+import { ADVICE_BY_SLUG } from "@/content/advice";
 import type { AdviceArticle, AreaPage } from "@/content/types";
 import { CATEGORIES } from "@/data/categories";
 import { renderMarkdown } from "@/lib/markdown";
@@ -318,15 +318,28 @@ export function HomePage() {
   );
 }
 
+/* ---------- inner pages (laid out like the original site) ---------- */
+
+/** Blueprint-style picture tile with a trade icon, used where the original shows stock photos. */
+const CAT_ICON: Record<number, LucideIcon> = {
+  3: Building2, 2: Droplets, 4: Thermometer, 5: Hammer, 6: Zap, 7: Home, 8: Flame, 9: Wrench, 10: CookingPot,
+  11: House, 12: ShieldCheck, 13: Grid3x3, 14: AppWindow, 15: Bath,
+};
+function TradeTile({ cat, className = "" }: { cat: number; className?: string }) {
+  const Icon = CAT_ICON[cat] ?? Wrench;
+  return (
+    <div className={`bt-tile ${className}`} aria-hidden="true">
+      <Icon strokeWidth={1.3} />
+    </div>
+  );
+}
+
 export function PostJobPage() {
   return (
     <Page>
-      <div className="bt-page bt-pad">
-        <div className="bt-container bt-narrow">
-          <div className="bt-card bt-card-pad">
-            <h1 className="bt-h1">Post your job for free</h1>
-            <Embed cfg="postJobSurvey" type="survey" title="Post a Job" height={700} />
-          </div>
+      <div className="bt-page bt-plain">
+        <div className="bt-container">
+          <Embed cfg="postJobSurvey" type="survey" title="Post a Job" height={700} />
         </div>
       </div>
     </Page>
@@ -336,15 +349,9 @@ export function PostJobPage() {
 export function RegisterBuilderPage() {
   return (
     <Page>
-      <div className="bt-page bt-pad">
-        <div className="bt-container bt-narrow">
-          <div className="bt-card bt-card-pad">
-            <h1 className="bt-h1">Sign up to be a tradesperson</h1>
-            <p style={{ marginBottom: 24, fontSize: 14 }}>
-              Free for 14 days, then £20/month for unlimited leads. Tell us about you, your business and your trades.
-            </p>
-            <Embed cfg="tradesmanSurvey" type="survey" title="Tradesman sign up" height={760} />
-          </div>
+      <div className="bt-page bt-plain">
+        <div className="bt-container">
+          <Embed cfg="tradesmanSurvey" type="survey" title="Tradesman sign up" height={760} />
         </div>
       </div>
     </Page>
@@ -352,64 +359,42 @@ export function RegisterBuilderPage() {
 }
 
 const STEPS = [
-  { icon: MousePointerClick, title: "Pick the jobs you want", text: "We only send you leads for the trades you choose and within the distance you're willing to travel. You decide which ones to go for." },
-  { icon: Users, title: "Homeowners shortlist", text: "Register interest in a lead with a short message. Homeowners choose who to shortlist based on your profile and what you say." },
-  { icon: PhoneCall, title: "Call to arrange a quote", text: "Once you're shortlisted we swap contact details straight away, so you can arrange a visit and quote." },
+  { icon: MousePointerClick, title: "Pick the jobs you want", text: "We’ll only send you leads where you want them. You choose which leads you’re interested in." },
+  { icon: Users, title: "Homeowners shortlist", text: "Homeowners make their choice based on the profiles and feedback of interested trades." },
+  { icon: PhoneCall, title: "Call to arrange a quote", text: "Once shortlisted, we’ll put you in touch with the homeowner so you can arrange a visit and quote." },
 ];
 
 export function StartBuilderPage() {
   return (
     <Page>
       <div className="bt-page">
-        <section className="bt-container bt-two bt-pad">
+        <section className="bt-container bt-sb-hero">
           <div>
-            <h1 style={{ fontSize: 34, fontWeight: 300, lineHeight: 1.2 }}>Your next job is just around the corner</h1>
-            <p style={{ margin: "16px 0 24px" }}>
-              There&apos;s plenty of local work, but finding it is easier said than done. On Builders Terminal you choose your
-              trades and how far you&apos;ll travel, so every lead you receive is in the area where you want to work.
+            <h1 className="bt-sb-title">Your next job is just around the corner</h1>
+            <p className="bt-sb-text">
+              There’s plenty of local work but finding it is easier said than done. On Builders Terminal, you choose your
+              trades and how far you’ll travel, so every lead you receive is exactly where you want to work.
             </p>
-            <a href="/register-builder" className="bt-btn bt-btn-success bt-btn-lg">Apply Today</a>
+            <a href="/register-builder" className="bt-btn-green">Apply Today</a>
           </div>
-          <div className="bt-card bt-card-pad bt-center" style={{ color: "#3d87eb" }}>
-            <MapPin size={80} strokeWidth={1.3} style={{ margin: "0 auto" }} />
-            <p style={{ marginTop: 24, color: "#4a4d54", fontSize: 14 }}>
-              Leads within <strong style={{ color: "#333" }}>5, 10, 15, 20 or 25+ miles</strong> of your base
-            </p>
-          </div>
+          <img className="bt-sb-img" src={`${IMG}about2.jpg`} alt="Tradesman laying bricks on a building site" width="2560" height="1536" />
         </section>
-      </div>
-      <section className="bt-section">
-        <div className="bt-container">
-          <h2 className="bt-title">Pay as you go simplicity</h2>
-          <p className="bt-sub">No joining fee and no contract. Try it free for 14 days, then it&apos;s just <strong>£20/month</strong> for unlimited enquiries. Cancel any time.</p>
-          <div className="bt-grid-3 bt-mt-8">
+        <section className="bt-container bt-sb-features">
+          <h2 className="bt-sb-h2">Pay as you go simplicity</h2>
+          <p className="bt-sb-sub">
+            There are no joining fees. Try it free for 14 days, then it’s just £20/month to receive unlimited enquiries.
+            Learn more about how Builders Terminal works.
+          </p>
+          <div className="bt-grid-3">
             {STEPS.map(({ icon: Icon, title, text }) => (
-              <div className="bt-card bt-feature" key={title}>
+              <div className="bt-card bt-sb-card" key={title}>
                 <span className="bt-icon-circle"><Icon /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-      <div className="bt-page bt-pad">
-        <div className="bt-container bt-narrow">
-          <div className="bt-card bt-card-pad bt-membership">
-            <div>
-              <h2 style={{ fontSize: 24, marginBottom: 12 }}>Membership</h2>
-              <ul className="bt-checks">
-                {["14-day free trial", "Unlimited leads in your chosen trades and area", "Alerts the moment a matching job is posted", "Change your trades and travel distance any time"].map((f) => (
-                  <li key={f}><Check /> {f}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bt-center">
-              <p className="bt-price">£20<small>/month</small></p>
-              <a href="/register-builder" className="bt-btn bt-btn-success bt-btn-lg bt-mt-4">Start free trial</a>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
     </Page>
   );
@@ -422,21 +407,13 @@ export function ContactPage() {
         <div className="bt-container bt-narrow">
           <div className="bt-card bt-contact-card">
             <span className="bt-contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="40" height="40">
-                <path d="M40 6c8 0 16 2 18 6 4 2 6 10 6 18L44 50H30L14 34V20z" fill="#3d87eb" transform="rotate(-45 32 32) scale(.8) translate(8 4)" />
-                <circle cx="38" cy="26" r="5" fill="#fff" />
-                <path d="M16 40l-8 16 16-8z" fill="#00408e" />
-              </svg>
+              <Rocket size={34} strokeWidth={1.8} />
             </span>
-            <h1 className="bt-center" style={{ fontSize: 24, color: "#3d87eb" }}>Drop Us a Message</h1>
-            <p className="bt-center" style={{ fontSize: 14, color: "#8a8d93", margin: "4px 0 24px" }}>
-              Or call us on <a href={TEL} style={{ color: "#3d87eb" }}>{PHONE}</a>
-            </p>
+            <h1 className="bt-contact-h1">Drop Us a Message</h1>
             <Embed cfg="contactForm" type="form" title="Contact us" height={480} />
           </div>
           <div className="bt-card bt-card-pad bt-mt-8">
-            <h2 className="bt-center" style={{ fontSize: 24, marginBottom: 8 }}>Prefer to talk? Book a call</h2>
-            <p className="bt-center" style={{ fontSize: 14, marginBottom: 24 }}>Pick a time that suits you and we&apos;ll call you back.</p>
+            <h2 className="bt-contact-h1">Prefer to talk? Book a call</h2>
             <Embed cfg="bookingCalendar" type="booking" title="Book a call" height={700} />
           </div>
         </div>
@@ -464,13 +441,33 @@ function Subnav() {
   );
 }
 
-function LinkList({ slugs }: { slugs: string[] }) {
+/** Row of three picture cards, as on the original Advice centre. */
+function AdviceCards({ slugs }: { slugs: string[] }) {
   return (
-    <ul className="bt-link-list">
-      {slugs.map((s) => (
-        <li key={s}><a href={`/${s}`}><ArrowRight /> {ADVICE_BY_SLUG[s].title}</a></li>
-      ))}
-    </ul>
+    <div className="bt-grid-3 bt-adv-row">
+      {slugs.map((s) => {
+        const a = ADVICE_BY_SLUG[s];
+        return (
+          <a key={s} href={`/${s}`} className="bt-pic-card">
+            <AdviceIcon icon={a.icon} className="bt-tile bt-pic" />
+            <span>{a.title}</span>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function FeatureCard({ title, text, href, cta, art, reverse = false }: { title: string; text: string; href: string; cta: string; art: ReactNode; reverse?: boolean }) {
+  return (
+    <section className={`bt-feature-card${reverse ? " is-rev" : ""}`}>
+      <div className="bt-feature-copy">
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <a href={href} className="bt-btn-green">{cta}</a>
+      </div>
+      <div className="bt-feature-art">{art}</div>
+    </section>
   );
 }
 
@@ -479,33 +476,151 @@ export function AdviceHubPage() {
     <Page>
       <div className="bt-page">
         <Subnav />
-        <div className="bt-container bt-pad">
-          <h1 className="bt-title">Advice centre</h1>
-          <div className="bt-grid-3 bt-mt-8">
-            {ADVICE.filter((a) => a.section === "guides").map((a) => (
-              <a key={a.slug} href={`/${a.slug}`} className="bt-card bt-advice-card">
-                <AdviceIcon icon={a.icon} className="bt-tile" />
-                <p>{a.title}</p>
+        <div className="bt-container bt-adv">
+          <h1 className="bt-adv-title">Advice centre</h1>
+          <AdviceCards slugs={["advice-planning-permission", "advice-building-regulations", "advice-permitted-development"]} />
+          <FeatureCard
+            title="Advice on hiring a tradesman"
+            text="Detailed advice for how to choose, hire and work with tradespeople and ensure a successful project."
+            href="/hiring-advice"
+            cta="Read our hiring advice"
+            art={<TradeTile cat={9} className="bt-feature-tile" />}
+          />
+          <AdviceCards slugs={["advice-electrical-safety", "advice-gas-safety", "advice-carbon-monoxide"]} />
+          <FeatureCard
+            reverse
+            title="Pricing guides"
+            text="Before you can tackle any project, you'll want to get a good idea of how much the job will cost. Our comprehensive guides will show you the price of home improvement work."
+            href="/pricing-advice"
+            cta="Read More"
+            art={<AdviceIcon icon="pricing" className="bt-tile bt-feature-tile" />}
+          />
+          <AdviceCards slugs={["advice-understanding-contracts", "advice-dealing-dispute", "advice-building-noise"]} />
+          <FeatureCard
+            title="Trust Marks"
+            text="Find out which accreditations and registrations to look for when you hire, and how to check them for yourself."
+            href="/advice-trust-marks"
+            cta="Read More"
+            art={<AdviceIcon icon="trust" className="bt-tile bt-feature-tile" />}
+          />
+        </div>
+      </div>
+    </Page>
+  );
+}
+
+/* Hiring advice + pricing guides: card grids like the original. Each card opens the
+   Post a Job survey with the matching category, so homeowners can get quotes straight away. */
+const HIRING: [string, number][] = [
+  ["Architectural services", 3], ["Bathroom fitting", 15], ["Bricklaying", 3], ["Carpentry & joinery", 9], ["Carpet fitting", 9],
+  ["Chimneys & fireplaces", 11], ["Conservatories", 7], ["Conversions", 7], ["Damp proofing", 3], ["Demolition & clearing", 5],
+  ["Driveways", 3], ["Electrical", 6], ["Extensions", 7], ["Fascias, soffits & guttering", 11], ["Fencing specialist", 9],
+  ["Flooring", 9], ["Gas work", 8], ["Groundwork & foundations", 3], ["Handyman", 9], ["Heating", 4],
+  ["Insulation specialists", 3], ["Kitchen fitting", 10], ["Landscape gardening", 9], ["Locksmiths", 12], ["Loft conversions", 7],
+  ["New builds", 3], ["Painting & decorating", 9], ["Plastering", 3], ["Plumbing", 2], ["Restoration and refurbishment", 3],
+  ["Roofing", 11], ["Security systems", 12], ["Stonemasonry", 3], ["Tiling", 13], ["Tree Surgery", 9], ["Windows", 14],
+];
+
+const PRICING: [string[], number][] = [
+  [["Architect costs", "Structural engineer costs", "New build house costs"], 3],
+  [["Bathroom fitting costs", "Wet room costs", "Shower fitting costs"], 15],
+  [["New boiler & boiler repair cost"], 4],
+  [["Carpet fitting costs"], 9],
+  [["CCTV & security installation costs"], 12],
+  [["Cost of installing central heating"], 4],
+  [["Chimney sweep costs"], 11],
+  [["Chimney repair costs"], 11],
+  [["Conservatory costs"], 7],
+  [["Damp proofing costs"], 3],
+  [["Demolition costs"], 5],
+  [["Driveway paving costs"], 3],
+  [["Electrician costs", "Cost to rewire a house", "Electrical safety certificate cost"], 6],
+  [["Fascias & soffits costs"], 11],
+  [["Fencing costs"], 9],
+  [["Garden landscaping costs", "New garden decking cost", "Laying turf cost", "Artificial grass installation cost", "Building a new patio cost"], 9],
+  [["Gutter repair costs"], 11],
+  [["Gutter cleaning costs"], 11],
+  [["Handyman costs", "Flat pack furniture assembly costs"], 9],
+  [["Home extension costs", "Bathroom extension costs", "Kitchen extension costs", "Bungalow extension cost", "Conservatory extension cost"], 7],
+  [["Insulation costs", "Cavity wall insulation costs", "Loft insulation costs", "Roof insulation costs"], 3],
+  [["Kitchen fitting costs", "Kitchen worktop fitting costs"], 10],
+  [["Laminate flooring installation costs"], 9],
+  [["Loft conversion costs", "Bungalow loft conversion costs", "Dormer loft conversion cost", "Hip to gable loft conversion costs", "Mansard loft conversion costs"], 7],
+  [["Locksmith costs"], 12],
+  [["Painting and decorating costs"], 9],
+  [["Plastering & rendering cost"], 3],
+  [["Plumbing costs", "Bathroom plumbing costs"], 2],
+  [["Repointing and bricklaying costs"], 3],
+  [["Roofing costs", "Roof repair costs"], 11],
+  [["Tiling costs"], 13],
+  [["Tree removal costs"], 9],
+  [["Wood floor installation costs"], 9],
+  [["New window cost", "Window replacement & fitting costs", "Double glazed window costs"], 14],
+  [["Underfloor heating costs"], 4],
+];
+
+const quoteLink = (cat: number) => `/post-job?category=${encodeURIComponent(catName(cat))}`;
+
+function GuideIntro({ title, sub }: { title: string; sub: string }) {
+  return (
+    <>
+      <h1 className="bt-adv-title">{title}</h1>
+      <p className="bt-adv-sub">{sub}</p>
+    </>
+  );
+}
+
+function GuideText({ slug }: { slug: string }) {
+  const { html } = renderMarkdown(ADVICE_BY_SLUG[slug].body);
+  return <article className="bt-card bt-card-pad bt-prose bt-guide-text"><Html html={html} /></article>;
+}
+
+export function HiringAdvicePage() {
+  return (
+    <Page>
+      <div className="bt-page">
+        <Subnav />
+        <div className="bt-container bt-adv">
+          <GuideIntro
+            title="Hiring advice"
+            sub="From tree surgeons to tilers, from plumbers to plasterers, we have detailed advice on how to choose, hire and work with tradespeople and ensure a successful project from start to finish."
+          />
+          <div className="bt-grid-3 bt-adv-row">
+            {HIRING.map(([label, cat]) => (
+              <a key={label} href={quoteLink(cat)} className="bt-pic-card">
+                <TradeTile cat={cat} className="bt-pic" />
+                <span>{label}</span>
               </a>
             ))}
           </div>
-          <section className="bt-card bt-card-pad bt-block">
-            <h2>Advice on hiring a tradesman</h2>
-            <p>How to choose, hire and work with tradespeople, so your project goes smoothly.</p>
-            <a href="/hiring-advice" className="bt-btn bt-btn-outline">Read our hiring advice</a>
-            <div className="bt-mt-8"><LinkList slugs={["advice-electrical-safety", "advice-gas-safety", "advice-carbon-monoxide"]} /></div>
-          </section>
-          <section className="bt-card bt-card-pad bt-block">
-            <h2>Pricing guides</h2>
-            <p>Before you start any project, you&apos;ll want a good idea of what it will cost. Our guides give typical London prices for common home improvement jobs.</p>
-            <a href="/pricing-advice" className="bt-btn bt-btn-outline">Read more</a>
-            <div className="bt-mt-8"><LinkList slugs={["advice-understanding-contracts", "advice-dealing-dispute", "advice-building-noise"]} /></div>
-          </section>
-          <section className="bt-card bt-card-pad bt-block">
-            <h2>Trust marks</h2>
-            <p>Find out which accreditations and registrations to look for, and how to check them, before you hire.</p>
-            <a href="/advice-trust-marks" className="bt-btn bt-btn-outline">Read more</a>
-          </section>
+          <GuideText slug="hiring-advice" />
+        </div>
+      </div>
+    </Page>
+  );
+}
+
+export function PricingAdvicePage() {
+  return (
+    <Page>
+      <div className="bt-page">
+        <Subnav />
+        <div className="bt-container bt-adv">
+          <GuideIntro
+            title="Pricing guides"
+            sub="Before you can tackle any project, you'll want to get a good idea of how much the job will cost. Our comprehensive guides will show you the price of any home improvement work."
+          />
+          <div className="bt-grid-3 bt-adv-row">
+            {PRICING.map(([items, cat]) => (
+              <a key={items[0]} href={quoteLink(cat)} className="bt-pic-card bt-price-card">
+                <TradeTile cat={cat} className="bt-pic" />
+                <span className="bt-price-list">
+                  {items.map((it) => <span key={it}>{it}</span>)}
+                </span>
+              </a>
+            ))}
+          </div>
+          <GuideText slug="pricing-advice" />
         </div>
       </div>
     </Page>
@@ -514,7 +629,6 @@ export function AdviceHubPage() {
 
 export function ArticlePage({ a }: { a: AdviceArticle }) {
   const { html, toc, readingMinutes } = renderMarkdown(a.body);
-  const related = ADVICE.filter((x) => x.slug !== a.slug && x.section === a.section).slice(0, 3);
   return (
     <Page>
       <div className="bt-page">
@@ -531,20 +645,10 @@ export function ArticlePage({ a }: { a: AdviceArticle }) {
               </ul>
             </nav>
           </aside>
-          <article className="bt-card bt-card-pad bt-article">
+          <article className="bt-card bt-article">
             <h1>{a.title}</h1>
-            <p className="bt-reading"><Clock /> Reading time: {readingMinutes} minute{readingMinutes === 1 ? "" : "s"}</p>
-            <Html className="bt-prose bt-mt-4" html={html} />
-            <div className="bt-cta-box">
-              <p>Ready to get started? Post your job for free and we&apos;ll find local tradesmen for you.</p>
-              <a href="/post-job" className="bt-btn bt-btn-primary">Post Your Job</a>
-            </div>
-            {related.length > 0 && (
-              <div className="bt-related">
-                <h2>Related advice</h2>
-                <ul>{related.map((r) => <li key={r.slug}><a href={`/${r.slug}`}>{r.title}</a></li>)}</ul>
-              </div>
-            )}
+            <p className="bt-reading">Reading time: {readingMinutes} minute{readingMinutes === 1 ? "" : "s"}</p>
+            <Html className="bt-prose bt-article-body" html={html} />
           </article>
         </div>
       </div>
@@ -556,19 +660,17 @@ export function AreaLandingPage({ p }: { p: AreaPage }) {
   const { html } = renderMarkdown(p.body);
   return (
     <Page>
-      <div className="bt-page bt-pad">
+      <div className="bt-page bt-area">
         <div className="bt-container">
-          <div className="bt-card bt-card-pad">
-            <h1 className="bt-h1">{p.h1}</h1>
-            <Embed
-              cfg="postJobSurvey"
-              type="survey"
-              title="Post a Job"
-              height={700}
-              params={`category=${encodeURIComponent(catName(p.categoryId))}&source=${encodeURIComponent(p.slug)}`}
-            />
-          </div>
-          <article className="bt-card bt-card-pad bt-prose bt-mt-8"><Html html={html} /></article>
+          <h1 className="bt-area-h1">{p.h1}</h1>
+          <Embed
+            cfg="postJobSurvey"
+            type="survey"
+            title="Post a Job"
+            height={700}
+            params={`category=${encodeURIComponent(catName(p.categoryId))}&source=${encodeURIComponent(p.slug)}`}
+          />
+          <article className="bt-area-body"><Html html={html} /></article>
         </div>
       </div>
     </Page>
@@ -590,18 +692,20 @@ const TRADE_STEPS = [
 
 function StepsCard({ title, items, cta }: { title: string; items: string[][]; cta: ReactNode }) {
   return (
-    <section className="bt-card bt-card-pad bt-block">
-      <h2>{title}</h2>
-      <ol className="bt-steps">
-        {items.map(([h, t], i) => (
-          <li key={h}>
-            <span className="bt-step-num">{i + 1}</span>
-            <h3>{h}</h3>
-            <p>{t}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="bt-mt-8">{cta}</div>
+    <section className="bt-feature-card bt-steps-card">
+      <div>
+        <h2>{title}</h2>
+        <ol className="bt-steps">
+          {items.map(([h, t], i) => (
+            <li key={h}>
+              <span className="bt-step-num">{i + 1}</span>
+              <h3>{h}</h3>
+              <p>{t}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="bt-mt-8">{cta}</div>
+      </div>
     </section>
   );
 }
@@ -611,10 +715,10 @@ export function HowItWorksPage() {
     <Page>
       <div className="bt-page">
         <Subnav />
-        <div className="bt-container bt-pad">
-          <h1 className="bt-title">How it works</h1>
-          <StepsCard title="For homeowners" items={CUSTOMER_STEPS} cta={<a href="/post-job" className="bt-btn bt-btn-primary">Post Your Job</a>} />
-          <StepsCard title="For tradesmen" items={TRADE_STEPS} cta={<a href="/start-builder" className="bt-btn bt-btn-success">Tradesmen Membership</a>} />
+        <div className="bt-container bt-adv">
+          <h1 className="bt-adv-title">How it works</h1>
+          <StepsCard title="For homeowners" items={CUSTOMER_STEPS} cta={<a href="/post-job" className="bt-btn-green">Post Your Job</a>} />
+          <StepsCard title="For tradesmen" items={TRADE_STEPS} cta={<a href="/start-builder" className="bt-btn-green">Tradesmen Membership</a>} />
         </div>
       </div>
     </Page>
@@ -625,12 +729,10 @@ export function LegalPage({ title, body }: { title: string; body: string }) {
   const { html } = renderMarkdown(body);
   return (
     <Page>
-      <div className="bt-page bt-pad">
-        <article className="bt-container bt-narrow">
-          <div className="bt-card bt-card-pad">
-            <h1 className="bt-h1">{title}</h1>
-            <Html className="bt-prose" html={html} />
-          </div>
+      <div className="bt-page bt-legal">
+        <article className="bt-container">
+          <h1>{title}</h1>
+          <Html className="bt-legal-body" html={html} />
         </article>
       </div>
     </Page>
