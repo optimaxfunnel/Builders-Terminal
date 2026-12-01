@@ -63,7 +63,27 @@ For each row in `ghl-export/pages.md`:
 3. Add a **full-width section** with no padding, one row and one column. Then add a **Custom JS/HTML** element and paste in **the whole** page file, from the first `<!--` line to the closing `</script>`. The styles at the top and the script at the bottom are part of it. Save, then check the page with **Preview** or on the live URL. The editor canvas may not run scripts, so the mobile menu and carousel only work in preview or live.
 4. In the page's SEO settings, enter the title and description from `pages.md`.
 
-## 4. Replace the old app logic with GHL
+## 4. Link the pages together
+
+Every menu, button and footer link points to a page path such as `/post-job` or `/advice`. They work as soon as two things are true:
+
+1. **Each GHL page has the right path.** In GHL, open each page's settings and set its **path** (URL slug) to the one in `pages.md`, for example `post-job`, `advice` or `plumbers-in-balham`. The home page should be the website's home page.
+2. **You test on the live domain.** Inside the GHL editor and builder Preview, the address is GHL's own (`app.gohighlevel.com/...`), so links can't find your pages there. Check them on your published site instead (Sites → Websites → Domain).
+
+If GHL won't let you use a path, or you named a page differently, add it to `paths` in the head code. Our name goes on the left, your GHL path on the right:
+
+```js
+paths: {
+  "/":         "/home",
+  "/post-job": "/post-a-job"
+}
+```
+
+If your site lives in a sub-folder, or you want links to always use the full address, set `siteUrl`, for example `siteUrl: "https://www.buildersterminal.co.uk"`. All internal links then become full links to that site. This also lets you click through from GHL's Preview.
+
+The menu highlight for the current page follows these settings too.
+
+## 5. Replace the old app logic with GHL
 
 | Feature in the Next.js app | GHL equivalent |
 | --- | --- |

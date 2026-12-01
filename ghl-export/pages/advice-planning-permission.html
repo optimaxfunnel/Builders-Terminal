@@ -463,9 +463,47 @@
     return p === "" ? "/" : p;
   }
 
+  /* ---- Internal links ----
+     Pages link to each other with paths like "/post-job". Two optional settings make
+     that work however the GHL site is set up:
+       siteUrl: "https://www.example.co.uk"   -> links become absolute (needed when the
+                site lives in a sub-folder, or to test links from GHL's preview)
+       paths:   { "/post-job": "/post-a-job" } -> use when a GHL page path differs   */
+  var SITE = String(CFG.siteUrl || "").trim().replace(/\/+$/, "");
+  var PATHS = CFG.paths || {};
+  var SITE_PREFIX = "";
+  try { SITE_PREFIX = SITE ? normalisePath(new URL(SITE).pathname).replace(/^\/$/, "") : ""; } catch (e) { SITE_PREFIX = ""; }
+
+  function mapPath(p) {
+    return Object.prototype.hasOwnProperty.call(PATHS, p) ? PATHS[p] : p;
+  }
+
+  function fixLinks(root) {
+    root.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (href.indexOf("//") === 0) return; // protocol-relative external link
+      var cut = href.search(/[?#]/);
+      var path = cut === -1 ? href : href.slice(0, cut);
+      var rest = cut === -1 ? "" : href.slice(cut);
+      var mapped = mapPath(path);
+      if (mapped.charAt(0) !== "/" && !/^https?:/i.test(mapped)) mapped = "/" + mapped;
+      a.setAttribute("href", /^https?:/i.test(mapped) ? mapped + rest : (SITE || "") + mapped + rest);
+    });
+  }
+
+  /** The current page's path in our own naming (undoing siteUrl prefix and the paths map). */
+  function currentPath() {
+    var here = normalisePath(location.pathname);
+    if (SITE_PREFIX && here.indexOf(SITE_PREFIX) === 0) here = normalisePath(here.slice(SITE_PREFIX.length));
+    for (var k in PATHS) {
+      if (Object.prototype.hasOwnProperty.call(PATHS, k) && normalisePath(String(PATHS[k]).replace(/^https?:\/\/[^/]+/i, "")) === here) return k;
+    }
+    return here;
+  }
+
   /* Highlight the current page in the header and the advice sub-menu. */
   function activeNav(root) {
-    var here = normalisePath(location.pathname);
+    var here = currentPath();
     root.querySelectorAll("[data-bt-match]").forEach(function (a) {
       var patterns = a.getAttribute("data-bt-match").split("|");
       var hit = patterns.some(function (pat) {
@@ -628,6 +666,7 @@
     document.querySelectorAll("[data-bt-year]").forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
     document.querySelectorAll(".bt").forEach(function (root) {
       activeNav(root);
+      fixLinks(root);
       authLinks(root);
       mobileMenu(root);
       backToTop(root);
