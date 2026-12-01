@@ -12,13 +12,21 @@ import type { AdviceArticle, AreaPage } from "@/content/types";
 import { CATEGORIES } from "@/data/categories";
 import { renderMarkdown } from "@/lib/markdown";
 import AdviceIcon from "@/components/advice/AdviceIcon";
+import { HeroBuilder, LaptopScene, TradesmanScene } from "@/components/illustrations";
 
 const PHONE = "+44 7779 991313";
 const TEL = "tel:+447779991313";
 
-/** Where the original artwork lives. Upload the images to GHL > Media and set
- *  GHL_ASSET_BASE to that folder's URL before running `npm run build:ghl` to stop depending on the old site. */
-const IMG = (process.env.GHL_ASSET_BASE || "https://buildersterminal.co.uk/public/assets/site/img/").replace(/\/?$/, "/");
+/** Pictures are built into the page (our own drawings), so nothing breaks if another site
+ *  goes away. To use real photos, upload them to GHL > Media and paste their links into
+ *  BT_GHL.images (logo, hero, aboutCustomers, aboutTradesmen) in the settings. */
+function Art({ name, alt, className = "", children }: { name: string; alt: string; className?: string; children: ReactNode }) {
+  return (
+    <span className={`bt-art ${className}`} data-bt-img={name} data-bt-alt={alt}>
+      {children}
+    </span>
+  );
+}
 
 /** "Jobs For Tradesmen" list, in the same order as the original site. Links pre-select the category in the Post a Job survey. */
 const HOME_TRADES: [string, number][] = [
@@ -77,7 +85,7 @@ function Header({ home = false }: { home?: boolean }) {
     <header className={`bt-header${home ? " bt-header-home" : ""}`}>
       <div className="bt-container bt-header-row">
         <a href="/" className="bt-logo" aria-label="Builders Terminal home">
-          <img src={`${IMG}logo_black.png`} alt="Builders Terminal" width="230" height="32" />
+          <Art name="logo" alt="Builders Terminal" className="bt-logo-art"><span className="bt-logo-text">Builders<span>Terminal</span></span></Art>
         </a>
         <div className="bt-desktop-nav">
           <a href={TEL} className="bt-call">Call Us <Phone size={14} /> {PHONE}</a>
@@ -234,7 +242,7 @@ export function HomePage() {
           </div>
           <div className="bt-hero-media">
             <p className="bt-hero-title-m">Welcome To<br /><span className="bt-big">Builders</span> Terminal</p>
-            <img className="bt-hero-img" src={`${IMG}hero-image.png`} alt="Smiling builder with a bucket and trowel behind a brick wall" width="1024" height="935" />
+            <Art name="hero" alt="Smiling builder with a bucket and trowel behind a brick wall" className="bt-hero-img"><HeroBuilder /></Art>
           </div>
         </div>
       </section>
@@ -244,7 +252,7 @@ export function HomePage() {
           <h2 className="bt-about-title">About Us</h2>
           <p className="bt-about-sub">A place where leading customers &amp; experienced tradesmen are already in contact.</p>
           <div className="bt-split">
-            <img className="bt-about-img" src={`${IMG}about1.png`} alt="Laptop on a desk" width="1280" height="850" loading="lazy" />
+            <Art name="aboutCustomers" alt="Laptop on a desk" className="bt-about-img"><LaptopScene /></Art>
             <div className="bt-split-text">
               <h3>Customers Post a Job for Free</h3>
               <p>
@@ -257,7 +265,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="bt-split bt-split-rev">
-            <img className="bt-about-img" src={`${IMG}about2.jpg`} alt="Tradesman laying bricks on a building site" width="2560" height="1536" loading="lazy" />
+            <Art name="aboutTradesmen" alt="Tradesman laying bricks on a building site" className="bt-about-img"><TradesmanScene /></Art>
             <div className="bt-split-text">
               <h3>Local Expert Tradesmen</h3>
               <p>
@@ -377,7 +385,7 @@ export function StartBuilderPage() {
             </p>
             <a href="/register-builder" className="bt-btn-green">Apply Today</a>
           </div>
-          <img className="bt-sb-img" src={`${IMG}about2.jpg`} alt="Tradesman laying bricks on a building site" width="2560" height="1536" />
+          <Art name="aboutTradesmen" alt="Tradesman laying bricks on a building site" className="bt-sb-img"><TradesmanScene /></Art>
         </section>
         <section className="bt-container bt-sb-features">
           <h2 className="bt-sb-h2">Pay as you go simplicity</h2>

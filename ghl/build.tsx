@@ -74,6 +74,15 @@ window.BT_GHL = {
     // Only list pages whose GHL path is different, e.g.
     // "/":         "/home",
     // "/post-job": "/post-a-job",
+  },
+
+  /* Pictures. Built-in drawings are used until you paste links to your own images
+     (upload them in GHL > Media, then copy each file's URL). */
+  images: {
+    logo:           "",  // your logo (shown at about 230 x 32)
+    hero:           "",  // home page main picture
+    aboutCustomers: "",  // home page: "Customers Post a Job for Free"
+    aboutTradesmen: ""   // home page + membership page: tradesman photo
   }
 };
 </script>`;
@@ -155,4 +164,73 @@ ${surveyOptions}
 `,
 );
 
-console.log(`Built ${n} pages into ${out}`);
+/* ---------- The whole website in ONE file ----------
+   Every page becomes a <section data-bt-route="/path"> inside one shared header/footer,
+   and links switch pages with "#/path" addresses. Works pasted into a single GHL page,
+   opened straight from disk, or hosted anywhere. */
+function slice(html: string, start: string, end: string, fromEnd = false) {
+  const a = html.indexOf(start);
+  const b = fromEnd ? html.lastIndexOf(end) : html.indexOf(end, a);
+  if (a < 0 || b < 0) throw new Error(`Couldn't find ${start}…${end}`);
+  return html.slice(a, b + end.length);
+}
+const chrome = renderToStaticMarkup(<PostJobPage />); // an inner page: plain header, no home styling
+const header = slice(chrome, "<header", "</header>");
+const footerAndTop = chrome.slice(chrome.indexOf("<footer"), chrome.lastIndexOf("</div>"));
+
+const sections = pages.map((p) => {
+  let main = slice(renderToStaticMarkup(p.el), "<main>", "</main>", true).slice(6, -7);
+  // Keep in-page anchors unique per page (several articles share headings like "introduction").
+  main = main
+    .replace(/ id="([^"]+)"/g, ` id="${p.file}--$1"`)
+    .replace(/href="#(?!\/)([^"]+)"/g, `href="#${p.file}--$1"`);
+  return `<section data-bt-route="${p.path}" data-bt-title="${esc(p.title)}"${p.path === "/" ? "" : " hidden"}>${main}</section>`;
+});
+sections.push(
+  `<section data-bt-route="/404" data-bt-title="Page not found | Builders Terminal" hidden><div class="bt-page bt-pad"><div class="bt-container bt-center"><h1 class="bt-adv-title">Page not found</h1><p class="bt-adv-sub">Sorry, we couldn't find that page.</p><p class="bt-mt-8"><a href="#/" class="bt-btn-green">Go to the home page</a></p></div></div></section>`,
+);
+
+// Internal links: "/post-job" -> "#/post-job" (the in-file page switcher).
+const toHash = (html: string) => html.replace(/href="\/(?!\/)/g, 'href="#/');
+const siteBody = toHash(
+  `<div class="bt bt-home" data-bt-site="">${header.replace('class="bt-header"', 'class="bt-header bt-header-home"')}<main>${sections.join("\n")}</main>${footerAndTop}</div>`,
+);
+
+const home = pages[0];
+const fullSite = `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(home.title)}</title>
+<meta name="description" content="${esc(home.description)}">
+<!-- =====================================================================
+  BUILDERS TERMINAL: THE COMPLETE WEBSITE IN ONE FILE
+  - Double-click to open it in a browser, host it anywhere, or paste ALL of
+    it into ONE Custom JS/HTML (Code) element on a single GHL page.
+  - Every menu item, button and link works inside this file (addresses
+    look like  yoursite.com/#/post-job ).
+  - Fill in your GHL IDs and image links in the settings just below. You
+    don't need the separate head code when you use this file.
+===================================================================== -->
+${config}
+${fonts}
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 0; }
+.bt [data-bt-route][hidden] { display: none !important; }
+${css}
+</style>
+</head>
+<body>
+${siteBody}
+<script>
+${js}
+</script>
+</body>
+</html>
+`;
+writeFileSync(join(out, "builders-terminal-full-site.html"), fullSite);
+writeFileSync(join(out, "preview", "full-site.html"), fullSite);
+
+console.log(`Built ${n} pages into ${out} (+ builders-terminal-full-site.html, ${Math.round(fullSite.length / 1024)} KB)`);

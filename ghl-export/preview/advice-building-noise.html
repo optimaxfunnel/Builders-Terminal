@@ -21,6 +21,15 @@ window.BT_GHL = {
     // Only list pages whose GHL path is different, e.g.
     // "/":         "/home",
     // "/post-job": "/post-a-job",
+  },
+
+  /* Pictures. Built-in drawings are used until you paste links to your own images
+     (upload them in GHL > Media, then copy each file's URL). */
+  images: {
+    logo:           "",  // your logo (shown at about 230 x 32)
+    hero:           "",  // home page main picture
+    aboutCustomers: "",  // home page: "Customers Post a Job for Free"
+    aboutTradesmen: ""   // home page + membership page: tradesman photo
   }
 };
 </script>
@@ -447,8 +456,19 @@ window.BT_GHL = {
 .bt .bt-contact-h1 { margin-bottom: 24px; text-align: center; font-size: 22px; font-weight: 400; color: var(--bt-brand); }
 .bt .bt-contact-icon { color: var(--bt-brand); }
 
+/* Built-in pictures (swappable for real photos via BT_GHL.images) */
+.bt .bt-art { display: block; }
+.bt .bt-art svg, .bt .bt-art img { display: block; width: 100%; height: auto; }
+.bt .bt-logo-art { width: auto; }
+.bt .bt-logo-art img { width: 190px; height: auto; }
+@media (min-width: 1200px) { .bt .bt-logo-art img { width: 230px; } }
+.bt .bt-logo-text { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #000; white-space: nowrap; }
+@media (min-width: 1200px) { .bt .bt-logo-text { font-size: 27px; } }
+.bt .bt-hero-img svg { filter: drop-shadow(0 12px 20px rgba(0,0,0,.18)); }
+.bt .bt-about-img, .bt .bt-sb-img { overflow: hidden; border-radius: 4px; }
+
 </style>
-<link rel="preload" as="image" href="https://buildersterminal.co.uk/public/assets/site/img/logo_black.png"/><div class="bt"><header class="bt-header"><div class="bt-container bt-header-row"><a href="/" class="bt-logo" aria-label="Builders Terminal home"><img src="https://buildersterminal.co.uk/public/assets/site/img/logo_black.png" alt="Builders Terminal" width="230" height="32"/></a><div class="bt-desktop-nav"><a href="tel:+447779991313" class="bt-call">Call Us <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> +44 7779 991313</a><nav aria-label="Main" class="bt-nav"><a href="/" class="bt-nav-link" data-bt-match="/">Home<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/advice" class="bt-nav-link" data-bt-match="/advice*|*-advice|/how-it-works">Advice<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/post-job" class="bt-nav-link" data-bt-match="/post-job">Post a Job<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/start-builder" class="bt-nav-link" data-bt-match="/start-builder|/register-builder">Tradesmen Membership<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/contact-us" class="bt-nav-link" data-bt-match="/contact-us">Contact Us<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><span class="bt-auth"><a href="#" class="bt-login" data-bt-link="loginUrl"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg> Login</a><span data-bt-auth-sep="">|</span><a href="#" data-bt-link="signupUrl"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg> Sign up</a></span></nav></div><button type="button" class="bt-menu-btn" data-bt-menu="" aria-label="Open menu" aria-expanded="false" aria-controls="bt-mobile-nav"><span data-open=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></span><span data-close="" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div><div class="bt-container bt-mobile-call"><a href="tel:+447779991313">Call Us +44 7779 991313</a></div><nav id="bt-mobile-nav" aria-label="Mobile" class="bt-mobile-nav" data-bt-mobile-nav=""><ul class="bt-container"><li><a href="/" data-bt-match="/">Home</a></li><li><a href="/advice" data-bt-match="/advice*|*-advice|/how-it-works">Advice</a></li><li><a href="/post-job" data-bt-match="/post-job">Post a Job</a></li><li><a href="/start-builder" data-bt-match="/start-builder|/register-builder">Tradesmen Membership</a></li><li><a href="/contact-us" data-bt-match="/contact-us">Contact Us</a></li><li><a href="#" data-bt-link="loginUrl">Login</a></li><li><a href="#" data-bt-link="signupUrl">Sign up</a></li></ul></nav></header><main><div class="bt-page"><nav aria-label="Advice" class="bt-subnav"><ul class="bt-container"><li><a href="/advice" data-bt-match="/advice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Advice</a></li><li><a href="/hiring-advice" data-bt-match="/hiring-advice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-hat" aria-hidden="true"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"></path><path d="M14 6a6 6 0 0 1 6 6v3"></path><path d="M4 15v-3a6 6 0 0 1 6-6"></path><rect x="2" y="15" width="20" height="4" rx="1"></rect></svg> Hiring Advice</a></li><li><a href="/pricing-advice" data-bt-match="/pricing-advice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pound-sterling" aria-hidden="true"><path d="M17 18a2 2 0 01-2 2H5a3 3 0 003-3V8a4 4 0 018 0"></path><path d="M6 12h7"></path></svg> Pricing Guides</a></li><li><a href="/advice-trust-marks" data-bt-match="/advice-trust-marks"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Trust Marks</a></li><li><a href="/how-it-works" data-bt-match="/how-it-works"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg> How it works</a></li></ul></nav><div class="relative grid place-items-center overflow-hidden bg-[#1f4f93] text-white bt-tile bt-tile-lg bt-article-banner" style="background-image:linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(135deg, #3d87eb, #00408e);background-size:22px 22px, 22px 22px, 100% 100%"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-2 h-20 w-20 opacity-90" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg></div><div class="bt-container bt-article-grid"><aside class="bt-card bt-toc"><nav aria-label="Contents"><h2>Contents</h2><ul><li><a href="#building-noise">Building noise</a></li><li><a href="#typical-permitted-hours">Typical permitted hours</a></li><li><a href="#being-a-good-neighbour">Being a good neighbour</a></li><li><a href="#if-noise-becomes-a-problem">If noise becomes a problem</a></li></ul></nav></aside><article class="bt-card bt-article"><h1>Building noise</h1><p class="bt-reading">Reading time: 1 minute</p><div class="bt-prose bt-article-body"><h2 id="building-noise">Building noise</h2><p>Building work is noisy, but there are sensible limits.</p>
+<div class="bt"><header class="bt-header"><div class="bt-container bt-header-row"><a href="/" class="bt-logo" aria-label="Builders Terminal home"><span class="bt-art bt-logo-art" data-bt-img="logo" data-bt-alt="Builders Terminal"><span class="bt-logo-text">Builders<span>Terminal</span></span></span></a><div class="bt-desktop-nav"><a href="tel:+447779991313" class="bt-call">Call Us <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> +44 7779 991313</a><nav aria-label="Main" class="bt-nav"><a href="/" class="bt-nav-link" data-bt-match="/">Home<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/advice" class="bt-nav-link" data-bt-match="/advice*|*-advice|/how-it-works">Advice<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/post-job" class="bt-nav-link" data-bt-match="/post-job">Post a Job<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/start-builder" class="bt-nav-link" data-bt-match="/start-builder|/register-builder">Tradesmen Membership<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><a href="/contact-us" class="bt-nav-link" data-bt-match="/contact-us">Contact Us<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right lucide-chevron-right-circle bt-chev" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg></a><span class="bt-auth"><a href="#" class="bt-login" data-bt-link="loginUrl"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg> Login</a><span data-bt-auth-sep="">|</span><a href="#" data-bt-link="signupUrl"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg> Sign up</a></span></nav></div><button type="button" class="bt-menu-btn" data-bt-menu="" aria-label="Open menu" aria-expanded="false" aria-controls="bt-mobile-nav"><span data-open=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></span><span data-close="" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div><div class="bt-container bt-mobile-call"><a href="tel:+447779991313">Call Us +44 7779 991313</a></div><nav id="bt-mobile-nav" aria-label="Mobile" class="bt-mobile-nav" data-bt-mobile-nav=""><ul class="bt-container"><li><a href="/" data-bt-match="/">Home</a></li><li><a href="/advice" data-bt-match="/advice*|*-advice|/how-it-works">Advice</a></li><li><a href="/post-job" data-bt-match="/post-job">Post a Job</a></li><li><a href="/start-builder" data-bt-match="/start-builder|/register-builder">Tradesmen Membership</a></li><li><a href="/contact-us" data-bt-match="/contact-us">Contact Us</a></li><li><a href="#" data-bt-link="loginUrl">Login</a></li><li><a href="#" data-bt-link="signupUrl">Sign up</a></li></ul></nav></header><main><div class="bt-page"><nav aria-label="Advice" class="bt-subnav"><ul class="bt-container"><li><a href="/advice" data-bt-match="/advice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Advice</a></li><li><a href="/hiring-advice" data-bt-match="/hiring-advice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-hat" aria-hidden="true"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"></path><path d="M14 6a6 6 0 0 1 6 6v3"></path><path d="M4 15v-3a6 6 0 0 1 6-6"></path><rect x="2" y="15" width="20" height="4" rx="1"></rect></svg> Hiring Advice</a></li><li><a href="/pricing-advice" data-bt-match="/pricing-advice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pound-sterling" aria-hidden="true"><path d="M17 18a2 2 0 01-2 2H5a3 3 0 003-3V8a4 4 0 018 0"></path><path d="M6 12h7"></path></svg> Pricing Guides</a></li><li><a href="/advice-trust-marks" data-bt-match="/advice-trust-marks"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Trust Marks</a></li><li><a href="/how-it-works" data-bt-match="/how-it-works"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg> How it works</a></li></ul></nav><div class="relative grid place-items-center overflow-hidden bg-[#1f4f93] text-white bt-tile bt-tile-lg bt-article-banner" style="background-image:linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(135deg, #3d87eb, #00408e);background-size:22px 22px, 22px 22px, 100% 100%"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-2 h-20 w-20 opacity-90" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg></div><div class="bt-container bt-article-grid"><aside class="bt-card bt-toc"><nav aria-label="Contents"><h2>Contents</h2><ul><li><a href="#building-noise">Building noise</a></li><li><a href="#typical-permitted-hours">Typical permitted hours</a></li><li><a href="#being-a-good-neighbour">Being a good neighbour</a></li><li><a href="#if-noise-becomes-a-problem">If noise becomes a problem</a></li></ul></nav></aside><article class="bt-card bt-article"><h1>Building noise</h1><p class="bt-reading">Reading time: 1 minute</p><div class="bt-prose bt-article-body"><h2 id="building-noise">Building noise</h2><p>Building work is noisy, but there are sensible limits.</p>
 <h2 id="typical-permitted-hours">Typical permitted hours</h2><p>Most London councils expect noisy work only between <strong>8am and 6pm on weekdays</strong> and <strong>8am and 1pm on Saturdays</strong>, with none on Sundays or bank holidays. Check your council&#39;s guidance.</p>
 <h2 id="being-a-good-neighbour">Being a good neighbour</h2><ul>
 <li>Tell neighbours before work starts and give them a contact number</li>
@@ -519,8 +539,12 @@ window.BT_GHL = {
   }
 
   /* Highlight the current page in the header and the advice sub-menu. */
-  function activeNav(root) {
-    var here = currentPath();
+  function activeNav(root, path) {
+    var here = path || currentPath();
+    root.querySelectorAll(".is-active[data-bt-match]").forEach(function (a) {
+      a.classList.remove("is-active");
+      a.removeAttribute("aria-current");
+    });
     root.querySelectorAll("[data-bt-match]").forEach(function (a) {
       var patterns = a.getAttribute("data-bt-match").split("|");
       var hit = patterns.some(function (pat) {
@@ -644,7 +668,7 @@ window.BT_GHL = {
     document.body.appendChild(s);
   }
 
-  function embeds(root) {
+  function embeds(root, query) {
     root.querySelectorAll("[data-bt-embed]").forEach(function (box) {
       var key = box.getAttribute("data-bt-embed");
       var type = box.getAttribute("data-bt-type") || "form"; // form | survey | booking
@@ -655,7 +679,7 @@ window.BT_GHL = {
           " isn't connected yet. Add its GHL ID as <code>" + key + "</code> in the site head code.</div>";
         return;
       }
-      var params = new URLSearchParams(location.search);
+      var params = new URLSearchParams(query === undefined ? location.search : query);
       var extra = box.getAttribute("data-bt-params");
       if (extra) new URLSearchParams(extra).forEach(function (v, k) { if (!params.has(k)) params.set(k, v); });
       var qs = params.toString();
@@ -679,16 +703,100 @@ window.BT_GHL = {
     });
   }
 
+  /* Pictures: built-in drawings by default; BT_GHL.images.<name> swaps in your own photo.
+     If a photo link fails to load, the drawing comes back. */
+  function images(root) {
+    var map = CFG.images || {};
+    root.querySelectorAll("[data-bt-img]").forEach(function (el) {
+      var url = String(map[el.getAttribute("data-bt-img")] || "").trim();
+      if (!url) return;
+      var fallback = el.innerHTML;
+      var img = document.createElement("img");
+      img.alt = el.getAttribute("data-bt-alt") || "";
+      img.onerror = function () { el.innerHTML = fallback; el.classList.remove("has-img"); };
+      img.src = url;
+      el.innerHTML = "";
+      el.appendChild(img);
+      el.classList.add("has-img");
+    });
+  }
+
+  function closeMenu(root) {
+    var nav = root.querySelector("[data-bt-mobile-nav]");
+    var btn = root.querySelector("[data-bt-menu]");
+    if (!nav || !btn || !nav.classList.contains("is-open")) return;
+    nav.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Open menu");
+    btn.querySelector("[data-open]").style.display = "";
+    btn.querySelector("[data-close]").style.display = "none";
+  }
+
+  /* ---- Single-file site ----
+     The whole website lives in one file: every page is a <section data-bt-route="/path">,
+     and links use "#/path". This shows the right section for the address, keeps the
+     back button working, and loads each page's form or calendar when it opens. */
+  function router(root) {
+    var routes = {};
+    root.querySelectorAll("[data-bt-route]").forEach(function (s) { routes[s.getAttribute("data-bt-route")] = s; });
+    var header = root.querySelector(".bt-header");
+    var current = null;
+
+    function show() {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (h && h.charAt(0) !== "/") return; // a plain in-page anchor, not a page change
+      var cut = h.indexOf("?");
+      var path = normalisePath(cut < 0 ? h : h.slice(0, cut));
+      var qs = cut < 0 ? "" : h.slice(cut + 1);
+      var sec = routes[path] || routes["/404"] || routes["/"];
+      Object.keys(routes).forEach(function (k) { routes[k].hidden = routes[k] !== sec; });
+      var isHome = sec === routes["/"];
+      root.classList.toggle("bt-home", isHome);
+      if (header) header.classList.toggle("bt-header-home", isHome);
+      var t = sec.getAttribute("data-bt-title");
+      if (t) document.title = t;
+      activeNav(root, sec.getAttribute("data-bt-route"));
+      closeMenu(root);
+      if (sec.getAttribute("data-bt-qs") !== qs) {
+        sec.setAttribute("data-bt-qs", qs);
+        embeds(sec, qs);
+      }
+      if (sec !== current) window.scrollTo(0, 0);
+      current = sec;
+    }
+
+    // "#some-heading" links (article contents) scroll within the page without changing it.
+    root.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (href === "#" || href.charAt(1) === "/") return;
+      var target = document.getElementById(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    window.addEventListener("hashchange", show);
+    show();
+  }
+
   ready(function () {
     document.querySelectorAll("[data-bt-year]").forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
     document.querySelectorAll(".bt").forEach(function (root) {
-      activeNav(root);
-      fixLinks(root);
+      var single = root.hasAttribute("data-bt-site");
+      if (!single) {
+        activeNav(root);
+        fixLinks(root);
+      }
       authLinks(root);
+      images(root);
       mobileMenu(root);
       backToTop(root);
       carousel(root);
-      embeds(root);
+      if (single) router(root);
+      else embeds(root);
     });
   });
 })();

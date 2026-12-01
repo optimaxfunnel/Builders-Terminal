@@ -14,6 +14,17 @@ npm run preview:ghl
 
 The preview runs at http://localhost:4000.
 
+## Easiest option: the whole website in one file
+
+**`ghl-export/builders-terminal-full-site.html`** contains all 36 pages, the header, the footer, the styles, the script and the settings.
+
+- **In GHL:** create one page (your home page), add a full-width section with a **Custom JS/HTML** element, and paste in the whole file. Every menu item, button and link then works inside that one page. Addresses look like `yoursite.com/#/post-job`, and the browser's back button works too.
+- **Anywhere else:** double-click it to open in a browser, or upload it to any web host.
+- **Settings:** fill in your GHL IDs (and optional image links) in the `window.BT_GHL` block near the top of the file. You don't need the separate head code with this option.
+- **Trade-off:** search engines see it as one page, so the 36 pages lose their own Google titles. For full SEO, use the one-file-per-page setup below.
+
+## One page per file (best for SEO)
+
 | File | Where it goes in GHL |
 | --- | --- |
 | `ghl-export/pages/*.html` | One per page, pasted into a **Custom JS/HTML** element. Each file is self-contained: design, fonts and script are included, so one paste is enough for the page to look right. |
@@ -96,18 +107,20 @@ The menu highlight for the current page follows these settings too.
 
 ## Images
 
-The logo, hero mascot and About photos load from the original site (`https://buildersterminal.co.uk/public/assets/site/img/`). If that site goes offline, the images will break. To avoid that, upload these four files to **GHL → Media**:
+The pictures are built into the code: the builder mascot, the laptop and bricklayer scenes, and the logo as styled text. Nothing loads from another site, so nothing can go missing. (The original site's images no longer exist, because `buildersterminal.co.uk` is now a parking page.)
 
-- `logo_black.png`
-- `hero-image.png`
-- `about1.png`
-- `about2.jpg`
+To use your own logo and photos, upload them to **GHL → Media**, copy each file's link, and paste the links into `images` in the settings:
 
-Then rebuild with the folder address:
-
-```powershell
-$env:GHL_ASSET_BASE = "https://your-media-folder-url/"; npm run build:ghl
+```js
+images: {
+  logo:           "https://…/logo.png",
+  hero:           "https://…/builder.png",
+  aboutCustomers: "https://…/laptop.jpg",
+  aboutTradesmen: "https://…/bricklayer.jpg"
+}
 ```
+
+Leave any of them empty to keep the built-in drawing. If a link ever fails to load, the drawing comes back automatically.
 
 ## Notes
 

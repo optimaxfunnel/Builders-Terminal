@@ -415,3 +415,14 @@
 /* Contact */
 .bt .bt-contact-h1 { margin-bottom: 24px; text-align: center; font-size: 22px; font-weight: 400; color: var(--bt-brand); }
 .bt .bt-contact-icon { color: var(--bt-brand); }
+
+/* Built-in pictures (swappable for real photos via BT_GHL.images) */
+.bt .bt-art { display: block; }
+.bt .bt-art svg, .bt .bt-art img { display: block; width: 100%; height: auto; }
+.bt .bt-logo-art { width: auto; }
+.bt .bt-logo-art img { width: 190px; height: auto; }
+@media (min-width: 1200px) { .bt .bt-logo-art img { width: 230px; } }
+.bt .bt-logo-text { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #000; white-space: nowrap; }
+@media (min-width: 1200px) { .bt .bt-logo-text { font-size: 27px; } }
+.bt .bt-hero-img svg { filter: drop-shadow(0 12px 20px rgba(0,0,0,.18)); }
+.bt .bt-about-img, .bt .bt-sb-img { overflow: hidden; border-radius: 4px; }

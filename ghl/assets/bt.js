@@ -59,8 +59,12 @@
   }
 
   /* Highlight the current page in the header and the advice sub-menu. */
-  function activeNav(root) {
-    var here = currentPath();
+  function activeNav(root, path) {
+    var here = path || currentPath();
+    root.querySelectorAll(".is-active[data-bt-match]").forEach(function (a) {
+      a.classList.remove("is-active");
+      a.removeAttribute("aria-current");
+    });
     root.querySelectorAll("[data-bt-match]").forEach(function (a) {
       var patterns = a.getAttribute("data-bt-match").split("|");
       var hit = patterns.some(function (pat) {
@@ -184,7 +188,7 @@
     document.body.appendChild(s);
   }
 
-  function embeds(root) {
+  function embeds(root, query) {
     root.querySelectorAll("[data-bt-embed]").forEach(function (box) {
       var key = box.getAttribute("data-bt-embed");
       var type = box.getAttribute("data-bt-type") || "form"; // form | survey | booking
@@ -195,7 +199,7 @@
           " isn't connected yet. Add its GHL ID as <code>" + key + "</code> in the site head code.</div>";
         return;
       }
-      var params = new URLSearchParams(location.search);
+      var params = new URLSearchParams(query === undefined ? location.search : query);
       var extra = box.getAttribute("data-bt-params");
       if (extra) new URLSearchParams(extra).forEach(function (v, k) { if (!params.has(k)) params.set(k, v); });
       var qs = params.toString();
@@ -219,16 +223,100 @@
     });
   }
 
+  /* Pictures: built-in drawings by default; BT_GHL.images.<name> swaps in your own photo.
+     If a photo link fails to load, the drawing comes back. */
+  function images(root) {
+    var map = CFG.images || {};
+    root.querySelectorAll("[data-bt-img]").forEach(function (el) {
+      var url = String(map[el.getAttribute("data-bt-img")] || "").trim();
+      if (!url) return;
+      var fallback = el.innerHTML;
+      var img = document.createElement("img");
+      img.alt = el.getAttribute("data-bt-alt") || "";
+      img.onerror = function () { el.innerHTML = fallback; el.classList.remove("has-img"); };
+      img.src = url;
+      el.innerHTML = "";
+      el.appendChild(img);
+      el.classList.add("has-img");
+    });
+  }
+
+  function closeMenu(root) {
+    var nav = root.querySelector("[data-bt-mobile-nav]");
+    var btn = root.querySelector("[data-bt-menu]");
+    if (!nav || !btn || !nav.classList.contains("is-open")) return;
+    nav.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Open menu");
+    btn.querySelector("[data-open]").style.display = "";
+    btn.querySelector("[data-close]").style.display = "none";
+  }
+
+  /* ---- Single-file site ----
+     The whole website lives in one file: every page is a <section data-bt-route="/path">,
+     and links use "#/path". This shows the right section for the address, keeps the
+     back button working, and loads each page's form or calendar when it opens. */
+  function router(root) {
+    var routes = {};
+    root.querySelectorAll("[data-bt-route]").forEach(function (s) { routes[s.getAttribute("data-bt-route")] = s; });
+    var header = root.querySelector(".bt-header");
+    var current = null;
+
+    function show() {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (h && h.charAt(0) !== "/") return; // a plain in-page anchor, not a page change
+      var cut = h.indexOf("?");
+      var path = normalisePath(cut < 0 ? h : h.slice(0, cut));
+      var qs = cut < 0 ? "" : h.slice(cut + 1);
+      var sec = routes[path] || routes["/404"] || routes["/"];
+      Object.keys(routes).forEach(function (k) { routes[k].hidden = routes[k] !== sec; });
+      var isHome = sec === routes["/"];
+      root.classList.toggle("bt-home", isHome);
+      if (header) header.classList.toggle("bt-header-home", isHome);
+      var t = sec.getAttribute("data-bt-title");
+      if (t) document.title = t;
+      activeNav(root, sec.getAttribute("data-bt-route"));
+      closeMenu(root);
+      if (sec.getAttribute("data-bt-qs") !== qs) {
+        sec.setAttribute("data-bt-qs", qs);
+        embeds(sec, qs);
+      }
+      if (sec !== current) window.scrollTo(0, 0);
+      current = sec;
+    }
+
+    // "#some-heading" links (article contents) scroll within the page without changing it.
+    root.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (href === "#" || href.charAt(1) === "/") return;
+      var target = document.getElementById(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    window.addEventListener("hashchange", show);
+    show();
+  }
+
   ready(function () {
     document.querySelectorAll("[data-bt-year]").forEach(function (y) { y.textContent = String(new Date().getFullYear()); });
     document.querySelectorAll(".bt").forEach(function (root) {
-      activeNav(root);
-      fixLinks(root);
+      var single = root.hasAttribute("data-bt-site");
+      if (!single) {
+        activeNav(root);
+        fixLinks(root);
+      }
       authLinks(root);
+      images(root);
       mobileMenu(root);
       backToTop(root);
       carousel(root);
-      embeds(root);
+      if (single) router(root);
+      else embeds(root);
     });
   });
 })();
