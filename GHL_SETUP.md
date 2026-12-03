@@ -16,12 +16,12 @@ The preview runs at http://localhost:4000.
 
 ## Easiest option: the whole website in one file
 
-**`ghl-export/builders-terminal-full-site.html`** contains all 36 pages, the header, the footer, the styles, the script and the settings.
+**`ghl-export/builders-terminal-full-site.html`** contains all 38 pages, the header, the footer, the styles, the script and the settings.
 
 - **In GHL:** create one page (your home page), add a full-width section with a **Custom JS/HTML** element, and paste in the whole file. Every menu item, button and link then works inside that one page. Addresses look like `yoursite.com/#/post-job`, and the browser's back button works too.
 - **Anywhere else:** double-click it to open in a browser, or upload it to any web host.
 - **Settings:** fill in your GHL IDs (and optional image links) in the `window.BT_GHL` block near the top of the file. You don't need the separate head code with this option.
-- **Trade-off:** search engines see it as one page, so the 36 pages lose their own Google titles. For full SEO, use the one-file-per-page setup below.
+- **Trade-off:** search engines see it as one page, so the 38 pages lose their own Google titles. For full SEO, use the one-file-per-page setup below.
 
 ## One page per file (best for SEO)
 
@@ -29,7 +29,7 @@ The preview runs at http://localhost:4000.
 | --- | --- |
 | `ghl-export/pages/*.html` | One per page, pasted into a **Custom JS/HTML** element. Each file is self-contained: design, fonts and script are included, so one paste is enough for the page to look right. |
 | `ghl-export/head-code.html` | **Sites → Websites → your site → Settings → Tracking code (Head)**, once. It only holds your GHL IDs (forms, surveys, calendar, login links). |
-| `ghl-export/pages.md` | List of the 36 pages to create: path, file, SEO title and description |
+| `ghl-export/pages.md` | List of the 38 pages to create: path, file, SEO title and description |
 | `ghl-export/survey-options.md` | Every dropdown and choice for the GHL surveys |
 
 ## 1. Build the forms, surveys and calendar in GHL
@@ -56,14 +56,23 @@ window.BT_GHL = {
   tradesmanSurvey: "def456...",
   contactForm:     "ghi789...",  // the ID in .../widget/form/<ID>
   bookingCalendar: "jkl012...",  // the ID in .../widget/booking/<ID>
-  loginUrl:        "https://...", // client portal / membership login (header "Login")
-  signupUrl:       "https://..."  // header "Sign up"
+  loginUrl:          "https://...", // customers' GHL sign-in page (Client Portal / Memberships)
+  tradesmanLoginUrl: "https://...", // tradesmen's sign-in page (empty = use loginUrl)
+  signupForm:        "mno345...",   // the ID in .../widget/form/<ID> for the Member Sign Up form
+  signupUrl:         "https://..."  // optional: portal sign-up page, shown as a button
 };
 ```
 
 Pages look right without this step. They just show "not connected yet" where the forms go until the IDs are set.
 
-You'll find each ID in the GHL **Embed** code for that form, survey or calendar. Any embed you leave empty shows a "not connected yet" box. If `loginUrl` or `signupUrl` is empty, the header hides that link.
+You'll find each ID in the GHL **Embed** code for that form, survey or calendar. Any embed you leave empty shows a "not connected yet" box.
+
+### Sign in and sign up
+
+The header always shows **Login | Sign up**, and both open their own pages (`/login` and `/register`), as on the original site.
+
+- **Login page:** the visitor picks **User** or **Tradesman** and presses Login. That takes them to `loginUrl` or `tradesmanLoginUrl`, which is your GHL Client Portal or Membership sign-in page. Email and password are entered there, because GHL checks them; a plain web page can't. Until a link is set, the button explains that sign-in isn't connected yet.
+- **Sign up page:** shows your GHL sign-up form (`signupForm`), which creates the contact in GHL. Add a workflow to send them a portal invite, or set `signupUrl` to show a "Create your account" button. With `signupUrl` and no form, just the button shows. Tradesmen are pointed to the tradesman sign-up survey.
 
 ## 3. Create the pages
 
@@ -101,7 +110,7 @@ The menu highlight for the current page follows these settings too.
 | Job posting and storage | Survey submission → contact + **opportunity** in a "Jobs" pipeline |
 | Matching jobs to tradesmen | **Workflow**: survey submitted → tag the job by category → notify contacts tagged with that trade (and area) by email or SMS |
 | Tradesman accounts, 14-day trial, £20/month | **Payments → Products** (a recurring £20/month price with a 14-day trial), plus a Memberships or Client Portal login |
-| Customer and tradesman dashboards, login | **Client Portal / Memberships** (set `loginUrl` and `signupUrl`) |
+| Customer and tradesman dashboards, login | **Client Portal / Memberships** (set `loginUrl`, `tradesmanLoginUrl`, `signupForm` / `signupUrl`) |
 | Contact messages | Form submission → contact, with an internal notification workflow |
 | Emails | Workflow emails and SMS |
 

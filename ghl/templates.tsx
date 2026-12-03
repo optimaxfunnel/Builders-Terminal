@@ -97,9 +97,9 @@ function Header({ home = false }: { home?: boolean }) {
               </a>
             ))}
             <span className="bt-auth">
-              <a href="#" className="bt-login" data-bt-link="loginUrl"><LogIn size={13} /> Login</a>
-              <span data-bt-auth-sep="">|</span>
-              <a href="#" data-bt-link="signupUrl"><UserPlus size={13} /> Sign up</a>
+              <a href="/login" className="bt-login" data-bt-match="/login"><LogIn size={13} /> Login</a>
+              <span>|</span>
+              <a href="/register" data-bt-match="/register"><UserPlus size={13} /> Sign up</a>
             </span>
           </nav>
         </div>
@@ -114,8 +114,8 @@ function Header({ home = false }: { home?: boolean }) {
           {NAV.map((n) => (
             <li key={n.href}><a href={n.href} data-bt-match={n.match}>{n.label}</a></li>
           ))}
-          <li><a href="#" data-bt-link="loginUrl">Login</a></li>
-          <li><a href="#" data-bt-link="signupUrl">Sign up</a></li>
+          <li><a href="/login" data-bt-match="/login">Login</a></li>
+          <li><a href="/register" data-bt-match="/register">Sign up</a></li>
         </ul>
       </nav>
     </header>
@@ -403,6 +403,61 @@ export function StartBuilderPage() {
             ))}
           </div>
         </section>
+      </div>
+    </Page>
+  );
+}
+
+/* Sign in / sign up (laid out like the original "Member Sign In" / "Member Sign Up" pages).
+   Accounts live in GHL (Client Portal or Memberships), so passwords are typed on GHL's own
+   sign-in page: this page only picks the account type and sends the visitor there. */
+export function LoginPage() {
+  return (
+    <Page>
+      <div className="bt-page bt-auth-page">
+        <div className="bt-container">
+          <div className="bt-auth-card">
+            <div className="bt-auth-main">
+              <h1 className="bt-auth-h1">Member Sign In</h1>
+              <form data-bt-login="" className="bt-auth-form" noValidate>
+                <label htmlFor="bt-user-type" className="bt-auth-label">User Type</label>
+                <select id="bt-user-type" name="userType" className="bt-auth-input" defaultValue="customer">
+                  <option value="customer">User</option>
+                  <option value="tradesman">Tradesman</option>
+                </select>
+                <p className="bt-auth-help">You&apos;ll sign in with your email and password on our secure members page.</p>
+                <button type="submit" className="bt-auth-btn">Login</button>
+                <p className="bt-auth-msg" data-bt-login-msg="" role="alert" hidden />
+              </form>
+            </div>
+            <div className="bt-auth-side">
+              <h2>New to Builders Terminal?</h2>
+              <p>Get started now. It&apos;s fast and easy!</p>
+              <a href="/register" className="bt-auth-btn">Sign Up</a>
+              <p className="bt-auth-small">Are you a tradesman? <a href="/register-builder">Apply here</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Page>
+  );
+}
+
+export function RegisterPage() {
+  return (
+    <Page>
+      <div className="bt-page bt-auth-page">
+        <div className="bt-container">
+          <div className="bt-auth-card bt-auth-card-single">
+            <h1 className="bt-auth-h1">Member Sign Up</h1>
+            <Embed cfg="signupForm" type="form" title="Member sign up" height={620} />
+            <p className="bt-auth-portal" data-bt-portal="signupUrl" hidden>
+              <a href="#" className="bt-auth-btn" data-bt-link="signupUrl">Create your account</a>
+            </p>
+            <p className="bt-auth-small">Already have an account? <a href="/login">Login here</a></p>
+            <p className="bt-auth-small">Are you a tradesman? <a href="/register-builder">Apply here</a></p>
+          </div>
+        </div>
       </div>
     </Page>
   );

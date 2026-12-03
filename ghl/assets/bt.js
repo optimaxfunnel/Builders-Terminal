@@ -87,8 +87,35 @@
       if (url) a.setAttribute("href", url);
       else a.style.display = "none";
     });
-    root.querySelectorAll("[data-bt-auth-sep]").forEach(function (s) {
-      if (!CFG.loginUrl || !CFG.signupUrl) s.style.display = "none";
+    // Sign-up page: show the "Create your account" button when a portal sign-up link is set.
+    // With a link but no sign-up form ID, the button replaces the form box.
+    root.querySelectorAll("[data-bt-portal]").forEach(function (p) {
+      var url = String(CFG[p.getAttribute("data-bt-portal")] || "").trim();
+      p.hidden = !url;
+      if (url && !String(CFG.signupForm || "").trim()) {
+        var box = p.parentElement.querySelector('[data-bt-embed="signupForm"]');
+        if (box) box.style.display = "none";
+      }
+    });
+  }
+
+  /* Login page: accounts live in GHL, so "Login" opens the right GHL sign-in page for
+     the chosen account type (loginUrl for users, tradesmanLoginUrl for tradesmen). */
+  function loginForm(root) {
+    root.querySelectorAll("[data-bt-login]").forEach(function (form) {
+      var msg = form.querySelector("[data-bt-login-msg]");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var type = form.querySelector("select").value;
+        var url = String((type === "tradesman" ? CFG.tradesmanLoginUrl || CFG.loginUrl : CFG.loginUrl) || "").trim();
+        if (url) {
+          (window.top || window).location.href = url;
+          return;
+        }
+        msg.hidden = false;
+        msg.textContent = "Sign-in isn't connected yet. Add your GHL login link as " +
+          (type === "tradesman" ? "tradesmanLoginUrl (or loginUrl)" : "loginUrl") + " in the site settings.";
+      });
     });
   }
 
@@ -311,6 +338,7 @@
         fixLinks(root);
       }
       authLinks(root);
+      loginForm(root);
       images(root);
       mobileMenu(root);
       backToTop(root);

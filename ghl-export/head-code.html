@@ -8,8 +8,13 @@ window.BT_GHL = {
   tradesmanSurvey: "",  // Sites > Surveys: the tradesman sign-up survey (register-builder page)
   contactForm:     "",  // Sites > Forms: the contact form (contact-us page)
   bookingCalendar: "",  // Calendars: the "Book a call" calendar (contact-us page)
-  loginUrl:        "",  // e.g. your GHL client portal / membership login URL (header "Login" link)
-  signupUrl:       "",  // e.g. your client portal sign-up URL (header "Sign up" link)
+
+  /* Sign in / sign up. Accounts live in GHL (Client Portal or Memberships).
+     The site's Login page sends people to these GHL sign-in links. */
+  loginUrl:          "",  // sign-in link for customers ("User"), e.g. your client portal login URL
+  tradesmanLoginUrl: "",  // sign-in link for tradesmen (leave empty to use loginUrl for both)
+  signupForm:        "",  // Sites > Forms: the "Member Sign Up" form (sign-up page)
+  signupUrl:         "",  // optional: client portal sign-up link, shown as a "Create your account" button
 
   /* Page links. Leave both as they are if your GHL page paths match pages.md exactly
      and the site is on its own domain. */

@@ -10,6 +10,8 @@ In each page's SEO settings, set the title and description below.
 | `/start-builder` | `pages/start-builder.html` | Tradesmen Membership | Builders Terminal | Get local leads in the area you choose. Free for 14 days, then £20/month for unlimited enquiries. |
 | `/register-builder` | `pages/register-builder.html` | Tradesman Sign Up | Builders Terminal | Join Builders Terminal as a tradesman. Free for 14 days, then £20/month. |
 | `/contact-us` | `pages/contact-us.html` | Contact Us | Builders Terminal | Get in touch with Builders Terminal. Call +44 7779 991313, send a message or book a call. |
+| `/login` | `pages/login.html` | Login | Builders Terminal | Sign in to your Builders Terminal account. |
+| `/register` | `pages/register.html` | Sign Up | Builders Terminal | Create your free Builders Terminal account. |
 | `/how-it-works` | `pages/how-it-works.html` | How it works | Builders Terminal | How Builders Terminal connects homeowners with local tradesmen. |
 | `/advice` | `pages/advice.html` | Advice Centre | Builders Terminal | Guides on planning permission, building regulations, hiring tradesmen, pricing, safety and more. |
 | `/advice-planning-permission` | `pages/advice-planning-permission.html` | Planning permission explained | Builders Terminal | What planning permission is, which projects need it, and how to apply. |

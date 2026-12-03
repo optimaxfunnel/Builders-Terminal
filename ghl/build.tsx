@@ -20,7 +20,7 @@ import { PRIVACY, TERMS } from "@/content/legal";
 import { BUSINESS_TYPES, CATEGORIES, TRAVEL_DISTANCES } from "@/data/categories";
 import {
   AdviceHubPage, AreaLandingPage, ArticlePage, ContactPage, HiringAdvicePage, HomePage, HowItWorksPage, LegalPage,
-  PostJobPage, PricingAdvicePage, RegisterBuilderPage, StartBuilderPage,
+  LoginPage, PostJobPage, PricingAdvicePage, RegisterBuilderPage, RegisterPage, StartBuilderPage,
 } from "./templates";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -47,6 +47,8 @@ const pages: Entry[] = [
   { path: "/start-builder", file: "start-builder", title: "Tradesmen Membership | Builders Terminal", description: "Get local leads in the area you choose. Free for 14 days, then £20/month for unlimited enquiries.", el: <StartBuilderPage /> },
   { path: "/register-builder", file: "register-builder", title: "Tradesman Sign Up | Builders Terminal", description: "Join Builders Terminal as a tradesman. Free for 14 days, then £20/month.", el: <RegisterBuilderPage /> },
   { path: "/contact-us", file: "contact-us", title: "Contact Us | Builders Terminal", description: "Get in touch with Builders Terminal. Call +44 7779 991313, send a message or book a call.", el: <ContactPage /> },
+  { path: "/login", file: "login", title: "Login | Builders Terminal", description: "Sign in to your Builders Terminal account.", el: <LoginPage /> },
+  { path: "/register", file: "register", title: "Sign Up | Builders Terminal", description: "Create your free Builders Terminal account.", el: <RegisterPage /> },
   { path: "/how-it-works", file: "how-it-works", title: "How it works | Builders Terminal", description: "How Builders Terminal connects homeowners with local tradesmen.", el: <HowItWorksPage /> },
   { path: "/advice", file: "advice", title: "Advice Centre | Builders Terminal", description: "Guides on planning permission, building regulations, hiring tradesmen, pricing, safety and more.", el: <AdviceHubPage /> },
   ...ADVICE.map((a) => ({ path: `/${a.slug}`, file: a.slug, title: `${a.metaTitle} | Builders Terminal`, description: a.description, el: a.slug === "hiring-advice" ? <HiringAdvicePage /> : a.slug === "pricing-advice" ? <PricingAdvicePage /> : <ArticlePage a={a} /> })),
@@ -64,8 +66,13 @@ window.BT_GHL = {
   tradesmanSurvey: "",  // Sites > Surveys: the tradesman sign-up survey (register-builder page)
   contactForm:     "",  // Sites > Forms: the contact form (contact-us page)
   bookingCalendar: "",  // Calendars: the "Book a call" calendar (contact-us page)
-  loginUrl:        "",  // e.g. your GHL client portal / membership login URL (header "Login" link)
-  signupUrl:       "",  // e.g. your client portal sign-up URL (header "Sign up" link)
+
+  /* Sign in / sign up. Accounts live in GHL (Client Portal or Memberships).
+     The site's Login page sends people to these GHL sign-in links. */
+  loginUrl:          "",  // sign-in link for customers ("User"), e.g. your client portal login URL
+  tradesmanLoginUrl: "",  // sign-in link for tradesmen (leave empty to use loginUrl for both)
+  signupForm:        "",  // Sites > Forms: the "Member Sign Up" form (sign-up page)
+  signupUrl:         "",  // optional: client portal sign-up link, shown as a "Create your account" button
 
   /* Page links. Leave both as they are if your GHL page paths match pages.md exactly
      and the site is on its own domain. */
