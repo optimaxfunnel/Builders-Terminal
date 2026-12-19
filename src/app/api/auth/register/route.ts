@@ -1,6 +1,8 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 import { startSession } from "@/lib/auth";
+import { sendVerifyEmail } from "@/lib/auth-emails";
+import { syncContact } from "@/lib/ghl";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -18,16 +20,18 @@ export async function POST(req: Request) {
   if (existing && existing.role !== "CUSTOMER") return fail("Email already exists.", 409, { email: "Email already exists." });
 
   const passwordHash = await bcrypt.hash(password, 10);
-  // A guest customer (created by posting a job) claims their account here, keeping their jobs.
+  // A customer created by posting a job (no password yet) claims their account here, keeping their jobs.
   const user = existing
     ? await prisma.user.update({ where: { id: existing.id }, data: { firstName, lastName, passwordHash } })
     : await prisma.user.create({ data: { role: "CUSTOMER", firstName, lastName, email, passwordHash } });
 
   await startSession(user);
+  await syncContact(user, { addTags: ["app sign up"] });
   await sendMail(
-    email,
+    user,
     "Welcome to Builders Terminal",
-    `<p>Hi ${esc(firstName)},</p><p>Your account is ready. Post a job and we'll find local tradesmen for you.</p><p><a href="${appUrl("/dashboard")}">Go to My Jobs</a></p>`,
+    `<p>Hi ${esc(firstName)},</p><p>Your account is ready. Post a job for free and we'll let local tradesmen know.</p><p><a href="${appUrl("/dashboard")}">Go to My Jobs</a></p>`,
   );
+  if (!user.emailVerifiedAt) await sendVerifyEmail(user);
   return ok({ ok: true, redirect: "/dashboard" }, 201);
 }

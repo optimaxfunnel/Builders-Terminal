@@ -27,7 +27,7 @@ export default function RespondForm({ id, status, initialMessage, canRespond }: 
   if (!canRespond) {
     return (
       <Alert kind="info">
-        Your membership isn&apos;t active, so you can&apos;t respond to leads. <Link href="/tradesman/billing" className="font-medium underline">Activate membership</Link>
+        Your account isn&apos;t approved to respond to leads yet. <Link href="/tradesman" className="font-medium underline">See your to-do list</Link>
       </Alert>
     );
   }

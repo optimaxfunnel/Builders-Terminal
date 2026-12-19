@@ -18,7 +18,7 @@ export default async function ProfilePage() {
           town: t.town ?? "",
           postcode: t.postcode ?? "",
           maxDistanceMiles: String(t.maxDistanceMiles),
-          businessType: t.businessType,
+          businessType: t.businessType ?? "",
           tradingName: t.tradingName ?? "",
           registeredCompanyName: t.registeredCompanyName ?? "",
           companyNumber: t.companyNumber ?? "",

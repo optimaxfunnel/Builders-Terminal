@@ -36,27 +36,30 @@ export function DetailsForm({ initial, email }: { initial: { firstName: string; 
   );
 }
 
-export function PasswordForm() {
+export function PasswordForm({ hasPassword = true }: { hasPassword?: boolean }) {
   const empty = { currentPassword: "", password: "", passwordConfirmation: "" };
   const [form, setForm] = useState(empty);
+  const [has, setHas] = useState(hasPassword);
   const { loading, errors, message, submit } = useSubmit();
   const toast = useToast();
   return (
     <form
-      aria-label="Change password"
+      aria-label={has ? "Change password" : "Set a password"}
       onSubmit={async (e) => {
         e.preventDefault();
         if (await submit("/api/account/password", form)) {
-          toast("success", "Password changed");
+          toast("success", has ? "Password changed" : "Password set");
           setForm(empty);
+          setHas(true);
         }
       }}
     >
       {message && <Alert>{message}</Alert>}
-      <Field label="Current password" error={errors.currentPassword}>{(i, d) => <input id={i} aria-describedby={d} type="password" autoComplete="current-password" className="form-control" value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} />}</Field>
+      {!has && <p className="mb-4 text-[14px]">You haven&apos;t set a password yet. Choose one so you can sign in without an emailed link.</p>}
+      {has && <Field label="Current password" error={errors.currentPassword}>{(i, d) => <input id={i} aria-describedby={d} type="password" autoComplete="current-password" className="form-control" value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} />}</Field>}
       <Field label="New password" error={errors.password}>{(i, d) => <input id={i} aria-describedby={d} type="password" autoComplete="new-password" className="form-control" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />}</Field>
       <Field label="Repeat new password" error={errors.passwordConfirmation}>{(i, d) => <input id={i} aria-describedby={d} type="password" autoComplete="new-password" className="form-control" value={form.passwordConfirmation} onChange={(e) => setForm({ ...form, passwordConfirmation: e.target.value })} />}</Field>
-      <button className="btn-primary" disabled={loading}>{loading && <Loader2 className="h-4 w-4 animate-spin" />} Change password</button>
+      <button className="btn-primary" disabled={loading}>{loading && <Loader2 className="h-4 w-4 animate-spin" />} {has ? "Change password" : "Set password"}</button>
     </form>
   );
 }

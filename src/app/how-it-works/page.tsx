@@ -15,10 +15,10 @@ const CUSTOMER = [
   ["Shortlist and talk", "Shortlist the ones you like. We share contact details both ways so you can arrange quotes."],
 ];
 const TRADE = [
-  ["Apply", "Sign up in three steps: your details, your business, and your trades."],
+  ["Join for free", "Tell us about your business and trades, upload your ID and insurance, and add a card. We check your details before sending leads."],
   ["Get leads", "We email you each matching job in your area. Every lead is in your dashboard too."],
-  ["Register interest", "Send the homeowner a short message about why you're right for the job."],
-  ["Win work", "If they shortlist you, you get their contact details to arrange a quote."],
+  ["Express interest", "Send the homeowner a short message about why you're right for the job. It's free."],
+  ["Get shortlisted", "If they shortlist you, you get their contact details to arrange a quote. That's when the lead fee applies."],
 ];
 
 function Steps({ title, items, cta }: { title: string; items: string[][]; cta: React.ReactNode }) {
@@ -46,7 +46,7 @@ export default function HowItWorks() {
       <div className="container-bt space-y-8 py-12">
         <h1 className="section-title">How it works</h1>
         <Steps title="For homeowners" items={CUSTOMER} cta={<Link href="/post-job" className="btn-primary">Post Your Job</Link>} />
-        <Steps title="For tradesmen" items={TRADE} cta={<Link href="/start-builder" className="btn-success">Tradesmen Membership</Link>} />
+        <Steps title="For tradesmen" items={TRADE} cta={<Link href="/start-builder" className="btn-success">Join as a tradesman</Link>} />
       </div>
     </main>
   );

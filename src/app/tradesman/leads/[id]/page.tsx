@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, MapPin, Phone } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { canReceiveLeads, fmtDate, telHref } from "@/lib/format";
+import { fmtDate, telHref } from "@/lib/format";
+import { canReceiveLeads, cardRequired } from "@/lib/tradesman";
 import { outward } from "@/lib/jobs";
 import StatusBadge from "@/components/ui/StatusBadge";
 import RespondForm from "./RespondForm";
 
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser(["TRADESMAN"]);
+  const tp = await prisma.tradesmanProfile.findUnique({ where: { userId: user.id }, include: { documents: true, categories: { include: { category: true } } } });
   const { id } = await params;
   const lead = await prisma.jobLead.findFirst({
     where: { id, tradesmanId: user.tradesman!.id },
@@ -53,7 +55,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
         <section className="card p-5 text-[14px] text-muted">The customer has closed this job.</section>
       ) : (
         <section className="card p-5 md:p-6">
-          <RespondForm id={lead.id} status={lead.status} initialMessage={lead.message ?? ""} canRespond={canReceiveLeads(user.tradesman!)} />
+          <RespondForm id={lead.id} status={lead.status} initialMessage={lead.message ?? ""} canRespond={canReceiveLeads(tp!, { cardRequired: cardRequired() })} />
         </section>
       )}
     </div>

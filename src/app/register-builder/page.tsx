@@ -6,7 +6,7 @@ import TradesmanWizard from "./TradesmanWizard";
 
 export const metadata: Metadata = {
   title: "Tradesman Sign Up",
-  description: "Join Builders Terminal as a tradesman. Free for 14 days, then £20/month.",
+  description: "Join Builders Terminal as a tradesman. Free to join; pay only when a customer shortlists you.",
   alternates: { canonical: "/register-builder" },
 };
 

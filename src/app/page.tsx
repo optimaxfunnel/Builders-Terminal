@@ -92,7 +92,7 @@ export default async function HomePage() {
               <p className="mt-4 text-[14px]">
                 There are plenty of jobs that may fit your availability, but finding them is easier said than done. So if
                 you have 3 hours spare or a day free to travel 10 miles, your next job is waiting for you. Why not join us
-                today? It&apos;s free for 14 days and then only costs £20/month, pay as you go, to receive unlimited enquiries.
+                today? It&apos;s free to join, and you only pay for a lead when a customer shortlists you.
               </p>
               <Link href="/register-builder" className="btn-outline mt-5">Apply Today</Link>
             </div>

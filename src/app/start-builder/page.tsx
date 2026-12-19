@@ -3,15 +3,15 @@ import Link from "next/link";
 import { CheckCircle2, MapPin, MousePointerClick, PhoneCall, Users } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Tradesmen Membership",
-  description: "Get local leads in the area you choose. Free for 14 days, then £20/month for unlimited enquiries.",
+  title: "For Tradesmen",
+  description: "Get local leads in the trades and area you choose. Free to join; pay only when a customer shortlists you.",
   alternates: { canonical: "/start-builder" },
 };
 
 const STEPS = [
   { icon: MousePointerClick, title: "Pick the jobs you want", text: "We only send you leads for the trades you choose and within the distance you're willing to travel. You decide which ones to go for." },
   { icon: Users, title: "Homeowners shortlist", text: "Register interest in a lead with a short message. Homeowners choose who to shortlist based on your profile and what you say." },
-  { icon: PhoneCall, title: "Call to arrange a quote", text: "Once you're shortlisted we swap contact details straight away, so you can arrange a visit and quote." },
+  { icon: PhoneCall, title: "Call to arrange a quote", text: "When a customer shortlists you, we share their contact details so you can arrange a visit and quote. That's the only time you pay." },
 ];
 
 export default function StartBuilderPage() {
@@ -41,10 +41,10 @@ export default function StartBuilderPage() {
 
       <section className="bg-white py-14">
         <div className="container-bt">
-          <h2 className="section-title">Pay as you go simplicity</h2>
+          <h2 className="section-title">Only pay for real opportunities</h2>
           <p className="section-sub">
-            No joining fee and no contract. Try it free for 14 days, then it&apos;s just <strong className="text-ink">£20/month</strong> for
-            unlimited enquiries. Cancel any time.
+            <strong className="text-ink">Free to join</strong>, no subscription and no contract. Express interest in as many leads as you like for free.
+            You only pay a fee when a customer shortlists you and we share their contact details. The fee is shown on each lead before you decide.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, text }) => (
@@ -63,16 +63,16 @@ export default function StartBuilderPage() {
       <section className="container-bt py-14">
         <div className="card mx-auto grid max-w-[900px] gap-6 p-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <h2 className="text-[24px] font-normal text-ink">Membership</h2>
+            <h2 className="text-[24px] font-normal text-ink">How you pay</h2>
             <ul className="mt-3 space-y-1.5 text-[14px]">
-              {["14-day free trial, no card needed to start", "Unlimited leads in your chosen trades and area", "Email alerts the moment a matching job is posted", "Manage your profile, trades and travel distance any time"].map((f) => (
+              {["Free to join: no monthly fee, no contract", "Leads only in your chosen trades and travel distance", "Express interest for free; pay only when a customer shortlists you", "The fee for each lead is shown before you express interest", "Checked tradesmen only: ID and insurance (plus Gas Safe or electrical registration where needed)"].map((f) => (
                 <li key={f} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" /> {f}</li>
               ))}
             </ul>
           </div>
           <div className="text-center">
-            <p className="text-[40px] font-medium text-ink">£20<span className="text-[16px] text-muted">/month</span></p>
-            <Link href="/register-builder" className="btn-success mt-2 px-6 py-2.5">Start free trial</Link>
+            <p className="text-[40px] font-medium text-ink">£0<span className="text-[16px] text-muted"> to join</span></p>
+            <Link href="/register-builder" className="btn-success mt-2 px-6 py-2.5">Join for free</Link>
           </div>
         </div>
       </section>

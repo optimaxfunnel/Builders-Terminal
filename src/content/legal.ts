@@ -1,7 +1,7 @@
 // Starter legal text written for this build. Have it reviewed by a solicitor
 // before launch. It is not a copy of the reference site's policy.
 
-export const PRIVACY = `Effective date: 1 December 2026
+export const PRIVACY = `Effective date: 19 December 2026
 
 Builders Terminal ("we", "our", "us") runs this website to connect homeowners with local tradespeople. This notice explains what personal information we collect, how we use it, and your rights.
 
@@ -17,7 +17,7 @@ Builders Terminal ("we", "our", "us") runs this website to connect homeowners wi
 - To pass your job to tradespeople who cover your area and do that type of work
 - To share contact details between a customer and the tradespeople they shortlist
 - To run your account, send service emails and answer your enquiries
-- To take membership payments (through our payment provider, Stripe)
+- To take lead fee payments from tradespeople (through our payment provider, Stripe)
 - To keep the service secure and prevent misuse
 
 ## Who we share it with
@@ -44,7 +44,7 @@ We use a strictly necessary cookie to keep you signed in. Optional analytics or 
 
 We'll post any changes to this notice on this page.`;
 
-export const TERMS = `Last updated: 1 December 2026
+export const TERMS = `Last updated: 19 December 2026
 
 ## About us
 
@@ -58,7 +58,11 @@ Builders Terminal is an introduction service. We connect homeowners ("customers"
 
 ## Tradespeople
 
-- Membership includes a 14-day free trial, then costs £20 per month (inc. VAT where applicable). You can cancel at any time, and cancellation takes effect at the end of the current billing period.
+- Joining Builders Terminal is free. There is no subscription.
+- You can express interest in leads for free. You pay a lead fee (plus VAT where applicable) each time a customer shortlists you and we share their contact details with you. The fee for each lead is shown before you express interest.
+- You must keep a valid payment card on file. Lead fees are invoiced to your account and taken from your card. Fees are not refundable, except where we decide otherwise, in which case we give account credit for future lead fees.
+- Before we send you leads we check your identity and public liability insurance, and for gas or electrical work your Gas Safe or competent person scheme registration. Leads pause if a required document expires.
+- You must not share your contact details with a customer, or ask for theirs, before you are shortlisted.
 - You must hold the qualifications, registrations and insurance your work legally requires.
 - You must contact customers only about the job they posted, and treat them courteously.
 - We may suspend accounts that misuse the service or receive serious complaints.

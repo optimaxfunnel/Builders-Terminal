@@ -49,8 +49,10 @@ export const contactSchema = z.object({
 export const loginSchema = z.object({
   email,
   password: z.string().min(1, "Password is required"),
-  userType: z.enum(["CUSTOMER", "TRADESMAN"]),
+  userType: z.enum(["CUSTOMER", "TRADESMAN"]).optional(),
 });
+
+export const magicLinkSchema = z.object({ email });
 
 export const registerSchema = z
   .object({

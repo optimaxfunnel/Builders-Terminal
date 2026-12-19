@@ -18,6 +18,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // One-off document helpers (CommonJS), not app code
+      "scripts/*.cjs",
+      ".pgdata/**",
       // GoHighLevel export: plain HTML templates and generated output, not Next.js code
       "ghl/**",
       "ghl-export/**",

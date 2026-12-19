@@ -3,11 +3,11 @@ import { prisma } from "@/lib/db";
 import { startSession } from "@/lib/auth";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
+import { sendVerifyEmail } from "@/lib/auth-emails";
+import { syncContact } from "@/lib/ghl";
 import { lookupPostcode, normalisePostcode } from "@/lib/postcode";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { tradesmanSchema, tradesmanStepSchemas } from "@/lib/validation";
-
-const TRIAL_DAYS = 14;
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail("Invalid origin", 403);
@@ -50,7 +50,8 @@ export async function POST(req: Request) {
           tradingName: blank(d.tradingName),
           registeredCompanyName: blank(d.registeredCompanyName),
           companyNumber: blank(d.companyNumber),
-          trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000),
+          status: "INCOMPLETE",
+          onboardingStep: 4, // account, business and trades are done; next: checks, then card
           categories: { create: categories.map((c) => ({ categoryId: c.id })) },
         },
       },
@@ -58,13 +59,16 @@ export async function POST(req: Request) {
   });
 
   await startSession(user);
+  await syncContact(user, { addTags: ["tradesman - incomplete"] });
+  const radius = d.maxDistanceMiles >= 25 ? "25+" : d.maxDistanceMiles;
   await sendMail(
-    d.email,
-    "Welcome to Builders Terminal: your 14-day free trial has started",
-    `<p>Hi ${esc(d.firstName)},</p><p>Thanks for joining. You'll get an email whenever a matching job is posted within ${d.maxDistanceMiles >= 25 ? "25+" : d.maxDistanceMiles} miles of ${esc(postcode)}.</p><p>Your free trial runs for ${TRIAL_DAYS} days. After that, membership is £20/month.</p><p><a href="${appUrl("/tradesman")}">View your leads</a></p>`,
+    user,
+    "Welcome to Builders Terminal: two quick steps left",
+    `<p>Hi ${esc(d.firstName)},</p><p>Thanks for joining Builders Terminal. It's free to join, and you only pay for a lead when a customer shortlists you.</p>
+     <p>To start getting jobs within ${radius} miles of ${esc(postcode)}, finish these steps:</p>
+     <ol><li>Upload your photo ID and public liability insurance (plus Gas Safe or electrical registration if you do that work).</li><li>Add a payment card for future lead fees. Nothing is charged now.</li></ol>
+     <p><a href="${appUrl("/tradesman")}">Finish my sign-up</a></p><p>We'll review your details and email you once you're approved.</p>`,
   );
-  if (process.env.ADMIN_NOTIFY_EMAIL) {
-    await sendMail(process.env.ADMIN_NOTIFY_EMAIL, `New tradesman: ${d.firstName} ${d.lastName}`, `<p>${esc(d.email)} &middot; ${esc(postcode)}</p><p><a href="${appUrl("/admin/tradesmen")}">View in admin</a></p>`);
-  }
+  await sendVerifyEmail(user);
   return ok({ ok: true, redirect: "/tradesman?welcome=1" }, 201);
 }

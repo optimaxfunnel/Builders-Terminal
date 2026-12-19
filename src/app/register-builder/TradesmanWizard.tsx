@@ -151,7 +151,7 @@ export default function TradesmanWizard({ categories }: { categories: { id: numb
               error={errors.categoryIds}
             />
             <p className="mt-4 text-[12px] text-muted">
-              By finishing you agree to our <Link href="/terms" target="_blank" className="text-brand">terms</Link>. Your 14-day free trial starts today. After that, membership is £20/month.
+              By finishing you agree to our <Link href="/terms" target="_blank" className="text-brand">terms</Link>. Joining is free. Next you&apos;ll upload your ID and insurance and add a card for future lead fees (nothing is charged now). We&apos;ll review your details before sending you leads.
             </p>
           </section>
         )}

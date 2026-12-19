@@ -12,7 +12,7 @@ const NAV = [
   { href: "/post-job", label: "Post a Job", match: (p: string) => p === "/post-job" },
   {
     href: "/start-builder",
-    label: "Tradesmen Membership",
+    label: "For Tradesmen",
     match: (p: string) => p === "/start-builder" || p === "/register-builder",
   },
   { href: "/contact-us", label: "Contact Us", match: (p: string) => p === "/contact-us" },

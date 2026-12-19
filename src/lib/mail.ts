@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { prisma } from "./db";
+import { ghlEnabled, sendGhlEmail } from "./ghl";
 
 const configured = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER);
 
@@ -17,10 +18,22 @@ function getTransport() {
   return transporter;
 }
 
-/** Sends an email, or logs it to the dev mailbox when SMTP isn't configured. Never throws. */
-export async function sendMail(to: string, subject: string, bodyHtml: string) {
+type Recipient = string | { email: string; firstName: string; lastName: string; phone?: string | null; role?: string };
+
+/**
+ * Sends an email. Order of preference: GHL (when connected and we know the person's name, so it shows
+ * on their contact), then SMTP, then the dev mailbox (/admin/emails). Never throws.
+ */
+export async function sendMail(recipient: Recipient, subject: string, bodyHtml: string) {
+  const to = typeof recipient === "string" ? recipient : recipient.email;
   const html = layout(subject, bodyHtml);
   try {
+    if (typeof recipient !== "string" && ghlEnabled()) {
+      if (await sendGhlEmail(recipient, subject, html)) {
+        await prisma.emailLog.create({ data: { to, subject, html, status: "SENT" } });
+        return;
+      }
+    }
     if (!configured()) {
       await prisma.emailLog.create({ data: { to, subject, html, status: "LOGGED" } });
       return;

@@ -10,7 +10,7 @@ export default async function AdminOverview() {
     prisma.job.count({ where: { status: "OPEN" } }),
     prisma.job.count({ where: { createdAt: { gte: weekAgo } } }),
     prisma.tradesmanProfile.count(),
-    prisma.tradesmanProfile.count({ where: { subscriptionStatus: "ACTIVE" } }),
+    prisma.tradesmanProfile.count({ where: { status: "PENDING_REVIEW" } }),
     prisma.user.count({ where: { role: "CUSTOMER" } }),
     prisma.contactMessage.count({ where: { handled: false } }),
     prisma.jobLead.count(),
@@ -23,7 +23,7 @@ export default async function AdminOverview() {
     { label: "Jobs this week", value: jobsWeek, href: "/admin/jobs" },
     { label: "Leads sent", value: leads, href: "/admin/jobs" },
     { label: "Tradesmen", value: tradesmen, href: "/admin/tradesmen" },
-    { label: "Paying members", value: activeSubs, href: "/admin/tradesmen" },
+    { label: "Tradesmen to review", value: activeSubs, href: "/admin/tradesmen?status=PENDING_REVIEW" },
     { label: "Customers", value: customers, href: "/admin/customers" },
     { label: "Unread messages", value: unread, href: "/admin/messages" },
   ];

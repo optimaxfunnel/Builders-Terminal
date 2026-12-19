@@ -3,7 +3,7 @@ import { SignJWT, jwtVerify } from "jose";
 
 export const SESSION_COOKIE = "bt_session";
 export type Role = "CUSTOMER" | "TRADESMAN" | "ADMIN";
-export type SessionPayload = { uid: string; role: Role; name: string };
+export type SessionPayload = { uid: string; role: Role; name: string; sv?: number };
 
 function key() {
   const s = process.env.SESSION_SECRET;
@@ -19,7 +19,7 @@ export async function verifySession(token?: string): Promise<SessionPayload | nu
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key());
-    return { uid: payload.uid as string, role: payload.role as Role, name: payload.name as string };
+    return { uid: payload.uid as string, role: payload.role as Role, name: payload.name as string, sv: (payload.sv as number) ?? 0 };
   } catch {
     return null;
   }

@@ -12,11 +12,14 @@ export async function getSession() {
 export async function getCurrentUser() {
   const s = await getSession();
   if (!s) return null;
-  return prisma.user.findUnique({ where: { id: s.uid }, include: { tradesman: true } });
+  const user = await prisma.user.findUnique({ where: { id: s.uid }, include: { tradesman: true } });
+  // A session from before "log out of all devices" (or a deleted account) is no longer valid.
+  if (!user || (s.sv ?? 0) !== user.sessionVersion) return null;
+  return user;
 }
 
-export async function startSession(user: { id: string; role: string; firstName: string }) {
-  const token = await signSession({ uid: user.id, role: user.role as Role, name: user.firstName });
+export async function startSession(user: { id: string; role: string; firstName: string; sessionVersion?: number }) {
+  const token = await signSession({ uid: user.id, role: user.role as Role, name: user.firstName, sv: user.sessionVersion ?? 0 });
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -34,7 +37,7 @@ export async function endSession() {
 /** For server components: redirect to login if not signed in with one of the given roles. */
 export async function requireUser(roles?: Role[]) {
   const user = await getCurrentUser();
-  if (!user || !user.passwordHash) redirect("/login");
+  if (!user) redirect("/login");
   if (roles && !roles.includes(user.role as Role)) redirect(homeFor(user.role));
   return user;
 }

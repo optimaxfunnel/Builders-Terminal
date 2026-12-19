@@ -13,7 +13,9 @@
     "postinstall": "prisma generate",
     "test:smoke": "node --env-file=.env scripts/smoke-test.mjs",
     "build:ghl": "tsx --tsconfig ghl/tsconfig.json ghl/build.tsx",
-    "preview:ghl": "node ghl/serve.mjs"
+    "preview:ghl": "node ghl/serve.mjs",
+    "admin:link": "tsx --env-file=.env scripts/admin-link.mts",
+    "db:dev": "node scripts/dev-db.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -28,6 +30,7 @@
     "react-dom": "19.1.0",
     "server-only": "^0.0.1",
     "stripe": "^23.2.0",
+    "tsx": "^4.23.15",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -38,10 +41,10 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "embedded-postgres": "^17.12.0-beta.19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "tailwindcss": "^4",
-    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "prisma": {

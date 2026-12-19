@@ -3,7 +3,7 @@ import { AREA_PAGES } from "@/content/areas";
 
 const HOME_OWNERS = [
   { href: "/post-job", label: "Post a job" },
-  { href: "/start-builder", label: "Tradesmen Membership" },
+  { href: "/start-builder", label: "For Tradesmen" },
   { href: "/contact-us", label: "Support" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/advice", label: "Advice centre" },

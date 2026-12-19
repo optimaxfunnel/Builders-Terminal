@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { apiUser } from "@/lib/auth";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
-import { canReceiveLeads } from "@/lib/format";
+import { canReceiveLeads, cardRequired } from "@/lib/tradesman";
 
 const schema = z.object({
   action: z.enum(["INTERESTED", "DECLINED"]),
@@ -23,8 +23,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!lead || lead.tradesmanId !== user.tradesman.id) return fail("Lead not found.", 404);
   if (lead.job.status === "CLOSED") return fail("This job has been closed by the customer.", 409);
   if (lead.status === "SHORTLISTED") return fail("You've already been shortlisted for this job.", 409);
-  if (parsed.data.action === "INTERESTED" && !canReceiveLeads(user.tradesman)) {
-    return fail("Your free trial has ended. Activate your membership to respond to leads.", 402);
+  if (parsed.data.action === "INTERESTED") {
+    const t = await prisma.tradesmanProfile.findUnique({ where: { id: user.tradesman.id }, include: { documents: true, categories: { include: { category: true } } } });
+    if (!t || !canReceiveLeads(t, { cardRequired: cardRequired() })) {
+      return fail("Your account isn't approved to respond to leads yet. Check the to-do list on your account page.", 403);
+    }
   }
 
   await prisma.jobLead.update({

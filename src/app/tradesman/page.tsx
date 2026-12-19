@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/auth";
 import { fmtDate } from "@/lib/format";
 import { outward } from "@/lib/jobs";
 import StatusBadge from "@/components/ui/StatusBadge";
+import Checklist from "@/components/tradesman/Checklist";
+import { cardRequired, checklist } from "@/lib/tradesman";
 
 const TABS = [
   { label: "New", value: "SENT" },
@@ -19,6 +21,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const { tab = "SENT", welcome } = await searchParams;
   const current = TABS.some((t) => t.value === tab) ? tab : "SENT";
   const tid = user.tradesman!.id;
+  const tp = await prisma.tradesmanProfile.findUniqueOrThrow({ where: { id: tid }, include: { documents: true, categories: { include: { category: true } } } });
+  const showChecklist = tp.status !== "APPROVED" && tp.status !== "SUSPENDED" && tp.status !== "REJECTED";
 
   const [leads, counts] = await Promise.all([
     prisma.jobLead.findMany({
@@ -37,10 +41,11 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
           <PartyPopper className="h-6 w-6 shrink-0 text-brand" />
           <div>
             <p className="font-medium text-ink">Welcome to Builders Terminal!</p>
-            <p className="text-[14px]">Your 14-day free trial has started. We&apos;ll email you whenever a job matching your trades is posted in your area.</p>
+            <p className="text-[14px]">Your account is created. Finish the steps below, and once we&apos;ve approved you we&apos;ll email you whenever a job matching your trades is posted in your area.</p>
           </div>
         </div>
       )}
+      {showChecklist && <Checklist items={checklist(tp, { cardRequired: cardRequired() })} status={tp.status} />}
       <div className="card p-5 md:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[20px] font-normal text-ink">My Leads</h2>

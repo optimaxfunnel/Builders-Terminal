@@ -2,7 +2,8 @@ import "server-only";
 import { prisma } from "./db";
 import { appUrl, esc, sendMail } from "./mail";
 import { lookupPostcode, milesBetween, normalisePostcode } from "./postcode";
-import { canReceiveLeads, jobReference } from "./format";
+import { jobReference } from "./format";
+import { canReceiveLeads, cardRequired } from "./tradesman";
 
 /** The outward part of a postcode ("SW19 2AB" becomes "SW19"). Tradesmen see only this until shortlisted. */
 export const outward = (pc: string) => pc.split(" ")[0];
@@ -103,13 +104,13 @@ export async function matchJob(jobId: string) {
   if (!job || job.status !== "OPEN") return 0;
 
   const candidates = await prisma.tradesmanProfile.findMany({
-    where: { active: true, categories: { some: { categoryId: job.categoryId } }, leads: { none: { jobId } } },
-    include: { user: true },
+    where: { status: "APPROVED", categories: { some: { categoryId: job.categoryId } }, leads: { none: { jobId } } },
+    include: { user: true, documents: true, categories: { include: { category: true } } },
   });
 
   let created = 0;
   for (const t of candidates) {
-    if (!canReceiveLeads(t)) continue;
+    if (!canReceiveLeads(t, { cardRequired: cardRequired() })) continue;
     let distance: number | null = null;
     if (job.lat != null && job.lng != null && t.lat != null && t.lng != null) {
       distance = milesBetween({ lat: job.lat, lng: job.lng }, { lat: t.lat, lng: t.lng });
@@ -121,7 +122,7 @@ export async function matchJob(jobId: string) {
     await prisma.jobLead.create({ data: { jobId, tradesmanId: t.id, distance } });
     created++;
     await sendMail(
-      t.user.email,
+      t.user,
       `New lead: ${job.title}`,
       `<p>Hi ${esc(t.user.firstName)},</p>
        <p>A new ${esc(job.category.name)} job${job.subCategory ? ` (${esc(job.subCategory.name)})` : ""} has been posted in <strong>${esc(outward(job.postcode))}</strong>${distance != null ? `, about ${distance.toFixed(1)} miles from you` : ""}.</p>

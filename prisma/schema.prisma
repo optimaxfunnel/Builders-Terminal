@@ -1,36 +1,47 @@
-// Builders Terminal data model.
-// Local dev uses SQLite. For production switch `provider` to "postgresql"
-// and point DATABASE_URL at a Postgres instance.
+// Builders Terminal data model (Postgres).
+// Pay-per-lead marketplace: see BUSINESS_MODEL.md and PHASE1_PLAN.md.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id           String   @id @default(cuid())
-  role         String   @default("CUSTOMER") // CUSTOMER | TRADESMAN | ADMIN
-  firstName    String
-  lastName     String
-  email        String   @unique
-  phone        String?
-  passwordHash String?  // null for guest customers created by posting a job
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id              String    @id @default(cuid())
+  role            String    @default("CUSTOMER") // CUSTOMER | TRADESMAN | ADMIN
+  firstName       String
+  lastName        String
+  email           String    @unique
+  phone           String?
+  passwordHash    String?   // null until the user sets a password (e.g. customers created by posting a job)
+  emailVerifiedAt DateTime?
+  failedLogins    Int       @default(0)
+  lockedUntil     DateTime?
+  sessionVersion  Int       @default(0) // bump to sign the user out of every device
+  marketingOptIn  Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
-  tradesman   TradesmanProfile?
-  jobs        Job[]
-  resetTokens PasswordResetToken[]
+  tradesman  TradesmanProfile?
+  jobs       Job[]
+  authTokens AuthToken[]
 }
 
+// Tradesman account status, in order:
+// INCOMPLETE -> PENDING_REVIEW -> APPROVED, or NEEDS_CHANGES / REJECTED; SUSPENDED by admin.
 model TradesmanProfile {
   id                    String    @id @default(cuid())
   userId                String    @unique
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status                String    @default("INCOMPLETE")
+  onboardingStep        Int       @default(2) // next sign-up step to complete (2..5); 6 = all done
+  reviewNote            String?   // admin note when asking for changes or rejecting
+  submittedAt           DateTime?
+  approvedAt            DateTime?
   description           String?
   businessAddress       String?
   town                  String?
@@ -38,20 +49,49 @@ model TradesmanProfile {
   lat                   Float?
   lng                   Float?
   maxDistanceMiles      Int       @default(10) // 25 means "25+"
-  businessType          String    // SOLE_TRADER | LIMITED_COMPANY | ORDINARY_PARTNERSHIP | LIMITED_PARTNERSHIP
+  businessType          String?   // SOLE_TRADER | LIMITED_COMPANY | ORDINARY_PARTNERSHIP | LIMITED_PARTNERSHIP
   tradingName           String?
   registeredCompanyName String?
   companyNumber         String?
-  trialEndsAt           DateTime
-  subscriptionStatus    String    @default("TRIALING") // TRIALING | ACTIVE | PAST_DUE | CANCELED | EXPIRED
+  gasSafeNumber         String?
+  electricalScheme      String?   // NICEIC | NAPIT | ELECSA | OTHER
+  electricalNumber      String?
+  // Card on file for future shortlist fees (stored by Stripe; we keep references only)
   stripeCustomerId      String?   @unique
-  stripeSubscriptionId  String?   @unique
-  currentPeriodEnd      DateTime?
-  active                Boolean   @default(true) // admin can suspend
+  stripePaymentMethodId String?
+  cardBrand             String?
+  cardLast4             String?
+  cardExpMonth          Int?
+  cardExpYear           Int?
   createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
 
   categories TradesmanCategory[]
   leads      JobLead[]
+  documents  TradesmanDocument[]
+}
+
+// ID, insurance and certificates uploaded by a tradesman. File bytes live in DocumentFile.
+model TradesmanDocument {
+  id          String           @id @default(cuid())
+  tradesmanId String
+  tradesman   TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
+  type        String           // ID | INSURANCE | GAS_SAFE | ELECTRICAL | QUALIFICATION | OTHER
+  fileName    String
+  mimeType    String
+  size        Int
+  expiresAt   DateTime?
+  status      String           @default("PENDING") // PENDING | ACCEPTED | REJECTED
+  note        String?
+  remindedAt  DateTime?        // last expiry reminder sent
+  createdAt   DateTime         @default(now())
+  file        DocumentFile?
+}
+
+model DocumentFile {
+  documentId String            @id
+  document   TradesmanDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  data       Bytes
 }
 
 model Category {
@@ -123,14 +163,18 @@ model JobLead {
   @@unique([jobId, tradesmanId])
 }
 
-model PasswordResetToken {
+// Single-use links sent by email. Only a SHA-256 hash of the token is stored.
+model AuthToken {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose   String    // RESET_PASSWORD | SET_PASSWORD | VERIFY_EMAIL | MAGIC_LOGIN
   tokenHash String    @unique
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
+
+  @@index([userId, purpose])
 }
 
 model ContactMessage {
