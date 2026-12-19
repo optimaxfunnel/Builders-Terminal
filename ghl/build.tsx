@@ -60,18 +60,19 @@ const pages: Entry[] = [
 const config = `<script>
 /* ===== Builders Terminal: GoHighLevel settings =====
    Paste the ID from each GHL embed code (the part after /form/, /survey/ or /booking/).
-   Leave a value empty and the page shows a "not connected yet" notice instead. */
+   Leave a value empty and the page shows a "not connected yet" notice instead
+   (the optional "Book a call" box is hidden instead). */
 window.BT_GHL = {
-  postJobSurvey:   "",  // Sites > Surveys: the "Post a Job" survey (post-job page + all area pages)
-  tradesmanSurvey: "",  // Sites > Surveys: the tradesman sign-up survey (register-builder page)
-  contactForm:     "",  // Sites > Forms: the contact form (contact-us page)
-  bookingCalendar: "",  // Calendars: the "Book a call" calendar (contact-us page)
+  postJobSurvey:   "bhqIVnVdMgjef2iz9EPW",  // Sites > Surveys: the "Post a Job" survey (post-job page + all area pages)
+  tradesmanSurvey: "OsGMRCqjtzWS2eUc2Yb3",  // Sites > Surveys: the tradesman sign-up survey (register-builder page)
+  contactForm:     "jrO8deWy9IqddNIerJV7",  // Sites > Forms: the contact form (contact-us page)
+  bookingCalendar: "",  // Calendars: the "Book a call" calendar (contact-us page). Empty = the box is hidden
 
   /* Sign in / sign up. Accounts live in GHL (Client Portal or Memberships).
      The site's Login page sends people to these GHL sign-in links. */
-  loginUrl:          "",  // sign-in link for customers ("User"), e.g. your client portal login URL
+  loginUrl:          "https://8a0ygvwv4oleixgg9zps.app.clientclub.net/",  // sign-in link for customers ("User"), e.g. your client portal login URL
   tradesmanLoginUrl: "",  // sign-in link for tradesmen (leave empty to use loginUrl for both)
-  signupForm:        "",  // Sites > Forms: the "Member Sign Up" form (sign-up page)
+  signupForm:        "Ew0LKntMBPJO6r1JrpN8",  // Sites > Forms: the "Member Sign Up" form (sign-up page)
   signupUrl:         "",  // optional: client portal sign-up link, shown as a "Create your account" button
 
   /* Page links. Leave both as they are if your GHL page paths match pages.md exactly
@@ -87,7 +88,7 @@ window.BT_GHL = {
      (upload them in GHL > Media, then copy each file's URL). */
   images: {
     logo:           "",  // your logo (shown at about 230 x 32)
-    hero:           "",  // home page main picture
+    hero:           "https://files.leadconnectorhq.com/file/6b1e9ccabf534504bc155738/hero-builder.png",  // home page main picture
     aboutCustomers: "",  // home page: "Customers Post a Job for Free"
     aboutTradesmen: ""   // home page + membership page: tradesman photo
   }

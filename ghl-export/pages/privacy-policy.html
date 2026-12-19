@@ -430,6 +430,8 @@
 .bt .bt-logo-text { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #000; white-space: nowrap; }
 @media (min-width: 1200px) { .bt .bt-logo-text { font-size: 27px; } }
 .bt .bt-hero-img svg { filter: drop-shadow(0 12px 20px rgba(0,0,0,.18)); }
+/* The hero picture is 304 px wide, so it is kept near that size to stay sharp. */
+.bt .bt-hero-img > img { width: 100%; max-width: 420px; height: auto; margin: 0 auto; filter: drop-shadow(0 12px 20px rgba(0,0,0,.18)); }
 .bt .bt-about-img, .bt .bt-sb-img { overflow: hidden; border-radius: 4px; }
 
 /* Login / Sign up pages (original "Member Sign In" / "Member Sign Up" cards) */
@@ -583,6 +585,13 @@
     });
   }
 
+  /* Optional sections (e.g. the "Book a call" box) are hidden until their GHL ID is set. */
+  function optionalBlocks(root) {
+    root.querySelectorAll("[data-bt-optional]").forEach(function (el) {
+      if (!String(CFG[el.getAttribute("data-bt-optional")] || "").trim()) el.hidden = true;
+    });
+  }
+
   /* Login page: accounts live in GHL, so "Login" opens the right GHL sign-in page for
      the chosen account type (loginUrl for users, tradesmanLoginUrl for tradesmen). */
   function loginForm(root) {
@@ -688,7 +697,7 @@
   /* GHL forms, surveys and calendars.
      <div data-bt-embed="postJobSurvey" data-bt-type="survey"> turns into the
      LeadConnector iframe for the ID in BT_GHL.postJobSurvey. The page's own query
-     string (e.g. ?category=Plumbing) is passed through so GHL can pre-fill fields. */
+     string (e.g. ?job_category=Plumbing) is passed through so GHL can pre-fill fields. */
   var embedScriptLoaded = false;
   function loadEmbedScript() {
     if (embedScriptLoaded || document.querySelector('script[src="' + EMBED_SCRIPT + '"]')) return;
@@ -822,6 +831,7 @@
         fixLinks(root);
       }
       authLinks(root);
+      optionalBlocks(root);
       loginForm(root);
       images(root);
       mobileMenu(root);

@@ -36,14 +36,14 @@ The preview runs at http://localhost:4000.
 
 | What | GHL type | Fields | Used on |
 | --- | --- | --- | --- |
-| **Post a Job** | Survey (multi-step) | Slide 1: Category (dropdown, **query key `category`**). Slide 2: Type of service (one slide per category, using conditional logic). Slide 3: Job description. Slide 4: Headline. Slide 5: Postcode, Email, Name, Mobile. Add a hidden field with **query key `source`**. | `/post-job` and all 15 area pages |
+| **Post a Job** | Survey (multi-step) | Slide 1: Category (dropdown, **query key `job_category`**). Slide 2: Type of service (one slide per category, using conditional logic). Slide 3: Job description. Slide 4: Headline. Slide 5: Postcode, Email, Name, Mobile. Add a hidden field with **query key `job_source_page`**. | `/post-job` and all 15 area pages |
 | **Tradesman sign-up** | Survey | Slide 1: First name, Last name, Phone, Email. Slide 2: About your business, Address, Town, Postcode, Max travel distance, Business type, Trading name, Company name and number. Slide 3: Trades (checkboxes). | `/register-builder` |
 | **Contact** | Form | Name, Email, Phone, Message | `/contact-us` |
 | **Book a call** | Calendar | Your choice | `/contact-us` |
 
 The option lists are in `ghl-export/survey-options.md`.
 
-**Pre-filling:** the pages pass their URL query string to the embedded survey. Area pages send the right `category` (for example `Plumbing`) and a `source` (for example `plumbers-in-balham`). The "Jobs For Tradesmen" links on the home page send `?category=…`. GHL fills these in automatically when the field's **query key** matches.
+**Pre-filling:** the pages pass their URL query string to the embedded survey. Area pages send the right `job_category` (for example `Plumbing`) and a `job_source_page` (for example `plumbers-in-balham`). The trade links on the home page, Hiring Advice and Pricing Guides send `?job_category=…`. GHL fills these in automatically when the field's **query key** matches, and the value must match a dropdown option **exactly** (for example `Central heating`, `Windows and door fitting`).
 
 ## 2. Paste the head code and add your IDs
 

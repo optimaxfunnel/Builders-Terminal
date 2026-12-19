@@ -99,6 +99,13 @@
     });
   }
 
+  /* Optional sections (e.g. the "Book a call" box) are hidden until their GHL ID is set. */
+  function optionalBlocks(root) {
+    root.querySelectorAll("[data-bt-optional]").forEach(function (el) {
+      if (!String(CFG[el.getAttribute("data-bt-optional")] || "").trim()) el.hidden = true;
+    });
+  }
+
   /* Login page: accounts live in GHL, so "Login" opens the right GHL sign-in page for
      the chosen account type (loginUrl for users, tradesmanLoginUrl for tradesmen). */
   function loginForm(root) {
@@ -204,7 +211,7 @@
   /* GHL forms, surveys and calendars.
      <div data-bt-embed="postJobSurvey" data-bt-type="survey"> turns into the
      LeadConnector iframe for the ID in BT_GHL.postJobSurvey. The page's own query
-     string (e.g. ?category=Plumbing) is passed through so GHL can pre-fill fields. */
+     string (e.g. ?job_category=Plumbing) is passed through so GHL can pre-fill fields. */
   var embedScriptLoaded = false;
   function loadEmbedScript() {
     if (embedScriptLoaded || document.querySelector('script[src="' + EMBED_SCRIPT + '"]')) return;
@@ -338,6 +345,7 @@
         fixLinks(root);
       }
       authLinks(root);
+      optionalBlocks(root);
       loginForm(root);
       images(root);
       mobileMenu(root);

@@ -12,7 +12,13 @@ import type { AdviceArticle, AreaPage } from "@/content/types";
 import { CATEGORIES } from "@/data/categories";
 import { renderMarkdown } from "@/lib/markdown";
 import AdviceIcon from "@/components/advice/AdviceIcon";
-import { HeroBuilder, LaptopScene, TradesmanScene } from "@/components/illustrations";
+import { readFileSync } from "node:fs";
+import { LaptopScene, TradesmanScene } from "@/components/illustrations";
+
+/** Home page hero picture: the cartoon builder behind a brick wall (ghl/assets/hero-builder.webp,
+ *  transparent background). It's built into the page, so it needs no upload; BT_GHL.images.hero
+ *  still replaces it with your own picture if you set it. */
+const HERO_IMG = `data:image/webp;base64,${readFileSync(new URL("./assets/hero-builder.webp", import.meta.url)).toString("base64")}`;
 
 const PHONE = "+44 7779 991313";
 const TEL = "tel:+447779991313";
@@ -28,6 +34,9 @@ function Art({ name, alt, className = "", children }: { name: string; alt: strin
   );
 }
 
+/** Painting & decorating has its own option in the GHL survey (the website files it under Handyman). */
+const PAINTING = 16;
+
 /** "Jobs For Tradesmen" list, in the same order as the original site. Links pre-select the category in the Post a Job survey. */
 const HOME_TRADES: [string, number][] = [
   ["Building Work", 3], ["Bathroom Fitters", 15], ["Bricklayers", 3], ["Carpenters", 9], ["Carpet Fitters", 9],
@@ -35,7 +44,7 @@ const HOME_TRADES: [string, number][] = [
   ["Driveway Pavers", 3], ["Electricians", 6], ["Extension Builders", 7], ["Fascias", 11], ["Kitchen Fitters", 10],
   ["Soffits", 11], ["Guttering Fencers", 11], ["Flooring Fitters", 9], ["Gas Engineers", 8], ["Groundworkers", 3],
   ["Handymen", 9], ["Heating Engineers", 4], ["Insulation Installers", 3], ["Kitchen Fitters", 10], ["Landscape Gardeners", 9],
-  ["Locksmiths", 12], ["Loft Conversion", 7], ["New Home Builders", 3], ["Painters & Decorators", 9], ["Plasterers", 3],
+  ["Locksmiths", 12], ["Loft Conversion", 7], ["New Home Builders", 3], ["Painters & Decorators", PAINTING], ["Plasterers", 3],
   ["Plumbers", 2], ["Restoration & Refurbish", 3], ["Roofers", 11], ["Security System Installers", 12], ["Stonemasons", 3],
   ["Tilers", 13], ["Tree Surgeons", 9], ["Window Fitters", 14],
 ];
@@ -76,7 +85,27 @@ const TESTIMONIALS = [
   PENELOPE,
 ];
 
-const catName = (id: number) => CATEGORIES.find((c) => c.id === id)?.name ?? "";
+/* The values sent as ?job_category=… (the survey question's query key) must match the Post a Job survey's dropdown options
+   exactly (see GHL_FORMS_AND_SURVEYS.md, "The 15 trades"), or GHL won't pre-select them. */
+const GHL_TRADE: Record<number, string> = {
+  3: "New build and general building",
+  2: "Plumbing",
+  4: "Central heating",
+  5: "Demolition and clearance",
+  6: "Electrical",
+  7: "Extensions",
+  8: "Gas work",
+  9: "Handyman",
+  10: "Kitchen fitting",
+  11: "Roofing",
+  12: "Security systems",
+  13: "Tiling",
+  14: "Windows and door fitting",
+  15: "Bathroom fitting",
+  [PAINTING]: "Painting and decorating",
+};
+
+const catName = (id: number) => GHL_TRADE[id] ?? CATEGORIES.find((c) => c.id === id)?.name ?? "";
 
 /* ---------- shared layout ---------- */
 
@@ -242,7 +271,7 @@ export function HomePage() {
           </div>
           <div className="bt-hero-media">
             <p className="bt-hero-title-m">Welcome To<br /><span className="bt-big">Builders</span> Terminal</p>
-            <Art name="hero" alt="Smiling builder with a bucket and trowel behind a brick wall" className="bt-hero-img"><HeroBuilder /></Art>
+            <Art name="hero" alt="Smiling builder with a bucket and trowel behind a brick wall" className="bt-hero-img"><img src={HERO_IMG} alt="Smiling builder with a bucket and trowel behind a brick wall" width={304} height={278} /></Art>
           </div>
         </div>
       </section>
@@ -287,7 +316,7 @@ export function HomePage() {
             {HOME_TRADES.map(([label, id], i) => (
               <li key={i}>
                 <CornerDownRight className="bt-trade-ic" />
-                <a href={`/post-job?category=${encodeURIComponent(catName(id))}`}>{label}</a>
+                <a href={`/post-job?job_category=${encodeURIComponent(catName(id))}`}>{label}</a>
               </li>
             ))}
           </ul>
@@ -475,7 +504,7 @@ export function ContactPage() {
             <h1 className="bt-contact-h1">Drop Us a Message</h1>
             <Embed cfg="contactForm" type="form" title="Contact us" height={480} />
           </div>
-          <div className="bt-card bt-card-pad bt-mt-8">
+          <div className="bt-card bt-card-pad bt-mt-8" data-bt-optional="bookingCalendar">
             <h2 className="bt-contact-h1">Prefer to talk? Book a call</h2>
             <Embed cfg="bookingCalendar" type="booking" title="Book a call" height={700} />
           </div>
@@ -580,7 +609,7 @@ const HIRING: [string, number][] = [
   ["Driveways", 3], ["Electrical", 6], ["Extensions", 7], ["Fascias, soffits & guttering", 11], ["Fencing specialist", 9],
   ["Flooring", 9], ["Gas work", 8], ["Groundwork & foundations", 3], ["Handyman", 9], ["Heating", 4],
   ["Insulation specialists", 3], ["Kitchen fitting", 10], ["Landscape gardening", 9], ["Locksmiths", 12], ["Loft conversions", 7],
-  ["New builds", 3], ["Painting & decorating", 9], ["Plastering", 3], ["Plumbing", 2], ["Restoration and refurbishment", 3],
+  ["New builds", 3], ["Painting & decorating", PAINTING], ["Plastering", 3], ["Plumbing", 2], ["Restoration and refurbishment", 3],
   ["Roofing", 11], ["Security systems", 12], ["Stonemasonry", 3], ["Tiling", 13], ["Tree Surgery", 9], ["Windows", 14],
 ];
 
@@ -610,7 +639,7 @@ const PRICING: [string[], number][] = [
   [["Laminate flooring installation costs"], 9],
   [["Loft conversion costs", "Bungalow loft conversion costs", "Dormer loft conversion cost", "Hip to gable loft conversion costs", "Mansard loft conversion costs"], 7],
   [["Locksmith costs"], 12],
-  [["Painting and decorating costs"], 9],
+  [["Painting and decorating costs"], PAINTING],
   [["Plastering & rendering cost"], 3],
   [["Plumbing costs", "Bathroom plumbing costs"], 2],
   [["Repointing and bricklaying costs"], 3],
@@ -622,7 +651,7 @@ const PRICING: [string[], number][] = [
   [["Underfloor heating costs"], 4],
 ];
 
-const quoteLink = (cat: number) => `/post-job?category=${encodeURIComponent(catName(cat))}`;
+const quoteLink = (cat: number) => `/post-job?job_category=${encodeURIComponent(catName(cat))}`;
 
 function GuideIntro({ title, sub }: { title: string; sub: string }) {
   return (
@@ -731,7 +760,7 @@ export function AreaLandingPage({ p }: { p: AreaPage }) {
             type="survey"
             title="Post a Job"
             height={700}
-            params={`category=${encodeURIComponent(catName(p.categoryId))}&source=${encodeURIComponent(p.slug)}`}
+            params={`job_category=${encodeURIComponent(catName(p.categoryId))}&job_source_page=${encodeURIComponent(p.slug)}`}
           />
           <article className="bt-area-body"><Html html={html} /></article>
         </div>
