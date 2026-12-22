@@ -7,7 +7,6 @@ import { canReceiveLeads, cardRequired } from "./tradesman";
 import { feeForSize, money } from "./market";
 import { startSession } from "./auth";
 import { sendMagicLinkEmail, sendSetPasswordEmail } from "./auth-emails";
-import { syncContact } from "./ghl";
 
 /** The outward part of a postcode ("SW19 2AB" becomes "SW19"). Tradesmen see only this until shortlisted. */
 export const outward = (pc: string) => pc.split(" ")[0];
@@ -98,7 +97,6 @@ export async function createJob(input: NewJob, sessionUserId?: string | null) {
   });
 
   const matched = await matchJob(job.id);
-  await syncContact(customer, { addTags: ["customer", "job posted", `job - ${category.name.toLowerCase()}`] });
 
   let note: string;
   if (newAccount) {

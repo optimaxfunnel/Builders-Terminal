@@ -4,7 +4,6 @@ import { startSession } from "@/lib/auth";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
 import { sendVerifyEmail } from "@/lib/auth-emails";
-import { syncContact } from "@/lib/ghl";
 import { lookupPostcode, normalisePostcode } from "@/lib/postcode";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { tradesmanSchema, tradesmanStepSchemas } from "@/lib/validation";
@@ -59,7 +58,6 @@ export async function POST(req: Request) {
   });
 
   await startSession(user);
-  await syncContact(user, { addTags: ["tradesman - incomplete"] });
   const radius = d.maxDistanceMiles >= 25 ? "25+" : d.maxDistanceMiles;
   await sendMail(
     user,

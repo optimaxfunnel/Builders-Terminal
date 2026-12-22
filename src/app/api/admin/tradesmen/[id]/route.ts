@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { apiUser } from "@/lib/auth";
-import { setTradeApplicationStage, syncContact } from "@/lib/ghl";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
 import { needsElectrical, needsGasSafe } from "@/lib/tradesman";
@@ -11,8 +10,6 @@ const schema = z.object({
   action: z.enum(["APPROVE", "CHANGES", "REJECT", "SUSPEND", "REACTIVATE"]),
   note: z.string().trim().max(1000).optional(),
 });
-
-const ALL_TAGS = ["tradesman - incomplete", "tradesman - applied", "tradesman - changes needed", "tradesman - approved", "tradesman - rejected", "tradesman - suspended"];
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return fail("Invalid origin", 403);
@@ -48,11 +45,6 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       ...(action === "APPROVE" ? { approvedAt: new Date() } : {}),
     },
   });
-
-  const tag = { APPROVE: "tradesman - approved", CHANGES: "tradesman - changes needed", REJECT: "tradesman - rejected", SUSPEND: "tradesman - suspended", REACTIVATE: "tradesman - approved" }[action];
-  const contactId = await syncContact(t.user, { addTags: [tag], removeTags: ALL_TAGS.filter((x) => x !== tag) });
-  const stage = action === "APPROVE" || action === "REACTIVATE" ? "APPROVED" : action === "REJECT" ? "REJECTED" : action === "CHANGES" ? "CHANGES" : null;
-  if (stage) await setTradeApplicationStage(contactId, `${t.user.firstName} ${t.user.lastName}`, stage);
 
   const hi = `<p>Hi ${esc(t.user.firstName)},</p>`;
   const noteHtml = note ? `<blockquote style="border-left:3px solid #3d87eb;padding-left:10px;color:#555">${esc(note)}</blockquote>` : "";

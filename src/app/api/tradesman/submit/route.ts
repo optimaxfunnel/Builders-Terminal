@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/db";
 import { apiUser } from "@/lib/auth";
-import { setTradeApplicationStage, syncContact } from "@/lib/ghl";
 import { fail, ok, sameOrigin } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
 import { cardRequired, checklist } from "@/lib/tradesman";
@@ -23,8 +22,6 @@ export async function POST(req: Request) {
     data: { status: "PENDING_REVIEW", submittedAt: new Date(), onboardingStep: 6 },
   });
 
-  const contactId = await syncContact(user, { addTags: ["tradesman - applied"], removeTags: ["tradesman - incomplete", "tradesman - changes needed"] });
-  await setTradeApplicationStage(contactId, `${user.firstName} ${user.lastName}${t.tradingName ? ` (${t.tradingName})` : ""}`, "NEW");
   if (process.env.ADMIN_NOTIFY_EMAIL) {
     await sendMail(
       process.env.ADMIN_NOTIFY_EMAIL,

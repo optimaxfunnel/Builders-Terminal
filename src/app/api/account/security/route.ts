@@ -2,7 +2,6 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { apiUser, endSession, startSession } from "@/lib/auth";
-import { syncContact } from "@/lib/ghl";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 
 /** PATCH: email preferences. */
@@ -13,7 +12,6 @@ export async function PATCH(req: Request) {
   const parsed = z.object({ marketingOptIn: z.boolean() }).safeParse(await readJson(req));
   if (!parsed.success) return zodFail(parsed.error);
   await prisma.user.update({ where: { id: user.id }, data: { marketingOptIn: parsed.data.marketingOptIn } });
-  await syncContact(user, parsed.data.marketingOptIn ? { addTags: ["marketing opt-in"] } : { removeTags: ["marketing opt-in"] });
   return ok();
 }
 
@@ -68,7 +66,6 @@ export async function DELETE(req: Request) {
       },
     });
   });
-  await syncContact(user, { addTags: ["account deleted"], removeTags: ["marketing opt-in"] });
   await endSession();
   return ok({ ok: true, redirect: "/" });
 }

@@ -2,7 +2,6 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 import { startSession } from "@/lib/auth";
 import { sendVerifyEmail } from "@/lib/auth-emails";
-import { syncContact } from "@/lib/ghl";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -26,7 +25,6 @@ export async function POST(req: Request) {
     : await prisma.user.create({ data: { role: "CUSTOMER", firstName, lastName, email, passwordHash } });
 
   await startSession(user);
-  await syncContact(user, { addTags: ["app sign up"] });
   await sendMail(
     user,
     "Welcome to Builders Terminal",

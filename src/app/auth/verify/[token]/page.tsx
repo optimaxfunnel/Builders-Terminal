@@ -3,7 +3,6 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getSession, homeFor } from "@/lib/auth";
 import { consumeToken } from "@/lib/tokens";
-import { syncContact } from "@/lib/ghl";
 
 export const metadata: Metadata = { title: "Confirm your email", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -12,8 +11,7 @@ export default async function VerifyEmailPage({ params }: { params: Promise<{ to
   const { token } = await params;
   const rec = await consumeToken(token, ["VERIFY_EMAIL"]);
   if (rec && !rec.user.emailVerifiedAt) {
-    const user = await prisma.user.update({ where: { id: rec.userId }, data: { emailVerifiedAt: new Date() } });
-    await syncContact(user, { addTags: ["email confirmed"] });
+    await prisma.user.update({ where: { id: rec.userId }, data: { emailVerifiedAt: new Date() } });
   }
   const session = await getSession();
   const next = session ? homeFor(session.role) : "/login";

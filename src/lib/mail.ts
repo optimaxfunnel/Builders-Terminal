@@ -1,9 +1,15 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { prisma } from "./db";
-import { ghlEnabled, sendGhlEmail } from "./ghl";
 
-const configured = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER);
+const resendEnabled = () => Boolean(process.env.RESEND_API_KEY);
+const smtpEnabled = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER);
+
+/** False when no email service is set up, so emails are only stored in the log. */
+export const mailEnabled = () => resendEnabled() || smtpEnabled();
+
+const from = () => process.env.MAIL_FROM || "Builders Terminal <no-reply@mail.buildersterminal.com>";
+const replyTo = () => process.env.MAIL_REPLY_TO || undefined;
 
 let transporter: Transporter | null = null;
 function getTransport() {
@@ -18,29 +24,55 @@ function getTransport() {
   return transporter;
 }
 
-type Recipient = string | { email: string; firstName: string; lastName: string; phone?: string | null; role?: string };
+type Recipient = string | { email: string };
 
 /**
- * Sends an email. Order of preference: GHL (when connected and we know the person's name, so it shows
- * on their contact), then SMTP, then the dev mailbox (/admin/emails). Never throws.
+ * Sends through Resend's web API (Railway can block SMTP ports). Retries when Resend is busy; the
+ * idempotency key stops a retry from delivering the same email twice.
+ */
+async function sendWithResend(to: string, subject: string, html: string) {
+  const key = crypto.randomUUID();
+  for (let attempt = 1; ; attempt++) {
+    let problem: string;
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+          "Idempotency-Key": key,
+        },
+        body: JSON.stringify({ from: from(), to: [to], subject, html, reply_to: replyTo() }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (res.ok) return;
+      problem = `Resend ${res.status}: ${(await res.text()).slice(0, 300)}`;
+      if (res.status !== 429 && res.status < 500) throw new MailRejected(problem);
+    } catch (e) {
+      if (e instanceof MailRejected) throw e;
+      problem = `Resend unreachable: ${String(e)}`;
+    }
+    if (attempt === 3) throw new Error(problem);
+    await new Promise((r) => setTimeout(r, attempt * 1000));
+  }
+}
+
+class MailRejected extends Error {}
+
+/**
+ * Sends an email through Resend, or SMTP if only that is set up. With neither, it is just stored
+ * in the log (/admin/emails). Never throws.
  */
 export async function sendMail(recipient: Recipient, subject: string, bodyHtml: string) {
   const to = typeof recipient === "string" ? recipient : recipient.email;
   const html = layout(subject, bodyHtml);
   try {
-    if (typeof recipient !== "string" && ghlEnabled()) {
-      if (await sendGhlEmail(recipient, subject, html)) {
-        await prisma.emailLog.create({ data: { to, subject, html, status: "SENT" } });
-        return;
-      }
-    }
-    if (!configured()) {
-      await prisma.emailLog.create({ data: { to, subject, html, status: "LOGGED" } });
-      return;
-    }
-    await getTransport().sendMail({ from: process.env.MAIL_FROM, to, subject, html });
-    await prisma.emailLog.create({ data: { to, subject, html, status: "SENT" } });
+    if (resendEnabled()) await sendWithResend(to, subject, html);
+    else if (smtpEnabled()) await getTransport().sendMail({ from: from(), to, subject, html, replyTo: replyTo() });
+    await prisma.emailLog.create({ data: { to, subject, html, status: mailEnabled() ? "SENT" : "LOGGED" } });
   } catch (e) {
+    console.error("[mail] not sent:", e instanceof Error ? e.message : e);
     await prisma.emailLog
       .create({ data: { to, subject, html, status: "FAILED", error: String(e) } })
       .catch(() => {});

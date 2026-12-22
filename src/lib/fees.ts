@@ -3,7 +3,6 @@ import { prisma } from "./db";
 import { billingEnabled, stripe } from "./billing";
 import { appUrl, esc, sendMail } from "./mail";
 import { creditBalance, money } from "./market";
-import { syncContact } from "./ghl";
 
 const OVERDUE_DAYS = 15;
 
@@ -93,7 +92,6 @@ export async function suspendOverdue() {
       data: { status: "SUSPENDED", reviewNote: "Lead fees are more than 15 days overdue. Update your card to restore your account." },
       include: { user: true },
     });
-    await syncContact(t.user, { addTags: ["tradesman - suspended", "tradesman - overdue"], removeTags: ["tradesman - approved"] });
     await sendMail(
       t.user,
       "Your Builders Terminal account is suspended",
