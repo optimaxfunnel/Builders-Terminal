@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronRight, LogIn, LogOut, Menu, Phone, UserPlus, LayoutDashboard, X } from "lucide-react";
-import Logo from "./Logo";
+import { CircleChevronRight, LayoutDashboard, LogIn, LogOut, Menu, Phone, UserPlus, X } from "lucide-react";
 
 const NAV = [
   { href: "/", label: "Home", match: (p: string) => p === "/" },
@@ -12,7 +11,7 @@ const NAV = [
   { href: "/post-job", label: "Post a Job", match: (p: string) => p === "/post-job" },
   {
     href: "/start-builder",
-    label: "For Tradesmen",
+    label: "Tradesmen Membership",
     match: (p: string) => p === "/start-builder" || p === "/register-builder",
   },
   { href: "/contact-us", label: "Contact Us", match: (p: string) => p === "/contact-us" },
@@ -33,56 +32,42 @@ export default function HeaderNav({ user }: Props) {
     router.refresh();
   }
 
+  const account = user?.role === "ADMIN" ? "Admin" : "My Account";
+  const linkProps = (n: (typeof NAV)[number]) => {
+    const active = n.match(pathname);
+    return { href: n.href, "aria-current": active ? ("page" as const) : undefined };
+  };
+
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-      <div className="container-bt flex items-center justify-between gap-4 py-3 lg:py-2">
-        <Link href="/" aria-label="Builders Terminal home" className="shrink-0">
-          <Logo />
+    <header className={`bt bt-header${pathname === "/" ? " bt-header-home" : ""}`}>
+      <div className="bt-container bt-header-row">
+        <Link href="/" className="bt-logo" aria-label="Builders Terminal home">
+          <span className="bt-logo-text">BuildersTerminal</span>
         </Link>
 
-        <div className="hidden flex-col items-end lg:flex">
-          <a href="tel:+447779991313" className="mb-1 flex items-center gap-1 text-[13px] font-medium text-brand">
-            Call Us <Phone className="h-3.5 w-3.5" /> +44 7779 991313
+        <div className="bt-desktop-nav">
+          <a href="tel:+447779991313" className="bt-call">
+            Call Us <Phone size={14} /> +44 7779 991313
           </a>
-          <nav aria-label="Main" className="flex items-center gap-1">
-            {NAV.map((n) => {
-              const active = n.match(pathname);
-              return (
-                <Link
-                  key={n.href}
-                  href={n.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-1 whitespace-nowrap rounded-[3px] px-2 py-2 text-[11px] font-medium uppercase tracking-wide transition-colors xl:px-3 xl:text-[12px] ${
-                    active ? "bg-brand text-white" : "text-ink hover:text-brand"
-                  }`}
-                >
-                  {n.label}
-                  <span className={`grid h-3.5 w-3.5 place-items-center rounded-full ${active ? "bg-white text-brand" : "bg-brand text-white"}`}>
-                    <ChevronRight className="h-2.5 w-2.5" strokeWidth={3} />
-                  </span>
-                </Link>
-              );
-            })}
-            <span className="ml-2 flex items-center gap-2 whitespace-nowrap text-[11px] font-medium uppercase text-ink xl:ml-3 xl:text-[12px]">
+          <nav aria-label="Main" className="bt-nav">
+            {NAV.map((n) => (
+              <Link key={n.href} {...linkProps(n)} className={`bt-nav-link${n.match(pathname) ? " is-active" : ""}`}>
+                {n.label}
+                <CircleChevronRight className="bt-chev" size={14} strokeWidth={2.2} />
+              </Link>
+            ))}
+            <span className="bt-auth">
               {user ? (
                 <>
-                  <Link href={user.home} className="flex items-center gap-1 hover:text-brand">
-                    <LayoutDashboard className="h-3.5 w-3.5" /> {user.role === "ADMIN" ? "Admin" : "My Account"}
-                  </Link>
-                  <span className="text-muted">|</span>
-                  <button onClick={logout} className="flex cursor-pointer items-center gap-1 uppercase hover:text-brand">
-                    <LogOut className="h-3.5 w-3.5" /> Logout
-                  </button>
+                  <Link href={user.home} className="bt-login"><LayoutDashboard size={13} /> {account}</Link>
+                  <span>|</span>
+                  <button type="button" onClick={logout}><LogOut size={13} /> Logout</button>
                 </>
               ) : (
                 <>
-                  <Link href="/login" className="flex items-center gap-1 hover:text-brand">
-                    <LogIn className="h-3.5 w-3.5" /> Login
-                  </Link>
-                  <span className="text-muted">|</span>
-                  <Link href="/register" className="flex items-center gap-1 hover:text-brand">
-                    <UserPlus className="h-3.5 w-3.5" /> Sign up
-                  </Link>
+                  <Link href="/login" className="bt-login"><LogIn size={13} /> Login</Link>
+                  <span>|</span>
+                  <Link href="/register"><UserPlus size={13} /> Sign up</Link>
                 </>
               )}
             </span>
@@ -91,51 +76,36 @@ export default function HeaderNav({ user }: Props) {
 
         <button
           type="button"
-          className="grid h-10 w-12 cursor-pointer place-items-center rounded-[4px] bg-brand text-white lg:hidden"
+          className="bt-menu-btn"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      <div className="container-bt pb-2 text-right lg:hidden">
-        <a href="tel:+447779991313" className="text-[15px] font-bold text-brand">
-          Call Us +44 7779 991313
-        </a>
-      </div>
+      <div className="bt-container bt-mobile-call"><a href="tel:+447779991313">Call Us +44 7779 991313</a></div>
 
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white lg:hidden">
-          <ul className="container-bt py-2">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link
-                  href={n.href}
-                  className={`block rounded px-3 py-2.5 text-[14px] font-medium uppercase ${
-                    n.match(pathname) ? "bg-brand text-white" : "text-ink"
-                  }`}
-                >
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-            {user ? (
-              <>
-                <li><Link href={user.home} className="block px-3 py-2.5 text-[14px] font-medium uppercase text-ink">My Account</Link></li>
-                <li><button onClick={logout} className="block w-full cursor-pointer px-3 py-2.5 text-left text-[14px] font-medium uppercase text-ink">Logout</button></li>
-              </>
-            ) : (
-              <>
-                <li><Link href="/login" className="block px-3 py-2.5 text-[14px] font-medium uppercase text-ink">Login</Link></li>
-                <li><Link href="/register" className="block px-3 py-2.5 text-[14px] font-medium uppercase text-ink">Sign up</Link></li>
-              </>
-            )}
-          </ul>
-        </nav>
-      )}
+      <nav id="mobile-nav" aria-label="Mobile" className={`bt-mobile-nav${open ? " is-open" : ""}`}>
+        <ul className="bt-container">
+          {NAV.map((n) => (
+            <li key={n.href}><Link {...linkProps(n)} className={n.match(pathname) ? "is-active" : undefined}>{n.label}</Link></li>
+          ))}
+          {user ? (
+            <>
+              <li><Link href={user.home}>{account}</Link></li>
+              <li><button type="button" onClick={logout}>Logout</button></li>
+            </>
+          ) : (
+            <>
+              <li><Link href="/login">Login</Link></li>
+              <li><Link href="/register">Sign up</Link></li>
+            </>
+          )}
+        </ul>
+      </nav>
     </header>
   );
 }

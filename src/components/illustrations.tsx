@@ -49,18 +49,6 @@ export function HeroBuilder({ className = "" }: { className?: string }) {
 export function LaptopScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 480 320" className={className} role="img" aria-label="Laptop on a desk showing a job posting form">
-      <defs>
-        <linearGradient id="desk" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#c8915b" />
-          <stop offset="1" stopColor="#8b5a2b" />
-        </linearGradient>
-        <linearGradient id="wall" x1="0" x2="1">
-          <stop offset="0" stopColor="#dfe9f6" />
-          <stop offset="1" stopColor="#f4f8fd" />
-        </linearGradient>
-      </defs>
-      <rect width="480" height="320" fill="url(#wall)" />
-      <rect y="220" width="480" height="100" fill="url(#desk)" />
       <rect x="120" y="70" width="240" height="150" rx="8" fill="#2b2f36" />
       <rect x="130" y="80" width="220" height="130" rx="3" fill="#fff" />
       <rect x="130" y="80" width="220" height="18" fill="#3d87eb" />

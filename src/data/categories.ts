@@ -104,18 +104,16 @@ export const CATEGORIES: SeedCategory[] = [
 
 // "Jobs For Tradesmen" list on the home page (deduplicated, each mapped to a
 // job category so the link pre-selects it in the Post a Job wizard).
-export const TRADE_LINKS: { label: string; categoryId: number }[] = [
-  ["Building Work", 3], ["Bathroom Fitters", 15], ["Bricklayers", 3], ["Carpenters", 9],
-  ["Carpet Fitters", 9], ["Chimney", 11], ["Conservatory Installers", 7], ["Conversion", 7],
-  ["Damp Proofing", 3], ["Demolition Contractors", 5], ["Driveway Pavers", 3], ["Electricians", 6],
-  ["Extension Builders", 7], ["Fascias", 11], ["Soffits", 11], ["Guttering", 11],
-  ["Fencers", 9], ["Flooring Fitters", 9], ["Gas Engineers", 8], ["Groundworkers", 3],
-  ["Handymen", 9], ["Heating Engineers", 4], ["Insulation Installers", 3], ["Kitchen Fitters", 10],
-  ["Landscape Gardeners", 9], ["Locksmiths", 12], ["Loft Conversion", 7], ["New Home Builders", 3],
-  ["Painters & Decorators", 9], ["Plasterers", 3], ["Plumbers", 2], ["Restoration & Refurbish", 3],
-  ["Roofers", 11], ["Security System Installers", 12], ["Stonemasons", 3], ["Tilers", 13],
-  ["Tree Surgeons", 9], ["Window Fitters", 14],
-].map(([label, categoryId]) => ({ label: label as string, categoryId: categoryId as number }));
+export const TRADE_LINKS: { label: string; categoryId: number }[] = ([
+  ["Building Work", 3], ["Bathroom Fitters", 15], ["Bricklayers", 3], ["Carpenters", 9], ["Carpet Fitters", 9],
+  ["Chimney", 11], ["Conservatory Installers", 7], ["Conversion", 7], ["Damp Proofing", 3], ["Demolition Contractors", 5],
+  ["Driveway Pavers", 3], ["Electricians", 6], ["Extension Builders", 7], ["Fascias", 11], ["Kitchen Fitters", 10],
+  ["Soffits", 11], ["Guttering Fencers", 11], ["Flooring Fitters", 9], ["Gas Engineers", 8], ["Groundworkers", 3],
+  ["Handymen", 9], ["Heating Engineers", 4], ["Insulation Installers", 3], ["Kitchen Fitters", 10], ["Landscape Gardeners", 9],
+  ["Locksmiths", 12], ["Loft Conversion", 7], ["New Home Builders", 3], ["Painters & Decorators", 9], ["Plasterers", 3],
+  ["Plumbers", 2], ["Restoration & Refurbish", 3], ["Roofers", 11], ["Security System Installers", 12], ["Stonemasons", 3],
+  ["Tilers", 13], ["Tree Surgeons", 9], ["Window Fitters", 14],
+] as [string, number][]).map(([label, categoryId]) => ({ label, categoryId }));
 
 export const BUSINESS_TYPES = [
   { value: "SOLE_TRADER", label: "Sole Trader" },
