@@ -8,7 +8,7 @@ Builders Terminal ("we", "our", "us") runs this website to connect homeowners wi
 ## Information we collect
 
 - **Customers:** your name, email address, phone number, job postcode and the job details you give us.
-- **Tradespeople:** your name, contact details, business details, trades, working area and subscription status.
+- **Tradespeople:** your name, contact details, business details, trades, working area, lead fees and payment card status.
 - **Contact form:** the details and message you send us.
 - **Technical data:** a login cookie that keeps you signed in. If marketing analytics are enabled, we collect it only as described in our cookie notice.
 

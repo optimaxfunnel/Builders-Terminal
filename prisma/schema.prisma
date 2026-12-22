@@ -69,6 +69,9 @@ model TradesmanProfile {
   categories TradesmanCategory[]
   leads      JobLead[]
   documents  TradesmanDocument[]
+  charges    LeadCharge[]
+  credits    CreditEntry[]
+  reviews    Review[]
 }
 
 // ID, insurance and certificates uploaded by a tradesman. File bytes live in DocumentFile.
@@ -134,33 +137,124 @@ model Job {
   subCategory   SubCategory? @relation(fields: [subCategoryId], references: [id])
   title         String
   description   String
+  propertyType  String       @default("DOMESTIC") // DOMESTIC | COMMERCIAL
+  timing        String       @default("FLEXIBLE") // ASAP | WEEKS_2 | MONTH | FLEXIBLE
+  size          String       @default("MEDIUM")   // SMALL | MEDIUM | LARGE | MAJOR (sets the lead fee)
+  leadFeePence  Int          @default(800)        // shortlist fee for this job, fixed when posted
   postcode      String
   lat           Float?
   lng           Float?
   area          String?      // e.g. "Wandsworth" from postcode lookup
   contactName   String
   contactPhone  String
-  status        String       @default("OPEN") // OPEN | IN_PROGRESS | CLOSED
+  status        String       @default("OPEN") // OPEN | HIRED | CLOSED  (IN_PROGRESS = legacy HIRED)
+  hiredLeadId   String?      @unique
+  closedReason  String?
   source        String?      // page the job was posted from
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 
-  leads JobLead[]
+  leads  JobLead[]
+  photos JobPhoto[]
+  review Review?
 }
 
+model JobPhoto {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  fileName  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+// One tradesman's relationship with one job.
+// SENT (lead delivered) -> INTERESTED (expressed interest, free) -> SHORTLISTED (contact details shared, fee charged)
+// -> HIRED, or NOT_SELECTED when someone else is hired / the job closes. DECLINED = tradesman passed.
 model JobLead {
+  id            String           @id @default(cuid())
+  jobId         String
+  job           Job              @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  tradesmanId   String
+  tradesman     TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
+  distance      Float?
+  status        String           @default("SENT")
+  message       String?          // first message when expressing interest
+  estimate      String?          // optional rough price, e.g. "£250-£350"
+  interestedAt  DateTime?
+  shortlistedAt DateTime?
+  hiredAt       DateTime?
+  lastMessageAt DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  messages Message[]
+  charge   LeadCharge?
+
+  @@unique([jobId, tradesmanId])
+}
+
+// On-platform chat between a customer and a tradesman about one job.
+model Message {
+  id         String   @id @default(cuid())
+  leadId     String
+  lead       JobLead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  senderRole String   // CUSTOMER | TRADESMAN | ADMIN
+  body       String
+  readAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  @@index([leadId, createdAt])
+}
+
+// A shortlist fee owed by a tradesman. Billed weekly to their card.
+model LeadCharge {
+  id              String           @id @default(cuid())
+  leadId          String           @unique
+  lead            JobLead          @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  tradesmanId     String
+  tradesman       TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
+  amountPence     Int
+  status          String           @default("PENDING") // PENDING | INVOICED | PAID | FAILED | CREDITED
+  stripeInvoiceId String?
+  invoicedAt      DateTime?
+  paidAt          DateTime?
+  createdAt       DateTime         @default(now())
+
+  @@index([tradesmanId, status])
+}
+
+// Account credit ledger: positive = credit added (e.g. a refund), negative = credit used on an invoice.
+model CreditEntry {
   id          String           @id @default(cuid())
-  jobId       String
+  tradesmanId String
+  tradesman   TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
+  amountPence Int
+  reason      String
+  createdAt   DateTime         @default(now())
+}
+
+model Review {
+  id          String           @id @default(cuid())
+  jobId       String           @unique
   job         Job              @relation(fields: [jobId], references: [id], onDelete: Cascade)
   tradesmanId String
   tradesman   TradesmanProfile @relation(fields: [tradesmanId], references: [id], onDelete: Cascade)
-  distance    Float?
-  status      String           @default("SENT") // SENT | INTERESTED | DECLINED | SHORTLISTED
-  message     String?
+  rating      Int              // 1..5
+  body        String
+  reply       String?
+  repliedAt   DateTime?
+  status      String           @default("PUBLISHED") // PUBLISHED | HIDDEN
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
+}
 
-  @@unique([jobId, tradesmanId])
+// Simple admin-editable settings (lead fees, shortlist limit).
+model Setting {
+  key   String @id
+  value String
 }
 
 // Single-use links sent by email. Only a SHA-256 hash of the token is stored.

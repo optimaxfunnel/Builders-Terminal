@@ -5,6 +5,7 @@ import { setTradeApplicationStage, syncContact } from "@/lib/ghl";
 import { fail, ok, readJson, sameOrigin, zodFail } from "@/lib/http";
 import { appUrl, esc, sendMail } from "@/lib/mail";
 import { needsElectrical, needsGasSafe } from "@/lib/tradesman";
+import { matchOpenJobsFor } from "@/lib/jobs";
 
 const schema = z.object({
   action: z.enum(["APPROVE", "CHANGES", "REJECT", "SUSPEND", "REACTIVATE"]),
@@ -64,5 +65,6 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   };
   const e = emails[action];
   if (e) await sendMail(t.user, e[0], e[1]);
+  if (action === "APPROVE" || action === "REACTIVATE") await matchOpenJobsFor(t.id);
   return ok();
 }

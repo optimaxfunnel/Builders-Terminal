@@ -7,11 +7,14 @@ import { outward } from "@/lib/jobs";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Checklist from "@/components/tradesman/Checklist";
 import { cardRequired, checklist } from "@/lib/tradesman";
+import { JOB_SIZES, TIMINGS, money } from "@/lib/market";
 
 const TABS = [
   { label: "New", value: "SENT" },
   { label: "Interested", value: "INTERESTED" },
   { label: "Shortlisted", value: "SHORTLISTED" },
+  { label: "Hired", value: "HIRED" },
+  { label: "Not selected", value: "NOT_SELECTED" },
   { label: "Declined", value: "DECLINED" },
   { label: "All", value: "ALL" },
 ];
@@ -27,8 +30,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const [leads, counts] = await Promise.all([
     prisma.jobLead.findMany({
       where: { tradesmanId: tid, ...(current === "ALL" ? {} : { status: current }), ...(current === "SENT" ? { job: { status: "OPEN" } } : {}) },
-      orderBy: { createdAt: "desc" },
-      include: { job: { include: { category: true, subCategory: true } } },
+      orderBy: [{ lastMessageAt: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
+      include: { job: { include: { category: true, subCategory: true } }, _count: { select: { messages: { where: { senderRole: "CUSTOMER", readAt: null } } } } },
     }),
     prisma.jobLead.groupBy({ by: ["status"], where: { tradesmanId: tid }, _count: true }),
   ]);
@@ -75,9 +78,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                       {l.job.category.name}{l.job.subCategory ? ` / ${l.job.subCategory.name}` : ""} &middot; {outward(l.job.postcode)}
                       {l.distance != null ? ` (${l.distance.toFixed(1)} mi)` : ""} &middot; {fmtDate(l.createdAt)}
                     </p>
+                    <p className="text-[13px] text-muted">
+                      {JOB_SIZES.find((x) => x.value === l.job.size)?.label} &middot; {TIMINGS.find((x) => x.value === l.job.timing)?.label} &middot; Lead fee if shortlisted: <strong className="text-ink">{money(l.job.leadFeePence)}</strong>
+                    </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    {l.job.status !== "OPEN" && <StatusBadge status={l.job.status} />}
+                    {l._count.messages > 0 && <span className="badge bg-danger text-white">{l._count.messages} new</span>}
+                    {l.job.status !== "OPEN" && l.status !== "HIRED" && l.status !== "NOT_SELECTED" && <StatusBadge status={l.job.status === "IN_PROGRESS" ? "HIRED" : l.job.status} />}
                     <StatusBadge status={l.status} />
                   </div>
                 </Link>

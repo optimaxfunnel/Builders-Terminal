@@ -11,6 +11,8 @@ const NAV = [
   { href: "/tradesman", label: "My Leads", exact: true },
   { href: "/tradesman/profile", label: "Business profile" },
   { href: "/tradesman/documents", label: "Documents & checks" },
+  { href: "/tradesman/fees", label: "Lead fees" },
+  { href: "/tradesman/reviews", label: "Reviews" },
   { href: "/tradesman/card", label: "Payment card" },
   { href: "/tradesman/account", label: "Account settings" },
 ];

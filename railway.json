@@ -4,7 +4,7 @@
     "buildCommand": "npm run build"
   },
   "deploy": {
-    "startCommand": "npx prisma db push --skip-generate && npm run db:seed && npm run start",
+    "startCommand": "node scripts/migrate.mjs && npm run db:seed && npm run start",
     "healthcheckPath": "/",
     "healthcheckTimeout": 120,
     "restartPolicyType": "ON_FAILURE",

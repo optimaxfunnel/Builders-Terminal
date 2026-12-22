@@ -4,6 +4,10 @@ import { appUrl, esc, sendMail } from "./mail";
 import { lookupPostcode, milesBetween, normalisePostcode } from "./postcode";
 import { jobReference } from "./format";
 import { canReceiveLeads, cardRequired } from "./tradesman";
+import { feeForSize, money } from "./market";
+import { startSession } from "./auth";
+import { sendMagicLinkEmail, sendSetPasswordEmail } from "./auth-emails";
+import { syncContact } from "./ghl";
 
 /** The outward part of a postcode ("SW19 2AB" becomes "SW19"). Tradesmen see only this until shortlisted. */
 export const outward = (pc: string) => pc.split(" ")[0];
@@ -14,6 +18,9 @@ const effectiveRadius = (miles: number) => (miles >= 25 ? 40 : miles);
 type NewJob = {
   categoryId: number;
   subCategoryId: number;
+  propertyType: string;
+  timing: string;
+  size: string;
   description: string;
   title: string;
   postcode: string;
@@ -29,6 +36,12 @@ export class JobError extends Error {
   }
 }
 
+/**
+ * Posts a job (free). Like MyBuilder, a new homeowner gets an account straight away: they're signed in
+ * and emailed a link to set a password. If the email already has an account and they aren't signed in,
+ * the job is added to that account and a sign-in link is emailed instead (no one can sign in as someone
+ * else just by knowing their email).
+ */
 export async function createJob(input: NewJob, sessionUserId?: string | null) {
   const postcode = normalisePostcode(input.postcode);
   if (!postcode) throw new JobError("Enter a valid UK postcode", "postcode");
@@ -38,25 +51,28 @@ export async function createJob(input: NewJob, sessionUserId?: string | null) {
   const sub = await prisma.subCategory.findFirst({ where: { id: input.subCategoryId, categoryId: input.categoryId } });
   if (!sub) throw new JobError("Choose a type of service", "subCategoryId");
 
-  // Attach the job to the signed-in customer, an existing customer with that email, or a new guest customer.
   let customer = sessionUserId ? await prisma.user.findUnique({ where: { id: sessionUserId } }) : null;
   if (customer && customer.role !== "CUSTOMER") {
     throw new JobError("You're signed in as a tradesman or admin. Log out to post a job as a customer.");
   }
-  let accountExists = Boolean(customer?.passwordHash);
+  const loggedIn = Boolean(customer);
+  let newAccount = false;
   if (!customer) {
     const existing = await prisma.user.findUnique({ where: { email: input.email } });
     if (existing && existing.role !== "CUSTOMER") {
       throw new JobError("This email is registered to a tradesman account. Please use a different email.", "email");
     }
-    const [firstName, ...rest] = input.name.trim().split(/\s+/);
-    customer =
-      existing ??
-      (await prisma.user.create({
+    if (existing) {
+      customer = existing;
+    } else {
+      const [firstName, ...rest] = input.name.trim().split(/\s+/);
+      customer = await prisma.user.create({
         data: { role: "CUSTOMER", email: input.email, firstName, lastName: rest.join(" "), phone: input.phone },
-      }));
-    accountExists = Boolean(customer.passwordHash);
+      });
+      newAccount = true;
+    }
   }
+  if (!customer.phone) await prisma.user.update({ where: { id: customer.id }, data: { phone: input.phone } });
 
   const geo = await lookupPostcode(postcode);
   const job = await prisma.job.create({
@@ -67,6 +83,10 @@ export async function createJob(input: NewJob, sessionUserId?: string | null) {
       subCategoryId: sub.id,
       title: input.title.trim(),
       description: input.description.trim(),
+      propertyType: input.propertyType,
+      timing: input.timing,
+      size: input.size,
+      leadFeePence: await feeForSize(input.size),
       postcode,
       lat: geo?.lat,
       lng: geo?.lng,
@@ -78,14 +98,27 @@ export async function createJob(input: NewJob, sessionUserId?: string | null) {
   });
 
   const matched = await matchJob(job.id);
+  await syncContact(customer, { addTags: ["customer", "job posted", `job - ${category.name.toLowerCase()}`] });
+
+  let note: string;
+  if (newAccount) {
+    await startSession(customer);
+    await sendSetPasswordEmail(customer);
+    note = "We've created your free account and emailed you a link to set a password.";
+  } else if (loggedIn) {
+    note = "You can follow your job from My Jobs.";
+  } else {
+    await sendMagicLinkEmail(customer);
+    note = `You already have an account with ${customer.email}. We've emailed you a sign-in link so you can follow this job.`;
+  }
 
   await sendMail(
-    input.email,
+    customer,
     `Your job has been posted (${job.reference})`,
-    `<p>Hi ${esc(input.name)},</p>
-     <p>Thanks for posting <strong>${esc(job.title)}</strong> (${esc(category.name)} &ndash; ${esc(sub.name)}) in ${esc(postcode)}.</p>
-     <p>${matched > 0 ? `We've sent it to ${matched} local tradesm${matched === 1 ? "an" : "en"}.` : "We're finding local tradesmen for you now."} Interested trades will appear in your account. Pick the ones you like and we'll swap contact details.</p>
-     <p><a href="${appUrl(accountExists ? "/dashboard" : `/register?email=${encodeURIComponent(input.email)}`)}">${accountExists ? "View your job" : "Create an account to track your job"}</a></p>`,
+    `<p>Hi ${esc(customer.firstName)},</p>
+     <p>Thanks for posting <strong>${esc(job.title)}</strong> (${esc(category.name)}, ${esc(sub.name)}) in ${esc(postcode)}.</p>
+     <p>${matched > 0 ? `We've sent it to ${matched} local tradesm${matched === 1 ? "an" : "en"}.` : "We're finding local tradesmen for you now."} We'll email you each time a tradesman is interested. Then you can read their profiles and reviews, chat with them, and shortlist the ones you'd like to talk to. Your contact details are only shared with tradesmen you shortlist.</p>
+     <p><a href="${appUrl(`/dashboard/jobs/${job.id}`)}">View your job</a></p>`,
   );
   if (process.env.ADMIN_NOTIFY_EMAIL) {
     await sendMail(
@@ -95,7 +128,7 @@ export async function createJob(input: NewJob, sessionUserId?: string | null) {
     );
   }
 
-  return { job, matched, accountExists, loggedIn: Boolean(sessionUserId) };
+  return { job, matched, accountExists: !newAccount, loggedIn: loggedIn || newAccount, note };
 }
 
 /** Create leads for every eligible tradesman in range. Returns the number of new leads. */
@@ -119,7 +152,7 @@ export async function matchJob(jobId: string) {
       // No coordinates (postcode service unavailable): fall back to matching the postcode area letters.
       continue;
     }
-    await prisma.jobLead.create({ data: { jobId, tradesmanId: t.id, distance } });
+    const lead = await prisma.jobLead.create({ data: { jobId, tradesmanId: t.id, distance } });
     created++;
     await sendMail(
       t.user,
@@ -127,8 +160,27 @@ export async function matchJob(jobId: string) {
       `<p>Hi ${esc(t.user.firstName)},</p>
        <p>A new ${esc(job.category.name)} job${job.subCategory ? ` (${esc(job.subCategory.name)})` : ""} has been posted in <strong>${esc(outward(job.postcode))}</strong>${distance != null ? `, about ${distance.toFixed(1)} miles from you` : ""}.</p>
        <blockquote style="border-left:3px solid #3d87eb;padding-left:10px;color:#555">${esc(job.description.slice(0, 400))}</blockquote>
-       <p><a href="${appUrl("/tradesman")}">View the lead and register your interest</a></p>`,
+       <p>Expressing interest is free. If the customer shortlists you, the lead fee is <strong>${money(job.leadFeePence)}</strong> and we share their contact details.</p>
+       <p><a href="${appUrl(`/tradesman/leads/${lead.id}`)}">View the lead</a></p>`,
     );
   }
   return created;
+}
+
+/** When a tradesman is approved (or reactivated), send them open jobs from the last 30 days that match. */
+export async function matchOpenJobsFor(tradesmanId: string) {
+  const t = await prisma.tradesmanProfile.findUnique({ where: { id: tradesmanId }, include: { categories: true } });
+  if (!t) return 0;
+  const jobs = await prisma.job.findMany({
+    where: {
+      status: "OPEN",
+      createdAt: { gte: new Date(Date.now() - 30 * 86_400_000) },
+      categoryId: { in: t.categories.map((c) => c.categoryId) },
+      leads: { none: { tradesmanId } },
+    },
+    select: { id: true },
+  });
+  let n = 0;
+  for (const j of jobs) n += await matchJob(j.id);
+  return n;
 }

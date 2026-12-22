@@ -3,7 +3,14 @@ export const fmtDate = (d: Date | string) =>
 
 export const STATUS_LABEL: Record<string, string> = {
   OPEN: "Open",
-  IN_PROGRESS: "In progress",
+  IN_PROGRESS: "Hired",
+  HIRED: "Hired",
+  NOT_SELECTED: "Not selected",
+  PENDING: "To be billed",
+  INVOICED: "Invoiced",
+  PAID: "Paid",
+  FAILED: "Payment failed",
+  CREDITED: "Refunded",
   CLOSED: "Closed",
   SENT: "New lead",
   INTERESTED: "Interested",

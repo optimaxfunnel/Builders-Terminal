@@ -8,11 +8,13 @@ const COLORS: Record<string, string> = {
   INTERESTED: "bg-star/20 text-[#9a5a00]",
   DECLINED: "bg-[#e5e5e5] text-[#555]",
   SHORTLISTED: "bg-success/15 text-[#2d7a2d]",
-  TRIALING: "bg-brand-light/30 text-navy",
-  ACTIVE: "bg-success/15 text-[#2d7a2d]",
-  PAST_DUE: "bg-danger/15 text-danger",
-  CANCELED: "bg-[#e5e5e5] text-[#555]",
-  EXPIRED: "bg-danger/15 text-danger",
+  HIRED: "bg-success/15 text-[#2d7a2d]",
+  NOT_SELECTED: "bg-[#e5e5e5] text-[#555]",
+  PENDING: "bg-brand-light/30 text-navy",
+  INVOICED: "bg-star/20 text-[#9a5a00]",
+  PAID: "bg-success/15 text-[#2d7a2d]",
+  FAILED: "bg-danger/15 text-danger",
+  CREDITED: "bg-[#e5e5e5] text-[#555]",
 };
 
 export default function StatusBadge({ status }: { status: string }) {

@@ -22,7 +22,7 @@ export default async function AdminJobs({ searchParams }: { searchParams: Promis
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-[20px] font-normal text-ink">Jobs</h2>
         <div className="flex flex-wrap items-center gap-2">
-          {["", "OPEN", "IN_PROGRESS", "CLOSED"].map((s) => (
+          {["", "OPEN", "HIRED", "CLOSED"].map((s) => (
             <Link key={s} href={s ? `/admin/jobs?status=${s}` : "/admin/jobs"} className={`rounded-[3px] px-3 py-1 text-[13px] ${status === s || (!status && !s) ? "bg-brand text-white" : "bg-page"}`}>
               {s ? s.replace("_", " ").toLowerCase() : "all"}
             </Link>
@@ -59,7 +59,7 @@ export default async function AdminJobs({ searchParams }: { searchParams: Promis
                   <td className="py-3 pr-3">
                     {j.leads.length} sent
                     <br />
-                    <span className="text-muted">{j.leads.filter((l) => l.status === "INTERESTED" || l.status === "SHORTLISTED").length} interested</span>
+                    <span className="text-muted">{j.leads.filter((l) => ["INTERESTED", "SHORTLISTED", "HIRED"].includes(l.status)).length} interested</span>
                   </td>
                   <td className="py-3 pr-3"><StatusBadge status={j.status} /></td>
                   <td className="py-3">

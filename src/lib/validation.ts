@@ -20,10 +20,15 @@ export const jobStepSchemas = {
   1: z.object({ categoryId: z.coerce.number().int().positive("Choose what you need done") }),
   2: z.object({ subCategoryId: z.coerce.number().int().positive("Choose a type of service") }),
   3: z.object({
+    propertyType: z.enum(["DOMESTIC", "COMMERCIAL"], { errorMap: () => ({ message: "Choose the type of property" }) }),
+    timing: z.enum(["ASAP", "WEEKS_2", "MONTH", "FLEXIBLE"], { errorMap: () => ({ message: "Choose when you need it done" }) }),
+    size: z.enum(["SMALL", "MEDIUM", "LARGE", "MAJOR"], { errorMap: () => ({ message: "Choose the size of the job" }) }),
+  }),
+  4: z.object({
     description: z.string().trim().min(20, "Please describe the job in at least 20 characters").max(3000),
   }),
-  4: z.object({ title: z.string().trim().min(5, "Headline must be at least 5 characters").max(100) }),
-  5: z.object({ postcode, email, name: name("Name"), phone: ukPhone }),
+  5: z.object({ title: z.string().trim().min(5, "Headline must be at least 5 characters").max(100) }),
+  6: z.object({ postcode, email, name: name("Name"), phone: ukPhone }),
 };
 
 export const jobSchema = jobStepSchemas[1]
@@ -31,12 +36,14 @@ export const jobSchema = jobStepSchemas[1]
   .merge(jobStepSchemas[3])
   .merge(jobStepSchemas[4])
   .merge(jobStepSchemas[5])
+  .merge(jobStepSchemas[6])
   .extend({ source: z.string().max(200).optional() });
 
 export const jobUpdateSchema = z.object({
   title: z.string().trim().min(5).max(100).optional(),
   description: z.string().trim().min(20).max(3000).optional(),
-  status: z.enum(["OPEN", "IN_PROGRESS", "CLOSED"]).optional(),
+  status: z.enum(["OPEN", "CLOSED"]).optional(),
+  closedReason: z.string().trim().max(200).optional(),
 });
 
 export const contactSchema = z.object({

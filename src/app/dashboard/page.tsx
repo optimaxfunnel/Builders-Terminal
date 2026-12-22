@@ -8,20 +8,20 @@ import StatusBadge from "@/components/ui/StatusBadge";
 export default async function MyJobsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const user = await requireUser(["CUSTOMER"]);
   const { status } = await searchParams;
-  const filter = ["OPEN", "IN_PROGRESS", "CLOSED"].includes(status ?? "") ? status : undefined;
+  const filter = ["OPEN", "HIRED", "CLOSED"].includes(status ?? "") ? status : undefined;
   const jobs = await prisma.job.findMany({
-    where: { customerId: user.id, ...(filter ? { status: filter } : {}) },
+    where: { customerId: user.id, ...(filter ? { status: filter === "HIRED" ? { in: ["HIRED", "IN_PROGRESS"] } : filter } : {}) },
     orderBy: { createdAt: "desc" },
     include: {
       category: true,
-      _count: { select: { leads: { where: { status: { in: ["INTERESTED", "SHORTLISTED"] } } } } },
+      _count: { select: { leads: { where: { interestedAt: { not: null } } } } },
     },
   });
 
   const tabs = [
     { label: "All", value: undefined },
     { label: "Open", value: "OPEN" },
-    { label: "In progress", value: "IN_PROGRESS" },
+    { label: "Hired", value: "HIRED" },
     { label: "Closed", value: "CLOSED" },
   ];
 
@@ -61,7 +61,7 @@ export default async function MyJobsPage({ searchParams }: { searchParams: Promi
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-[13px] text-brand">{j._count.leads} interested</span>
-                  <StatusBadge status={j.status} />
+                  <StatusBadge status={j.status === "IN_PROGRESS" ? "HIRED" : j.status} />
                 </div>
               </Link>
             </li>

@@ -9,6 +9,8 @@ const NAV = [
   { href: "/admin/jobs", label: "Jobs" },
   { href: "/admin/tradesmen", label: "Tradesmen" },
   { href: "/admin/customers", label: "Customers" },
+  { href: "/admin/fees", label: "Lead fees & billing" },
+  { href: "/admin/reviews", label: "Reviews" },
   { href: "/admin/messages", label: "Contact messages" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/emails", label: "Email log" },

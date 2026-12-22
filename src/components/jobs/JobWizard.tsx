@@ -18,7 +18,27 @@ type Props = {
   heading?: string;
 };
 
-const STEP_NAMES = ["Category", "Service", "Description", "Headline", "Contact"];
+const STEP_NAMES = ["Category", "Service", "Details", "Description", "Headline", "Contact"];
+const LAST = STEP_NAMES.length;
+
+const CHOICES = {
+  propertyType: [
+    { value: "DOMESTIC", label: "Domestic property", hint: "A home, flat or garden" },
+    { value: "COMMERCIAL", label: "Commercial property", hint: "A shop, office or other business premises" },
+  ],
+  timing: [
+    { value: "ASAP", label: "As soon as possible", hint: "" },
+    { value: "WEEKS_2", label: "Within 2 weeks", hint: "" },
+    { value: "MONTH", label: "Within a month", hint: "" },
+    { value: "FLEXIBLE", label: "I'm flexible", hint: "" },
+  ],
+  size: [
+    { value: "SMALL", label: "Small job", hint: "A few hours, e.g. fix a leak, hang a door" },
+    { value: "MEDIUM", label: "Medium job", hint: "About a day, e.g. replace a radiator, tile a splashback" },
+    { value: "LARGE", label: "Large job", hint: "Several days, e.g. new bathroom, rewire" },
+    { value: "MAJOR", label: "Major project", hint: "Weeks, e.g. extension, loft conversion" },
+  ],
+} as const;
 
 export default function JobWizard({ categories, initialCategoryId, source, user, heading }: Props) {
   const [step, setStep] = useState(1);
@@ -27,6 +47,9 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
   const [form, setForm] = useState({
     categoryId: String(initialCategoryId ?? categories[0]?.id ?? ""),
     subCategoryId: "",
+    propertyType: "DOMESTIC",
+    timing: "",
+    size: "",
     description: "",
     title: "",
     postcode: "",
@@ -38,7 +61,7 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
   const [subsState, setSubsState] = useState<"idle" | "loading" | "error">("idle");
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ reference: string; matched: number; accountExists: boolean; loggedIn: boolean } | null>(null);
+  const [done, setDone] = useState<{ id: string; reference: string; matched: number; accountExists: boolean; loggedIn: boolean; note: string } | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
@@ -70,7 +93,7 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
   }
 
   function validate(n: number) {
-    const r = jobStepSchemas[n as 1 | 2 | 3 | 4 | 5].safeParse(form);
+    const r = jobStepSchemas[n as 1 | 2 | 3 | 4 | 5 | 6].safeParse(form);
     const e = errorsOf(r);
     setErrors(e);
     return r.success;
@@ -85,9 +108,9 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (step < 5) return next();
+    if (step < LAST) return next();
     // Re-check every step in case an earlier one was edited.
-    for (const n of [1, 2, 3, 4, 5]) {
+    for (const n of [1, 2, 3, 4, 5, 6]) {
       if (!validate(n)) {
         goTo(n);
         validate(n);
@@ -127,16 +150,20 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
         </p>
         <p className="mt-2 text-[14px]">
           {done.matched > 0
-            ? `We've sent your job to ${done.matched} local tradesm${done.matched === 1 ? "an" : "en"}. Interested trades will contact you shortly.`
-            : "We're finding local tradesmen for your job and will be in touch shortly."}
+            ? `We've sent your job to ${done.matched} local tradesm${done.matched === 1 ? "an" : "en"}. You'll get an email each time one is interested. Then you choose who to shortlist.`
+            : "We're finding local tradesmen for your job. You'll get an email when someone is interested."}
+        </p>
+        <p className="mt-2 text-[14px]">
+          {done.note}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {done.loggedIn ? (
-            <Link href="/dashboard" className="btn-primary">View my jobs</Link>
-          ) : done.accountExists ? (
-            <Link href="/login" className="btn-primary">Log in to track your job</Link>
+            <>
+              <Link href={`/dashboard/jobs/${done.id}`} className="btn-primary">View my job</Link>
+              <Link href={`/dashboard/jobs/${done.id}#photos`} className="btn-outline">Add photos</Link>
+            </>
           ) : (
-            <Link href={`/register?email=${encodeURIComponent(form.email)}`} className="btn-primary">Create an account to track your job</Link>
+            <Link href="/login" className="btn-primary">Log in to see who&apos;s interested</Link>
           )}
           <button
             type="button"
@@ -213,6 +240,37 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
         )}
 
         {step === 3 && (
+          <section className="space-y-6">
+            {([
+              ["propertyType", "Is this for a domestic or commercial property?"],
+              ["timing", "When would you like the work to start?"],
+              ["size", "Roughly how big is the job?"],
+            ] as const).map(([key, legend]) => (
+              <fieldset key={key}>
+                <legend className="mb-2 text-[18px] text-ink">{legend}</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {CHOICES[key].map((o) => (
+                    <label
+                      key={o.value}
+                      className={`flex cursor-pointer items-start gap-3 rounded-[3px] border bg-white px-4 py-3 transition-colors ${
+                        form[key] === o.value ? "border-brand bg-brand-light/15" : "border-[#ddd] hover:border-brand-light"
+                      }`}
+                    >
+                      <input type="radio" name={key} value={o.value} checked={form[key] === o.value} onChange={set(key)} className="mt-1 accent-brand" />
+                      <span>
+                        <span className="block text-ink">{o.label}</span>
+                        {o.hint && <small className="text-muted">{o.hint}</small>}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                {errors[key] && <span className="field-error">{errors[key]}</span>}
+              </fieldset>
+            ))}
+          </section>
+        )}
+
+        {step === 4 && (
           <section>
             <h2 className="text-[18px] text-ink">Describe your job in detail</h2>
             <p className="mb-3 text-[13px] text-muted">
@@ -235,7 +293,7 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
           </section>
         )}
 
-        {step === 4 && (
+        {step === 5 && (
           <section>
             <h2 className="text-[18px] text-ink">Give your job a headline</h2>
             <p className="mb-3 text-[13px] text-muted">More tradespeople express interest in jobs that have a descriptive name.</p>
@@ -247,7 +305,7 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
           </section>
         )}
 
-        {step === 5 && (
+        {step === 6 && (
           <section>
             <h2 className="text-[18px] text-ink">Postcode for the job</h2>
             <p className="mb-3 text-[13px] text-muted">To find tradesmen near you we need to know where you are based.</p>
@@ -265,7 +323,7 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
             </Field>
             <p className="text-[12px] text-muted">
               By posting your job you agree to our <Link href="/terms" className="text-brand">terms</Link> and{" "}
-              <Link href="/privacy-policy" className="text-brand">privacy policy</Link>. We share your contact details only with tradesmen you&apos;re matched with.
+              <Link href="/privacy-policy" className="text-brand">privacy policy</Link>. Posting is free. We only share your contact details with tradesmen you choose to shortlist.
             </p>
           </section>
         )}
@@ -278,7 +336,7 @@ export default function JobWizard({ categories, initialCategoryId, source, user,
           ) : (
             <span />
           )}
-          {step < 5 ? (
+          {step < LAST ? (
             <button type="button" className="btn-primary min-w-[90px]" onClick={next} disabled={step === 2 && subsState !== "idle"}>
               Next
             </button>

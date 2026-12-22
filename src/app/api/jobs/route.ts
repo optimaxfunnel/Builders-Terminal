@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   const session = await getSession();
   try {
     const r = await createJob(parsed.data, session?.uid);
-    return ok({ ok: true, reference: r.job.reference, id: r.job.id, matched: r.matched, accountExists: r.accountExists, loggedIn: r.loggedIn }, 201);
+    return ok({ ok: true, reference: r.job.reference, id: r.job.id, matched: r.matched, accountExists: r.accountExists, loggedIn: r.loggedIn, note: r.note }, 201);
   } catch (e) {
     if (e instanceof JobError) return fail(e.message, 422, e.field ? { [e.field]: e.message } : undefined);
     console.error(e);
