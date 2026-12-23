@@ -13,6 +13,7 @@ export function rateLimit(key: string, limit: number, windowMs: number) {
   return b.count <= limit;
 }
 
+/** The visitor's IP address. Railway sets X-Real-IP; visitors can fake X-Forwarded-For, so it's only a fallback. */
 export function clientIp(req: Request) {
-  return req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
+  return req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
 }

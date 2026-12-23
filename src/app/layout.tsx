@@ -6,7 +6,10 @@ import "./site.css";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import BackToTop from "@/components/layout/BackToTop";
+import ChatWidget from "@/components/chat/ChatWidget";
 import { ToastProvider } from "@/components/ui/Toast";
+import { chatEnabled } from "@/lib/assistant";
+import { CHAT_MESSAGE_MAX } from "@/lib/validation";
 
 const ubuntu = Ubuntu({ subsets: ["latin"], weight: ["300", "400", "500", "700"], variable: "--font-ubuntu" });
 
@@ -28,7 +31,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <div className="flex-1">{children}</div>
           <SiteFooter />
-          <BackToTop />
+          <BackToTop aboveChat={chatEnabled()} />
+          {chatEnabled() && <ChatWidget maxLength={CHAT_MESSAGE_MAX} />}
         </ToastProvider>
         {pixel ? (
           <Script id="fb-pixel" strategy="afterInteractive">

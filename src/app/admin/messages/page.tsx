@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { fmtDate, telHref } from "@/lib/format";
 import ActionButton from "@/components/ui/ActionButton";
@@ -16,8 +17,11 @@ export default async function AdminMessages() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <p>
                   <span className="font-medium text-ink">{m.name}</span>{" "}
-                  <a className="text-brand" href={`mailto:${m.email}`}>{m.email}</a> &middot; <a className="text-brand" href={telHref(m.phone)}>{m.phone}</a>
+                  {m.email && <a className="text-brand" href={`mailto:${m.email}`}>{m.email}</a>}
+                  {m.email && m.phone && <> &middot; </>}
+                  {m.phone && <a className="text-brand" href={telHref(m.phone)}>{m.phone}</a>}
                   <span className="text-muted"> &middot; {fmtDate(m.createdAt)}</span>
+                  {m.chatId && <> &middot; <Link className="text-brand" href={`/admin/chats?id=${m.chatId}`}>from a website chat</Link></>}
                 </p>
                 <ActionButton url={`/api/admin/messages/${m.id}`} method="PATCH" body={{ handled: !m.handled }} className="btn-ghost px-2 py-1 text-[12px]">
                   {m.handled ? "Mark unread" : "Mark handled"}

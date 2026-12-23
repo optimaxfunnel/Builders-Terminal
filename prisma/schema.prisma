@@ -272,13 +272,46 @@ model AuthToken {
 }
 
 model ContactMessage {
-  id        String   @id @default(cuid())
+  id        String            @id @default(cuid())
   name      String
-  email     String
-  phone     String
+  email     String            // empty when only a phone number was given in a website chat
+  phone     String            // empty when only an email address was given in a website chat
   message   String
-  handled   Boolean  @default(false)
-  createdAt DateTime @default(now())
+  handled   Boolean           @default(false)
+  chatId    String?           // the website chat this came from, if the AI assistant passed it on
+  chat      ChatConversation? @relation(fields: [chatId], references: [id], onDelete: SetNull)
+  createdAt DateTime          @default(now())
+
+  @@index([chatId])
+}
+
+// Website chat with the AI assistant (src/lib/assistant.ts). The visitor's browser keeps a random
+// token in a cookie and only its SHA-256 hash is stored here.
+model ChatConversation {
+  id            String           @id @default(cuid())
+  tokenHash     String           @unique
+  startPage     String?
+  createdAt     DateTime         @default(now())
+  lastMessageAt DateTime         @default(now())
+  messages      ChatMessage[]
+  handovers     ContactMessage[]
+
+  @@index([lastMessageAt])
+}
+
+model ChatMessage {
+  id        String           @id @default(cuid())
+  chatId    String
+  chat      ChatConversation @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  role      String           // VISITOR | ASSISTANT | NOTICE (shown by the site when the assistant couldn't answer)
+  text      String
+  refused   Boolean          @default(false) // the model declined this question, so it isn't sent again
+  turns     Json?            // the exchange behind a reply that used a tool, sent back to the model next time
+  usage     Json?            // model and token counts, for checking cost
+  createdAt DateTime         @default(now())
+
+  @@index([chatId, createdAt])
+  @@index([role, createdAt])
 }
 
 // Every outgoing email is logged here. When SMTP is not configured this table

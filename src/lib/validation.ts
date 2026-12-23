@@ -2,6 +2,9 @@
 import { z } from "zod";
 import { UK_POSTCODE } from "./postcode";
 
+export const CHAT_MESSAGE_MAX = 1000;
+export const CHAT_NOTES_MAX = 4000;
+
 const name = (label: string) => z.string().trim().min(1, `${label} is required`).max(60, `${label} is too long`);
 const email = z.string().trim().toLowerCase().min(1, "Email is required").email("Enter a valid email address").max(120);
 const ukPhone = z
@@ -52,6 +55,23 @@ export const contactSchema = z.object({
   phone: ukPhone,
   message: z.string().trim().min(10, "Message must be at least 10 characters").max(3000),
 });
+
+/** Details the chat assistant passes to the team: a name, a message, and a phone number or an email address. */
+export const chatHandoverSchema = z
+  .object({
+    name: name("Name"),
+    email: email.optional().or(z.literal("")),
+    phone: ukPhone.optional().or(z.literal("")),
+    message: z.string().trim().min(5, "Message is too short").max(2000, "Message is too long"),
+  })
+  .refine((d) => d.email || d.phone, { message: "Ask for a phone number or an email address", path: ["phone"] });
+
+export const chatMessageSchema = z.object({
+  message: z.string().trim().min(1, "Type a message").max(CHAT_MESSAGE_MAX, `Please keep it under ${CHAT_MESSAGE_MAX} characters`),
+  page: z.string().max(200).optional(),
+});
+
+export const chatNotesSchema = z.object({ notes: z.string().trim().max(CHAT_NOTES_MAX, `Please keep it under ${CHAT_NOTES_MAX} characters`) });
 
 export const loginSchema = z.object({
   email,

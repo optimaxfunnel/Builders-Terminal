@@ -1,7 +1,7 @@
 // Starter legal text written for this build. Have it reviewed by a solicitor
 // before launch. It is not a copy of the reference site's policy.
 
-export const PRIVACY = `Effective date: 19 December 2026
+export const PRIVACY = `Effective date: 23 December 2026
 
 Builders Terminal ("we", "our", "us") runs this website to connect homeowners with local tradespeople. This notice explains what personal information we collect, how we use it, and your rights.
 
@@ -10,6 +10,7 @@ Builders Terminal ("we", "our", "us") runs this website to connect homeowners wi
 - **Customers:** your name, email address, phone number, job postcode and the job details you give us.
 - **Tradespeople:** your name, contact details, business details, trades, working area, lead fees and payment card status.
 - **Contact form:** the details and message you send us.
+- **Website chat:** the messages you type to our AI assistant, and any contact details you give it.
 - **Technical data:** a login cookie that keeps you signed in. If marketing analytics are enabled, we collect it only as described in our cookie notice.
 
 ## How we use your information
@@ -17,6 +18,7 @@ Builders Terminal ("we", "our", "us") runs this website to connect homeowners wi
 - To pass your job to tradespeople who cover your area and do that type of work
 - To share contact details between a customer and the tradespeople they shortlist
 - To run your account, send service emails and answer your enquiries
+- To answer your questions in the website chat, and pass your message to our team when you ask
 - To take lead fee payments from tradespeople (through our payment provider, Stripe)
 - To keep the service secure and prevent misuse
 
@@ -24,13 +26,14 @@ Builders Terminal ("we", "our", "us") runs this website to connect homeowners wi
 
 - Tradespeople matched to your job. They see your contact details only after you shortlist them.
 - Service providers who host the site, send email and process payments for us.
+- Anthropic, whose AI model writes the answers in our website chat. It may process your messages outside the UK.
 - Authorities, where the law requires it.
 
 We do not sell your personal information.
 
 ## How long we keep it
 
-We keep account data while your account is active, and job data for up to 3 years after a job closes, unless the law requires us to keep it longer.
+We keep account data while your account is active, and job data for up to 3 years after a job closes, unless the law requires us to keep it longer. We delete website chats about 90 days after the last message. If the assistant passes a message to our team, we keep that message with our other enquiries.
 
 ## Your rights
 
@@ -38,7 +41,7 @@ Under UK GDPR you can ask to see, correct or delete your data, object to how we 
 
 ## Cookies
 
-We use a strictly necessary cookie to keep you signed in. Optional analytics or advertising cookies are used only if enabled and, where required, with your consent.
+We use a strictly necessary cookie to keep you signed in. If you use the website chat, another one remembers your chat for 24 hours. Optional analytics or advertising cookies are used only if enabled and, where required, with your consent.
 
 ## Changes
 

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const CUSTOMER = [
-  ["Post your job", "Tell us what you need in five quick steps. It's free and there's no obligation."],
+  ["Post your job", "Tell us what you need in six quick steps. It's free and there's no obligation."],
   ["We find local trades", "Your job goes to tradesmen who do that work and cover your postcode."],
   ["Review interest", "Interested tradesmen register with a short message. You see them in your account."],
   ["Shortlist and talk", "Shortlist the ones you like. We share contact details both ways so you can arrange quotes."],

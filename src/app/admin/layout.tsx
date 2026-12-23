@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/fees", label: "Lead fees & billing" },
   { href: "/admin/reviews", label: "Reviews" },
   { href: "/admin/messages", label: "Contact messages" },
+  { href: "/admin/chats", label: "Website chats" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/emails", label: "Email log" },
 ];

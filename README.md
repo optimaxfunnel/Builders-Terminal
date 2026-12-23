@@ -54,6 +54,8 @@ Open http://localhost:3000. Sign in as admin using `ADMIN_EMAIL` / `ADMIN_PASSWO
 
 **Admin (`/admin`):** overview stats; jobs (search, filter, re-match, close or reopen, delete); tradesmen (extend trial, mark paid, cancel, suspend); customers; contact messages; category and subcategory management; email log with preview.
 
+**AI chat assistant:** a chat button on every public page, shown only when `ANTHROPIC_API_KEY` is set. Claude answers from `src/content/assistant.ts` (its rules, the site facts and the advice articles) plus the notes an admin adds at `/admin/chats`, where every chat can be read. It can pass a visitor's message to the team, which appears under Contact messages. `CHAT_MODEL` picks the model and `CHAT_DAILY_LIMIT` caps the cost. When a rule, fee or process changes on the site, update `src/content/assistant.ts` too.
+
 **Auth:** customer sign-up (accepting the terms is required; a guest customer who posted a job can claim the account later), 3-step tradesman sign-up with a live "email already exists" check, login with user type, logout, and forgot/reset password using a single-use token that expires after 60 minutes.
 
 **Security:** bcrypt hashing, httpOnly SameSite cookies, a same-origin check on every state-changing API, rate limits on login, sign-up, job posting, contact and forgot-password, ownership checks on every job and lead, and HTML-escaped email content.
@@ -66,6 +68,7 @@ Open http://localhost:3000. Sign in as admin using `ADMIN_EMAIL` / `ADMIN_PASSWO
 | Stripe | `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` (a £20/month recurring price), `STRIPE_WEBHOOK_SECRET`, with the webhook pointed at `/api/billing/webhook` (`customer.subscription.*` events) | The membership page says online payments aren't set up. Admins can mark members as paid by hand |
 | Production database | `DATABASE_URL` (Postgres) | SQLite file |
 | Public URL | `APP_URL` | Email links point to localhost |
+| AI chat assistant | `ANTHROPIC_API_KEY`, optional `CHAT_MODEL` and `CHAT_DAILY_LIMIT` | The chat button is hidden |
 | Facebook Pixel (optional) | `NEXT_PUBLIC_FB_PIXEL_ID` | No tracking |
 
 ## Known differences from the original
